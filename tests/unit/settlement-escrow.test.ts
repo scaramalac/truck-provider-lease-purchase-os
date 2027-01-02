@@ -111,10 +111,24 @@ describe('settlement and escrow exact calculations', () => {
 describe('settlement and escrow database controls', () => {
   it('requires documented contractual basis for deductions and rejects duplicate source references', async () => {
     const organizationId = await firstOrganization();
-    const contractorId = await firstContractor(organizationId);
     const tag = suffix();
+    // Isolated per-test contractor arrangement: the far-past random window space drawn here
+    // (1950-01-02 + tag % 20000 days) is byte-identical to the space ancillary-settlement-cycle
+    // draws against the seeded contractor, and the per-contractor overlap exclusion
+    // (settlement_statements_no_overlap_per_contractor) makes any estate-wide collision
+    // arrangement-fatal with a texture neither assertion expects. The documented-basis and
+    // duplicate-source-reference disciplines asserted below are contractor-independent —
+    // the unique index keys on (organization_id,line_type,source_reference) and the basis
+    // trigger never inspects the contractor — so isolation preserves every verification byte
+    // while making the arrangement deterministic under estate parallelism.
+    let contractorId = '';
     let firstStatementId = '';
     await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`,
+        [organizationId, `Settlement Basis Isolation ${tag}`]
+      );
+      contractorId = contractor.rows[0]!.id;
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,$4::date,$5::date,'draft',$3,true) returning id`,
         [organizationId, contractorId, `basis-test-${tag}`, addDays('1950-01-02', parseInt(tag, 16) % 20000), addDays('1950-01-08', parseInt(tag, 16) % 20000)]

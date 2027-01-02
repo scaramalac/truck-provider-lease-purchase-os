@@ -3,11 +3,29 @@ import { requireContractorContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { SettlementStatementDocument } from '@/components/settlement-statement';
 import { isUuid } from '@/lib/uuid';
+import { isUuidString } from '@/lib/validation-guards';
+import { initiateFloorDeferralDisputeAction } from '@/lib/actions/settlements';
+import { RefusalBanner } from '@/components/refusal-banner';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 
-export default async function PortalSettlementStatementPage({ params }: { params: Promise<{ id: string }> }) {
+// Refusal-narration keyed copy (RN doctrine): validation keys on the contractor's own-data
+// surface are operator-safe — the contractor referenced the deferral themselves; uniform
+// not-found carries no cross-identity oracle. Anything unlisted renders the occurrence-honest
+// fallback through the same banner — never nothing, never a crash channel.
+const refusalCopy: Record<string, string> = {
+  'invalid-dispute-transition': 'Dispute submission rejected: the reference was malformed. Nothing was written.',
+  'dispute-reason-required': 'Dispute submission rejected: a documented reason is required — describe the good-faith basis for disputing this deferral. Nothing was written.',
+  'deferral-not-found': 'Dispute submission rejected: the referenced deferral was not found. Nothing was written.',
+  'contractor-not-active': 'Your contractor record is no longer active, so this portal is read-only: settlement history remains visible but disputes cannot be submitted.',
+  'dispute-already-determined': 'This dispute has already been finally determined. The determination is terminal and cannot be re-opened. Nothing was written.'
+};
+
+export default async function PortalSettlementStatementPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { id } = await params;
+  const query = await searchParams;
   const context = await requireContractorContext('settlement.read');
   if (!isUuid(id)) notFound();
+  const returnPath = `/portal/settlements/${id}`;
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const statement = await db.query(`select ss.*,c.legal_name,ss.period_start::text,ss.period_end::text,ss.payment_due_date::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id where ss.id=$1 and ss.organization_id=$2 and ss.contractor_id=$3`, [id, context.organizationId, context.contractorId]);
     if (!statement.rows[0]) return null;
@@ -54,8 +72,39 @@ export default async function PortalSettlementStatementPage({ params }: { params
         order by sl.created_at,sl.id`,
       [context.organizationId, id]
     );
-    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows, originatedNegativeBalances: originatedNegativeBalances.rows, negativeBalanceRecoveries: negativeBalanceRecoveries.rows };
+    // Server-verified success rendering (anti-fabrication doctrine): the dispute param is a
+    // deferral reference; the banner renders only when the database genuinely holds a dispute
+    // event for that deferral belonging to this contractor.
+    const disputeRef = typeof query.dispute === 'string' && isUuidString(query.dispute) ? query.dispute : null;
+    const disputeVerified = disputeRef ? (await db.query(
+      `select id from settlement_floor_deferral_dispute_events where organization_id=$1 and contractor_id=$2 and settlement_floor_deferral_id=$3 limit 1`,
+      [context.organizationId, context.contractorId, disputeRef]
+    )).rows.length > 0 : false;
+    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows, originatedNegativeBalances: originatedNegativeBalances.rows, negativeBalanceRecoveries: negativeBalanceRecoveries.rows, disputeVerified };
   });
   if (!data) notFound();
-  return <main><SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} originatedNegativeBalances={data.originatedNegativeBalances} negativeBalanceRecoveries={data.negativeBalanceRecoveries} /></main>;
+  const flashMessage = await consumeEnforcementFlash(typeof query.flash === 'string' ? query.flash : null, returnPath, { actorType: 'contractor', organizationId: context.organizationId, userId: context.session.userId, contractorId: context.contractorId });
+  const disputable = data.originatedFloorDeferrals.filter((row: { dispute_status?: string }) => row.dispute_status === 'not_disputed');
+  return <main>
+    <div className="mx-auto max-w-5xl px-4 pt-4">
+      <RefusalBanner errorKey={query.error} keyedCopy={refusalCopy} className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
+      {flashMessage ? <div className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">{flashMessage}</div> : null}
+      {data.disputeVerified ? <div className="mb-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your dispute is recorded. Collection of the disputed amount is frozen while the dispute is pending determination — no recoupment of the disputed deferral can be taken from any settlement until the dispute is finally determined.</div> : null}
+    </div>
+    <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} originatedNegativeBalances={data.originatedNegativeBalances} negativeBalanceRecoveries={data.negativeBalanceRecoveries} />
+    {data.originatedFloorDeferrals.length ? <section className="mx-auto mb-8 max-w-5xl px-4">
+      <div className="rounded-2xl border border-border bg-panel/45 p-5">
+        <h2 className="text-lg font-bold text-foreground">Protected-floor deferral disputes</h2>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">You have the right to dispute a protected-floor deferral in good faith. While a dispute is pending, collection of the disputed amount is frozen: no recoupment can be taken from any settlement until the dispute is finally determined. Final determination is made through the documented review process, never automatically.</p>
+        {disputable.length ? disputable.map((row: { settlement_floor_deferral_id?: string; description?: string; amount_outstanding_cents?: string }) => <form key={String(row.settlement_floor_deferral_id)} action={initiateFloorDeferralDisputeAction} className="mt-4 rounded-xl border border-border p-4">
+          <input type="hidden" name="deferralId" value={String(row.settlement_floor_deferral_id)} />
+          <input type="hidden" name="statementId" value={id} />
+          <p className="text-sm font-semibold text-foreground">{row.description} — outstanding ${(Number(row.amount_outstanding_cents ?? 0) / 100).toFixed(2)}</p>
+          <label className="mt-2 block text-sm text-muted" htmlFor={`reason-${row.settlement_floor_deferral_id}`}>Documented reason for the good-faith dispute</label>
+          <textarea id={`reason-${row.settlement_floor_deferral_id}`} name="disputeReason" required minLength={10} maxLength={4000} rows={3} className="mt-1 w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground" placeholder="Describe why this deferral is disputed — for example the documented basis does not apply, the amount is incorrect, or the underlying charge is contested." />
+          <button type="submit" className="mt-3 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">Submit dispute — collection freezes immediately</button>
+        </form>) : <p className="mt-3 text-sm text-muted">Every deferral originated in this settlement is already under dispute or finally determined.</p>}
+      </div>
+    </section> : null}
+  </main>;
 }

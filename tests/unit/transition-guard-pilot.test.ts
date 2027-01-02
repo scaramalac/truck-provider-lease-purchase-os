@@ -209,25 +209,33 @@ describe('transition guard pilot — escrow_accounts lifecycle', () => {
   });
 });
 
+const registryPrivilegeProbes = [
+  [
+    `select count(*)::text count from public.status_transition_registry`,
+    `insert into public.status_transition_registry(table_name,column_name,to_status,actor_class,rationale,migration_version) values('probe_table','status','probe','any','probe','9999')`,
+    `update public.status_transition_registry set updated_at=now() where table_name='escrow_accounts'`,
+    `delete from public.status_transition_registry where table_name='probe_table'`
+  ],
+  [
+    `select count(*)::text count from public.status_transition_guard_tables`,
+    `insert into public.status_transition_guard_tables(table_name,column_name,rationale,migration_version) values('probe_table','status','probe','9999')`,
+    `update public.status_transition_guard_tables set updated_at=now() where table_name='escrow_accounts'`,
+    `delete from public.status_transition_guard_tables where table_name='probe_table'`
+  ],
+  [
+    `select count(*)::text count from public.runtime_invoker_enforcement_function_policy`,
+    `insert into public.runtime_invoker_enforcement_function_policy(function_identity,allow_management_execute,allow_contractor_execute,allow_system_execute,allow_anonymous_execute,rationale,migration_version) values('public.probe()',false,false,false,false,'probe','9999')`,
+    `update public.runtime_invoker_enforcement_function_policy set rationale=rationale where function_identity='public.enforce_status_transition()'`,
+    `delete from public.runtime_invoker_enforcement_function_policy where function_identity='public.probe()'`
+  ]
+] as const;
+
 describe('transition guard registry privilege posture', () => {
   it.each(actorTypes)('is readable but not writable in the %s runtime lane', async (actorType) => {
-    for (const tableName of ['status_transition_registry', 'status_transition_guard_tables', 'runtime_invoker_enforcement_function_policy'] as const) {
-      const visible = await withDbContext({ actorType }, async (db) => db.query<{ count: string }>(
-        `select count(*)::text count from public.${tableName}`
-      ));
+    for (const [readSql, insertSql, updateSql, deleteSql] of registryPrivilegeProbes) {
+      const visible = await withDbContext({ actorType }, async (db) => db.query<{ count: string }>(readSql));
       expect(Number(visible.rows[0]!.count)).toBeGreaterThan(0);
 
-      const insertSql = {
-        status_transition_registry: `insert into public.${tableName}(table_name,column_name,to_status,actor_class,rationale,migration_version) values('probe_table','status','probe','any','probe','9999')`,
-        status_transition_guard_tables: `insert into public.${tableName}(table_name,column_name,rationale,migration_version) values('probe_table','status','probe','9999')`,
-        runtime_invoker_enforcement_function_policy: `insert into public.${tableName}(function_identity,allow_management_execute,allow_contractor_execute,allow_system_execute,allow_anonymous_execute,rationale,migration_version) values('public.probe()',false,false,false,false,'probe','9999')`
-      }[tableName];
-      const updateSql = tableName === 'runtime_invoker_enforcement_function_policy'
-        ? `update public.${tableName} set rationale=rationale where function_identity='public.enforce_status_transition()'`
-        : `update public.${tableName} set updated_at=now() where table_name='escrow_accounts'`;
-      const deleteSql = tableName === 'runtime_invoker_enforcement_function_policy'
-        ? `delete from public.${tableName} where function_identity='public.probe()'`
-        : `delete from public.${tableName} where table_name='probe_table'`;
       await expect(withDbContext({ actorType }, async (db) => db.query(insertSql)))
         .rejects.toThrow(/permission denied/i);
       await expect(withDbContext({ actorType }, async (db) => db.query(updateSql)))

@@ -1,16 +1,18 @@
 import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs, expectEnforcementFlashRedirect } from './helpers';
-import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
+import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, initiateFloorDeferralDisputeAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
-  requirePermission: vi.fn()
+  requirePermission: vi.fn(),
+  requireContractorContext: vi.fn()
 }));
 
 vi.mock('@/lib/auth/guard', () => ({
-  requirePermission: mocks.requirePermission
+  requirePermission: mocks.requirePermission,
+  requireContractorContext: mocks.requireContractorContext
 }));
 
 vi.mock('next/navigation', () => ({
@@ -36,13 +38,22 @@ let actorUserId = '';
 // with a uuid-valued parameter. Keyed error literals still match exactly.
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
-  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
+  let caught: unknown;
+  try {
+    await action(formData);
+  } catch (error) {
+    caught = error;
+  }
+  const message = caught instanceof Error ? caught.message : String(caught);
+  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException|disputeTransition)=)/);
   if (echoMatch) {
     const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
-    await expect(action(formData)).rejects.toThrow(new RegExp(`redirect:${prefix}[0-9a-f-]{36}`));
-    return;
+    const match = message.match(new RegExp(`redirect:${prefix}([0-9a-f-]{36})`));
+    expect(match, message).toBeTruthy();
+    return match?.[1];
   }
-  await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
+  expect(message).toBe(`redirect:${path}`);
+  return undefined;
 }
 
 function settlementForm(input: Record<string, string>) {
@@ -57,7 +68,7 @@ function addDays(dateIso: string, days: number) {
   return date.toISOString().slice(0, 10);
 }
 
-async function createContractFreightFixture(tag: string, periodStart: string, freightAmountCents: number) {
+async function createContractFreightFixture(tag: string, periodStart: string, freightAmountCents: number, options: { portalDispute?: boolean } = {}) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
   return migrationFixtureDb(async (db) => {
@@ -113,8 +124,61 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       [actorIds[0]!, hashToken(rawToken), organizationId]
     );
     sessionCookieState.rawToken = rawToken;
+    let portalStatementId: string | null = null;
+    let portalDeferralId: string | null = null;
+    let foreignContractorId: string | null = null;
+    let foreignDeferralId: string | null = null;
+    if (options.portalDispute) {
+      // Protected-population arrangement: the already session-bound actor is also the
+      // active portal user for this fixture contractor. The auth user/session inserts above
+      // are the exact pre-registered arrangement shapes; this block adds only non-auth-plane
+      // mapping and settlement facts inside the same fixture arrangement callback.
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, actorIds[0]!]);
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, actorIds[0]!]);
+      const statement = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+         values($1,$2,date '2026-03-08',date '2026-03-14','draft',100000,0,77000,0,77000,'synthetic_test',$3,true,10000,77000,16750,'[]'::jsonb,true) returning id`,
+        [organizationId, contractorId, `${tag}-portal-statement`]
+      );
+      portalStatementId = statement.rows[0]!.id;
+      const line = await db.query<{ id: string }>(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
+         values($1,$2,'trailer_rental','trailer partial',-2000,'trailer authorization',$3,'trailer_program_rent') returning id`,
+        [organizationId, portalStatementId, `${tag}-portal-trailer-partial`]
+      );
+      const deferral = await db.query<{ id: string }>(
+        `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+         values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','trailer rental protected-floor deferral','trailer authorization',5000,$5,true) returning id`,
+        [organizationId, contractorId, portalStatementId, line.rows[0]!.id, `${tag}-portal-deferral`]
+      );
+      portalDeferralId = deferral.rows[0]!.id;
+      await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, portalStatementId]);
+
+      const foreignContractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+        [organizationId, `Synthetic Foreign Dispute Contractor ${tag}`]
+      );
+      foreignContractorId = foreignContractor.rows[0]!.id;
+      const foreignStatement = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+         values($1,$2,date '2026-03-08',date '2026-03-14','draft',100000,0,77000,0,77000,'synthetic_test',$3,true,10000,77000,16750,'[]'::jsonb,true) returning id`,
+        [organizationId, foreignContractorId, `${tag}-foreign-statement`]
+      );
+      const foreignLine = await db.query<{ id: string }>(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
+         values($1,$2,'trailer_rental','foreign trailer partial',-2000,'trailer authorization',$3,'trailer_program_rent') returning id`,
+        [organizationId, foreignStatement.rows[0]!.id, `${tag}-foreign-trailer-partial`]
+      );
+      const foreignDeferral = await db.query<{ id: string }>(
+        `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+         values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','foreign protected-floor deferral','trailer authorization',5000,$5,true) returning id`,
+        [organizationId, foreignContractorId, foreignStatement.rows[0]!.id, foreignLine.rows[0]!.id, `${tag}-foreign-deferral`]
+      );
+      foreignDeferralId = foreignDeferral.rows[0]!.id;
+      await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, foreignStatement.rows[0]!.id]);
+    }
     void ownerId;
-    return { organizationId, contractInstanceId, contractorId, actorIds };
+    return { organizationId, contractInstanceId, contractorId, actorIds, portalStatementId, portalDeferralId, foreignContractorId, foreignDeferralId };
   });
 }
 
@@ -173,6 +237,33 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
     ));
     return { total: Number(rows.rows[0]?.total), count: Number(rows.rows[0]?.count) };
   }
+
+  it('approval refuses a legacy draft whose source-to-statement control artifact is absent', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver] = fixture.actorIds;
+
+    // Legacy-estate arrangement: the severe census genus is a draft born before the
+    // creation-side repair. Reconciliation rows are append-only control evidence, so the
+    // fixture cannot delete the genuine draft's artifact; instead the fixture-plane owner
+    // persists the exact legacy shape directly — a draft with no control artifact — in a
+    // non-overlapping period for this isolated contractor.
+    const legacyDraft = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+      `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,synthetic,prepared_by)
+       values($1,$2,$3,$4::date,$5::date,'draft',60000,0,54000,0,54000,'legacy_fixture',$6,true,$7) returning id`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, addDays(week1Start, 7), addDays(week1End, 7), `LEGACY-MISSING-CONTROL-${tag}`, preparer]
+    ));
+    const legacyStatementId = legacyDraft.rows[0]!.id;
+
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: legacyStatementId }), approver!, '/settlements?error=settlement-reconciliation-control-missing');
+    const persisted = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null }>(
+      `select status,approved_by::text from settlement_statements where id=$1`,
+      [legacyStatementId]
+    ));
+    expect(persisted.rows[0]).toEqual({ status: 'draft', approved_by: null });
+  });
 
   it('deferral facts persist at draft with full lineage but stay economically inert until the origin posts', async () => {
     const tag = suffix();
@@ -598,7 +689,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       deferralId: deferral.rows[0]!.id,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'synthetic dispute freeze between draft and posting'
-    }), corrector!, `/settlements?disputeTransition=${deferral.rows[0]!.id}`);
+    }), corrector!, '/settlements?disputeTransition=');
 
     // posting must fail closed: a frozen amount must never be collected, and the
     // activation-time trigger is the enforcement boundary. Nothing activates.
@@ -669,7 +760,7 @@ describe('PF-RES-3 dispute transition action', () => {
       deferralId: fixture.deferralId,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'contractor good-faith dispute evidence received'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
   }
 
   it('records freeze transitions idempotently through the governed action', async () => {
@@ -725,7 +816,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
       disputeOutcome: 'contractor_caused'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -745,6 +836,58 @@ describe('PF-RES-3 dispute transition action', () => {
     expect(outcomes.rows[0]?.determination_outcome).toBe('contractor_caused');
   });
 
+  it('conflicting final-determination payloads reach terminality enforcement instead of laundering success', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    const finalForm = {
+      deferralId: fixture.deferralId,
+      disputeStatus: 'finally_determined',
+      disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
+      disputeOutcome: 'contractor_caused'
+    };
+    const firstEventId = await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm(finalForm), fixture.correctorId, '/settlements?disputeTransition=');
+    expect(firstEventId).toBeTruthy();
+    expect(firstEventId).not.toBe(fixture.deferralId);
+
+    actorUserId = fixture.correctorId;
+    await expectEnforcementFlashRedirect(
+      () => transitionFloorDeferralDisputeAction(settlementForm({
+        deferralId: fixture.deferralId,
+        disputeStatus: 'finally_determined',
+        disputeReason: 'conflicting attempt now asserting the dispute was not contractor-caused',
+        disputeOutcome: 'not_contractor_caused'
+      })),
+      '/settlements',
+      'finally determined protected-floor dispute is terminal'
+    );
+
+    const state = await systemDb(async (db) => db.query<{ events: string; cancellations: string; outcome: string | null }>(
+      `select count(*)::text events,
+              (select count(*)::text from settlement_floor_deferral_events e
+                where e.organization_id=$1 and e.settlement_floor_deferral_id=$2 and e.event_type='deferral_cancellation') cancellations,
+              (select determination_outcome from settlement_floor_deferral_dispute_events
+                where organization_id=$1 and settlement_floor_deferral_id=$2 and dispute_status='finally_determined'
+                order by created_at desc limit 1) outcome
+         from settlement_floor_deferral_dispute_events
+        where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(state.rows[0]?.events).toBe('2');
+    expect(state.rows[0]?.cancellations).toBe('0');
+    expect(state.rows[0]?.outcome).toBe('contractor_caused');
+
+    // Payload-exact replay remains idempotent and verified-successful: no duplicate event,
+    // and the echo is the same exact event identity rather than the input deferral id.
+    const replayEventId = await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm(finalForm), fixture.correctorId, '/settlements?disputeTransition=');
+    expect(replayEventId).toBe(firstEventId);
+    const afterReplay = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_dispute_events where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(afterReplay.rows[0]?.count).toBe('2');
+  });
+
   it('not_contractor_caused determination writes off exactly the remaining balance, never recouped', async () => {
     const tag = suffix();
     const fixture = await createDisputeFixture(tag);
@@ -754,7 +897,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined not contractor-caused under the contractual dispute process',
       disputeOutcome: 'not_contractor_caused'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -883,5 +1026,129 @@ describe('dispute-freeze invocation-path wiring (enforcement-quarantine repair p
     expect(pageSource).toContain('name="disputeReason"');
     expect(pageSource).toContain('name="disputeOutcome"');
     expect(pageSource).toContain('name="deferralId"');
+  });
+});
+
+describe('PR206 reconstruction: contractor protected-floor dispute initiation', () => {
+  function contractorContextMock(fixture: { organizationId: string; contractorId: string; actorIds: string[] }) {
+    mocks.requireContractorContext.mockImplementation(async () => ({
+      organizationId: fixture.organizationId,
+      contractorId: fixture.contractorId,
+      session: { userId: fixture.actorIds[0]! },
+      roles: ['contractor'],
+      permissions: ['settlement.read'],
+      contractorIds: [fixture.contractorId]
+    }));
+  }
+
+  it('positive: an active session-bound contractor initiates exactly one frozen dispute with atomic contractor audit', async () => {
+    const tag = suffix();
+    const fixture = await createContractFreightFixture(tag, '2026-01-05', 100000, { portalDispute: true });
+    contractorContextMock(fixture);
+    const statementId = fixture.portalStatementId!;
+    const deferralId = fixture.portalDeferralId!;
+    const form = settlementForm({
+      deferralId,
+      statementId,
+      disputeReason: 'the contractor disputes this trailer charge under the documented good-faith dispute process'
+    });
+    await expect(initiateFloorDeferralDisputeAction(form)).rejects.toThrow(`redirect:/portal/settlements/${statementId}?dispute=${deferralId}`);
+
+    const state = await systemDb(async (db) => db.query<{ count: string; dispute_status: string; determination_outcome: string | null; contractor_id: string; status: string; audit_count: string; audit_actor_type: string | null; audit_actor_user_id: string | null }>(
+      `select count(*)::text count,
+              min(dispute_status) dispute_status,
+              min(determination_outcome) determination_outcome,
+              min(contractor_id::text) contractor_id,
+              (select dispute_status from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2) status,
+              (select count(*)::text from audit_events where organization_id=$1 and entity_type='settlement_floor_deferral' and entity_id=$2 and action='settlement.floor_deferral_dispute_initiated') audit_count,
+              (select actor_type from audit_events where organization_id=$1 and entity_type='settlement_floor_deferral' and entity_id=$2 and action='settlement.floor_deferral_dispute_initiated' limit 1) audit_actor_type,
+              (select actor_user_id::text from audit_events where organization_id=$1 and entity_type='settlement_floor_deferral' and entity_id=$2 and action='settlement.floor_deferral_dispute_initiated' limit 1) audit_actor_user_id
+         from settlement_floor_deferral_dispute_events
+        where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, deferralId]
+    ));
+    expect(state.rows[0]).toMatchObject({
+      count: '1',
+      dispute_status: 'disputed_frozen',
+      determination_outcome: null,
+      contractor_id: fixture.contractorId,
+      status: 'disputed_frozen',
+      audit_count: '1',
+      audit_actor_type: 'contractor',
+      audit_actor_user_id: fixture.actorIds[0]!
+    });
+
+    // Retry is idempotent at the governed boundary: no duplicate evidence row and no duplicate audit row.
+    await expect(initiateFloorDeferralDisputeAction(form)).rejects.toThrow(`redirect:/portal/settlements/${statementId}?dispute=${deferralId}`);
+    const retry = await systemDb(async (db) => db.query<{ count: string; audit_count: string }>(
+      `select count(*)::text count,
+              (select count(*)::text from audit_events where organization_id=$1 and entity_type='settlement_floor_deferral' and entity_id=$2 and action='settlement.floor_deferral_dispute_initiated') audit_count
+         from settlement_floor_deferral_dispute_events
+        where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, deferralId]
+    ));
+    expect(retry.rows[0]).toMatchObject({ count: '1', audit_count: '1' });
+  });
+
+  it('negative: cross-identity targeting, direct-table writes, and missing session binding all refuse closed', async () => {
+    const tag = suffix();
+    const fixture = await createContractFreightFixture(tag, '2026-01-05', 100000, { portalDispute: true });
+    contractorContextMock(fixture);
+    const statementId = fixture.portalStatementId!;
+    const foreignDeferralId = fixture.foreignDeferralId!;
+
+    // Surface lane: another contractor's deferral is uniformly not-found — no existence oracle.
+    await expect(initiateFloorDeferralDisputeAction(settlementForm({
+      deferralId: foreignDeferralId,
+      statementId,
+      disputeReason: 'cross-identity probe with enough documented reason texture'
+    }))).rejects.toThrow(`redirect:/portal/settlements/${statementId}?error=deferral-not-found`);
+
+    // Mediation boundary: even if the caller somehow reaches the governed function with a
+    // victim reference, derivation from the server-side session binding refuses the target.
+    await expect(withDbContext(
+      { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.actorIds[0]! },
+      async (db) => db.query(`select public.settlement_floor_deferral_dispute_initiate_scoped($1,$2)`, [foreignDeferralId, 'cross-identity direct mediation probe'])
+    )).rejects.toThrow(/protected-floor dispute initiation target not found/);
+
+    // PR206's original direct INSERT plane is deliberately not reopened: contractor lane
+    // remains read_only and cannot write even a malformed final determination directly.
+    await expect(withDbContext(
+      { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.actorIds[0]! },
+      async (db) => db.query(
+        `insert into settlement_floor_deferral_dispute_events(organization_id,contractor_id,settlement_floor_deferral_id,dispute_status,determination_outcome,reason,source_reference,synthetic)
+         values($1,$2,$3,'finally_determined','not_contractor_caused','direct-write probe',$4,true)`,
+        [fixture.organizationId, fixture.contractorId, fixture.portalDeferralId!, `${tag}-direct-write-probe`]
+      )
+    )).rejects.toThrow(/permission denied|row-level security/);
+
+    // Session binding is authority, not belt-and-suspenders: removing the server-side token
+    // binding makes the governed function refuse even a correctly targeted own deferral.
+    const arrangedToken = sessionCookieState.rawToken;
+    sessionCookieState.rawToken = '';
+    try {
+      await expect(withDbContext(
+        { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.actorIds[0]! },
+        async (db) => db.query(`select public.settlement_floor_deferral_dispute_initiate_scoped($1,$2)`, [fixture.portalDeferralId!, 'sessionless probe with enough documented reason texture'])
+      )).rejects.toThrow(/requires a session-bound contractor context/);
+    } finally {
+      sessionCookieState.rawToken = arrangedToken;
+    }
+
+    const foreignEvents = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_dispute_events where organization_id=$1 and settlement_floor_deferral_id in ($2,$3)`,
+      [fixture.organizationId, fixture.portalDeferralId!, foreignDeferralId]
+    ));
+    expect(foreignEvents.rows[0]?.count).toBe('0');
+  });
+
+  it('wiring: the contractor portal exposes the governed initiation ceremony', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const pageSource = readFileSync(join(process.cwd(), 'app/portal/settlements/[id]/page.tsx'), 'utf8');
+    expect(pageSource).toContain('initiateFloorDeferralDisputeAction');
+    expect(pageSource).toMatch(/action=\{initiateFloorDeferralDisputeAction\}/);
+    expect(pageSource).toContain('name="deferralId"');
+    expect(pageSource).toContain('name="disputeReason"');
   });
 });
