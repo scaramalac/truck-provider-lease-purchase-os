@@ -210,10 +210,11 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         // Posted clones use a far-future period because the active-period overlap exclusion makes
         // a same-period posted clone impossible even before transition-guard enforcement.
         const insertProbeStatement = async (suffix: string, status: 'posted' | 'corrected', journalEntryId: string | null, shiftPeriod: boolean) => {
-          const periodStartExpression = shiftPeriod ? `(ss.period_start + interval '200 years')::date` : 'ss.period_start';
-          const periodEndExpression = shiftPeriod ? `(ss.period_end + interval '200 years')::date` : 'ss.period_end';
-          const inserted = await client.query<{ id: string }>(
-            `insert into settlement_statements(
+          // Statically analyzable per-variant SQL: the scan fails closed on dynamic
+          // interpolation, so the shifted/unshifted period variants are inline literals.
+          const inserted = shiftPeriod
+            ? await client.query<{ id: string }>(
+              `insert into settlement_statements(
                organization_id,contractor_id,contract_instance_id,period_start,period_end,status,
                gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,
                source_type,source_reference,corrected_statement_id,approved_by,approved_at,synthetic,
@@ -221,7 +222,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
                delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,
                protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof
              )
-             select ss.organization_id,ss.contractor_id,ss.contract_instance_id,${periodStartExpression},${periodEndExpression},$2,
+             select ss.organization_id,ss.contractor_id,ss.contract_instance_id,(ss.period_start + interval '200 years')::date,(ss.period_end + interval '200 years')::date,$2,
                     ss.gross_linehaul_cents,ss.accessorial_pass_through_cents,ss.contractor_compensation_cents,ss.total_deductions_cents,ss.net_settlement_cents,
                     ss.source_type,ss.source_reference||$3,ss.corrected_statement_id,ss.approved_by,ss.approved_at,true,
                     ss.prepared_by,ss.posted_by,ss.posted_at,ss.payment_due_date,ss.final_settlement,ss.negative_handling,$4::uuid,
@@ -230,8 +231,28 @@ describe('synthetic performance fleet and calculation pipeline', () => {
                from settlement_statements ss
               where ss.organization_id=$1 and ss.id=$5
               returning id`,
-            [organizationId, status, suffix, journalEntryId, target.id]
-          );
+              [organizationId, status, suffix, journalEntryId, target.id]
+            )
+            : await client.query<{ id: string }>(
+              `insert into settlement_statements(
+               organization_id,contractor_id,contract_instance_id,period_start,period_end,status,
+               gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,
+               source_type,source_reference,corrected_statement_id,approved_by,approved_at,synthetic,
+               prepared_by,posted_by,posted_at,payment_due_date,final_settlement,negative_handling,journal_entry_id,
+               delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,
+               protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof
+             )
+             select ss.organization_id,ss.contractor_id,ss.contract_instance_id,ss.period_start,ss.period_end,$2,
+                    ss.gross_linehaul_cents,ss.accessorial_pass_through_cents,ss.contractor_compensation_cents,ss.total_deductions_cents,ss.net_settlement_cents,
+                    ss.source_type,ss.source_reference||$3,ss.corrected_statement_id,ss.approved_by,ss.approved_at,true,
+                    ss.prepared_by,ss.posted_by,ss.posted_at,ss.payment_due_date,ss.final_settlement,ss.negative_handling,$4::uuid,
+                    ss.delivery_documents_submitted_at,ss.source_linehaul_control_cents,ss.source_accessorial_control_cents,
+                    ss.protected_floor_applied,ss.protected_floor_cents,ss.cash_before_recoupment_cents,ss.protected_floor_recoupment_cap_cents,ss.protected_floor_waterfall_proof
+               from settlement_statements ss
+              where ss.organization_id=$1 and ss.id=$5
+              returning id`,
+              [organizationId, status, suffix, journalEntryId, target.id]
+            );
           return inserted.rows[0]!.id;
         };
         const deleteProbeStatement = async (id: string) => {
