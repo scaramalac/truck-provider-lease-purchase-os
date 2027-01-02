@@ -9980,6 +9980,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..537 same-genus ratified",
     presence: "required",
   },
+  {
+    id: "scan-546",
+    file: "tests/unit/transition-guard-b6.test.ts",
+    line: 26,
+    sqlSha256: "4a97622500521390b20607ae519d442ee58bce8cdffbf918566134012fa05572",
+    wrapper: "migrationFixtureDb",
+    targetTables: [],
+    operation: "fixture-callback",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO transition-guard rollout batch B6 2027-01-02",
+    justification: "Exact migration-owner fixture arrangement for the transition-guard batch-B6 atoms — the target-free callback arranges only synthetic performance driver/policy/qualification fixture state and walks policy versions through byte-verified lifecycle edges so inversion probes start from catalog-valid texture, never genuine data access. Arrangement composition and adversarial scan-control, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..537.",
+    dataClassification: "synthetic performance lifecycle arrangement only",
+    removalCondition: "Remove if the callback acquires exact-target arrangement access or moves to another lane.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..537 same-genus ratified",
+    presence: "required",
+  },
 ];
 
 

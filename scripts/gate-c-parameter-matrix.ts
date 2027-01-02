@@ -471,5 +471,23 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     ],
     securityParameters: {},
     rationale: 'Transition-guard pilot migration-owner arrangement helper walking a synthetic escrow account through the documented open -> closing -> closed lifecycle before terminal-inversion probes. It carries no permission, role, or email security parameters; the exact body and sole caller surface are pinned against silent arrangement drift.'
+  },
+  {
+    helperId: 'transition-guard-b6.arrangePerformanceGuardFixture',
+    file: 'tests/unit/transition-guard-b6.test.ts',
+    functionName: 'arrangePerformanceGuardFixture',
+    bodySha256: '52e0daf444470e4ca76ffc26b59dfd1bbe19a2f978fbfd349317dcb4dc0b8dd7',
+    approvedCallSites: [
+      { line: 102, enclosingFunction: null },
+      { line: 116, enclosingFunction: null },
+      { line: 126, enclosingFunction: null },
+      { line: 138, enclosingFunction: null },
+      { line: 157, enclosingFunction: null },
+      { line: 167, enclosingFunction: null },
+      { line: 179, enclosingFunction: null },
+      { line: 209, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard batch-B6 migration-owner arrangement helper minting synthetic performance fixtures and walking policy versions only through catalog-valid lifecycle edges. It carries no permission, role, or email security parameters; the exact helper body and caller surface are pinned against silent arrangement drift.'
   }
 ];
