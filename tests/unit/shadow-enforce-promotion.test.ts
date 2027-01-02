@@ -45,11 +45,16 @@ async function arrangePromotionFixture(tag: string): Promise<PromotionFixture> {
       [organizationId]
     );
     if (!config.rows[0]) throw new Error('seed business config version missing');
+    // The seed carries no equipment market valuation: seed.ts never inserts into
+    // equipment_market_valuations (only simulate-lifecycle does), so depending on seed
+    // state here was an arrangement defect measurable only on a residue-carrying template
+    // clone. The fixture arranges its own synthetic valuation on the migration-owner
+    // arrangement lane; the table carries no transition guard.
     const valuation = await db.query<{ id: string }>(
-      `select id from equipment_market_valuations where organization_id=$1 order by created_at limit 1`,
-      [organizationId]
+      `insert into equipment_market_valuations(organization_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
+       values($1,current_date,1000000,$2,100000,$3,$4,'synthetic shadow-promotion arrangement',true) returning id`,
+      [organizationId, `shadow promotion comparable ${tag}`, `shadow promotion condition ${tag}`, `shadow promotion specifications ${tag}`]
     );
-    if (!valuation.rows[0]) throw new Error('seed equipment market valuation missing');
     const configVersionId = config.rows[0]!.id;
     const marketValuationId = valuation.rows[0]!.id;
 

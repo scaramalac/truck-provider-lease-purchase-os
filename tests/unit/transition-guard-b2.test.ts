@@ -386,6 +386,9 @@ describe('transition guard batch B2 — price, rental, insurance, and shadow pos
   });
 
   it('catalog-pins batch shape, invoker posture, terminal edges, actor discrimination, and derived-exempt omissions', async () => {
+    // Post-0323 partition: ifta_compliance_events is adjudicated-promoted to enforce, so the
+    // enforce pin widens to 8 and the census-uncertain shadow pin narrows to ifta_service_enrollments
+    // plus tax_compliance_filings (2).
     await systemDb(async (db) => {
       const catalog = await db.query<{
         guard_count: string;
@@ -403,7 +406,7 @@ describe('transition guard batch B2 — price, rental, insurance, and shadow pos
                 ) and column_name='status' and attachment_validation_state='validated') guard_count,
                 (select count(*)::text from status_transition_guard_tables where table_name in (
                   'ancillary_service_charge_events','ancillary_service_financial_events','ancillary_service_price_versions','contractor_service_elections',
-                  'rental_equipment_assignments','rental_equipment_items','supplemental_insurance_enrollments'
+                  'rental_equipment_assignments','rental_equipment_items','supplemental_insurance_enrollments','ifta_compliance_events'
                 ) and column_name='status' and enforcement_mode='enforce') enforce_count,
                 (select count(*)::text from status_transition_guard_tables where table_name in ('ifta_service_enrollments','ifta_compliance_events','tax_compliance_filings') and column_name='status' and enforcement_mode='shadow') shadow_count,
                 (select count(*)::text from status_transition_guard_tables where table_name in ('contractor_ancillary_charge_disclosures','contractor_rental_equipment_disclosures')) derived_guard_count,
@@ -424,8 +427,8 @@ describe('transition guard batch B2 — price, rental, insurance, and shadow pos
       );
       expect(catalog.rows[0]).toMatchObject({
         guard_count: '10',
-        enforce_count: '7',
-        shadow_count: '3',
+        enforce_count: '8',
+        shadow_count: '2',
         derived_guard_count: '0',
         terminal_outgoing_count: '0',
         anonymous_or_any_count: '0',

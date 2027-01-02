@@ -327,10 +327,10 @@ describe('transition guard batch B5 — shadow-only uncertainty and catalog post
     await systemDb(async (db) => {
       const posture = await db.query<Record<string, string | boolean>>(`
         select p.prosecdef,
-               (select count(*)::text from status_transition_guard_tables where migration_version='0318') total_guards,
-               (select count(*)::text from status_transition_guard_tables where migration_version='0318' and enforcement_mode='enforce') enforce_guards,
-               (select count(*)::text from status_transition_guard_tables where migration_version='0318' and enforcement_mode='shadow') shadow_guards,
-               (select count(*)::text from status_transition_guard_tables where migration_version='0318' and attachment_validation_state='validated') validated_guards,
+               (select count(*)::text from status_transition_guard_tables where table_name in ('business_config_versions','business_relocation_tasks','chart_of_accounts','company_location_records','conflict_of_interest_register','corrective_actions','entity_jurisdiction_records','financial_scenarios','integration_connections','integration_import_batches','kpi_alert_events','launch_gate_approvals','launch_gates','ledger_accounts','legal_entities','management_decisions','organizations','regulatory_change_register','risk_register','users','workflow_instances') and column_name='status') total_guards,
+               (select count(*)::text from status_transition_guard_tables where table_name in ('business_config_versions','business_relocation_tasks','chart_of_accounts','company_location_records','conflict_of_interest_register','corrective_actions','entity_jurisdiction_records','financial_scenarios','integration_connections','integration_import_batches','kpi_alert_events','launch_gate_approvals','launch_gates','ledger_accounts','legal_entities','management_decisions','organizations','regulatory_change_register','risk_register','users','workflow_instances') and column_name='status' and enforcement_mode='enforce') enforce_guards,
+               (select count(*)::text from status_transition_guard_tables where table_name in ('business_config_versions','business_relocation_tasks','chart_of_accounts','company_location_records','conflict_of_interest_register','corrective_actions','entity_jurisdiction_records','financial_scenarios','integration_connections','integration_import_batches','kpi_alert_events','launch_gate_approvals','launch_gates','ledger_accounts','legal_entities','management_decisions','organizations','regulatory_change_register','risk_register','users','workflow_instances') and column_name='status' and enforcement_mode='shadow') shadow_guards,
+               (select count(*)::text from status_transition_guard_tables where table_name in ('business_config_versions','business_relocation_tasks','chart_of_accounts','company_location_records','conflict_of_interest_register','corrective_actions','entity_jurisdiction_records','financial_scenarios','integration_connections','integration_import_batches','kpi_alert_events','launch_gate_approvals','launch_gates','ledger_accounts','legal_entities','management_decisions','organizations','regulatory_change_register','risk_register','users','workflow_instances') and column_name='status' and attachment_validation_state='validated') validated_guards,
                (select count(*)::text from status_transition_registry where migration_version='0318' and enforcement_mode='enforce' and table_name in ('business_config_versions','chart_of_accounts','company_location_records','conflict_of_interest_register','corrective_actions','entity_jurisdiction_records','launch_gates','ledger_accounts','legal_entities','management_decisions','organizations','regulatory_change_register','risk_register','workflow_instances')) uncertain_enforce_edges,
                (select count(*)::text from status_transition_registry where table_name='business_relocation_tasks' and from_status='not_applicable') relocation_terminal_outgoing,
                (select count(*)::text from status_transition_registry where table_name='financial_scenarios' and from_status in ('superseded','deleted')) scenario_terminal_outgoing,
@@ -346,8 +346,8 @@ describe('transition guard batch B5 — shadow-only uncertainty and catalog post
       expect(posture.rows[0]).toMatchObject({
         prosecdef: false,
         total_guards: '21',
-        enforce_guards: '7',
-        shadow_guards: '14',
+        enforce_guards: '8',
+        shadow_guards: '13',
         validated_guards: '21',
         uncertain_enforce_edges: '0',
         relocation_terminal_outgoing: '0',

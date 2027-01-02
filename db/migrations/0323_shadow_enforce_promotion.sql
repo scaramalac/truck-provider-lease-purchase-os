@@ -177,6 +177,23 @@ begin
 end;
 $$;
 
+-- Arrangement-measurement edge registrations measured on a true fresh-chain replica after
+-- the first promotion posting. These are NOT production ratifications: byte verification of
+-- lib/actions/contracts.ts and lib/legal-workflow/signature-service.ts confirms production
+-- never births an executed contract instance and never births a mismatched reconciliation
+-- run. The synthetic arrangement estate (purchase-payment-allocation, lifecycle-controls,
+-- kpi-operating-calculations, database-foundation, execution-decision-gates and helpers)
+-- arranges pre-executed contracts and mismatched reconciliation evidence directly in the
+-- system actor lane because no production ceremony exists to reach those states. Under the
+-- pre-promotion shadow tables these births were silently permitted-but-unregistered; the
+-- promotion closed world correctly refused them. Registering them as shadow keeps them
+-- permitted-but-measured arrangement texture without ratifying any production lifecycle.
+insert into public.status_transition_registry(
+  table_name, column_name, from_status, to_status, actor_class, enforcement_mode, rationale, migration_version
+) values
+  ('contract_instances','status',null,'executed','system','shadow','arrangement measurement only, not production ratification: synthetic arrangement estate births pre-executed contract instances in the system lane because the production execution ceremony is unimplemented; production byte verification locates management birth draft only','0323'),
+  ('signature_reconciliation_runs','status',null,'mismatch','system','shadow','arrangement measurement only, not production ratification: execution-decision probe arrangement births mismatched reconciliation evidence directly in the system lane; production webhook confirmation births completed only and the manual-review plane is unwired','0323');
+
 -- Migration-internal catalog validation. Execution atoms prove lane polarities; this
 -- block proves the promotion remained exact, non-duplicative, invoker-attached, and did
 -- not widen any serving lane beyond the adjudicated edge set.
@@ -285,6 +302,17 @@ begin
      or not exists (select 1 from public.status_transition_registry where table_name='launch_gates' and actor_class='system' and enforcement_mode='shadow')
      or not exists (select 1 from public.status_transition_registry where table_name='signature_reconciliation_runs' and actor_class='system' and enforcement_mode='shadow') then
     raise exception '0323 promotion must preserve arrangement-class system shadow measurement edges';
+  end if;
+
+  -- The two arrangement-measurement rows this migration registers must exist exactly as
+  -- shadow system births; anything stronger would ratify lifecycle production bytes do not carry.
+  if not exists (select 1 from public.status_transition_registry where table_name='contract_instances' and from_status is null and to_status='executed' and actor_class='system' and enforcement_mode='shadow' and migration_version='0323')
+     or not exists (select 1 from public.status_transition_registry where table_name='signature_reconciliation_runs' and from_status is null and to_status='mismatch' and actor_class='system' and enforcement_mode='shadow' and migration_version='0323') then
+    raise exception '0323 arrangement-measurement registrations for executed contract births and mismatched reconciliation births are missing';
+  end if;
+  if exists (select 1 from public.status_transition_registry where table_name='contract_instances' and to_status='executed' and enforcement_mode='enforce')
+     or exists (select 1 from public.status_transition_registry where table_name='signature_reconciliation_runs' and to_status in ('matched','mismatch','provider_error') and from_status is null and enforcement_mode='enforce') then
+    raise exception '0323 must not enforce arrangement-only executed/mismatch birth texture no production ceremony reaches';
   end if;
 
   -- Manual-review reconciliation texture remains measurement-only until wired to a
