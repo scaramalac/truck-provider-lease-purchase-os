@@ -105,24 +105,25 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'c2b0975ea17a5554e93cf017e1000666e6debc3660c694eed3ba07816d814769',
+    bodySha256: '5e38764044ed4360d102304eea46a802f073ed3d2a8ca102e4e052c6f51ab056',
     approvedCallSites: [
-      { line: 235, enclosingFunction: null },
-      { line: 277, enclosingFunction: null },
-      { line: 328, enclosingFunction: null },
-      { line: 389, enclosingFunction: null },
-      { line: 401, enclosingFunction: null },
-      { line: 423, enclosingFunction: null },
-      { line: 487, enclosingFunction: null },
-      { line: 580, enclosingFunction: null },
-      { line: 603, enclosingFunction: null },
-      { line: 958, enclosingFunction: null },
-      { line: 1007, enclosingFunction: null }
+      { line: 246, enclosingFunction: null },
+      { line: 288, enclosingFunction: null },
+      { line: 339, enclosingFunction: null },
+      { line: 400, enclosingFunction: null },
+      { line: 412, enclosingFunction: null },
+      { line: 434, enclosingFunction: null },
+      { line: 498, enclosingFunction: null },
+      { line: 592, enclosingFunction: null },
+      { line: 615, enclosingFunction: null },
+      { line: 978, enclosingFunction: null },
+      { line: 1028, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
+      'Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave (commit d7a428e0d): the bespoke per-actor auth_sessions arrangement inside the helper body was replaced by lazy session activation through the shared session-harness helpers (registerActorSessionOrganization in-arrangement + arrangeRequestSessionToken/activateSessionHarnessToken at activation) — the same server-side session binding production login provides, arranged through the hardened shared harness rather than hand-rolled inserts; arrangement texture equivalent-or-strengthened, never weakened, no permission or role surface change. Call sites byte-verified: every createContractFreightFixture caller passes only positional tag/periodStart/freightAmountCents plus the adjudicated { portalDispute: true } option at the two dispute atoms; no new permission, role, or identity-domain input flows through any call site. ' +
       'Repinned 2027-01-02 for the PR206 protected-floor contractor dispute initiation reconstruction: the helper now optionally arranges the exact protected-population portal dispute facts (active contractor-user mapping, posted protected-floor statement/deferral, and foreign-contractor negative-control facts) needed by the new positive and negative mediation atoms — arrangement strengthened for a new enforcement boundary, never weakened; the two new call sites are scanner-observed at lines 958 and 1007 and the pre-existing call surface shifted by line drift only. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
@@ -287,17 +288,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: '5ddf2277b3f8f6d3f7ff5d340de412ac3d8d5e82a5128e499431196f86091f3d',
     approvedCallSites: [
+      { line: 59, enclosingFunction: null },
+      { line: 60, enclosingFunction: null },
+      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null },
-      { line: 64, enclosingFunction: null },
-      { line: 65, enclosingFunction: null },
-      { line: 66, enclosingFunction: null }
+      { line: 63, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
-    rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner.'
+    rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner. Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave: pure call-site line drift (-3 uniformly) from the harness modernization comment/arrangement reshaping; byte-verified that all five call sites pass only roleCode literals accounting/financial_controller — no broadening, helper body hash unchanged.'
   },
   {
     helperId: 'rob-escrow-interest-reversal-netting.createSessionUser',
@@ -418,17 +419,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: 'bcd70be8eb72a16bad489952dfea397081a8725f378cb47eb8a73738deae7ae7',
     approvedCallSites: [
+      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
       { line: 63, enclosingFunction: null },
       { line: 64, enclosingFunction: null },
-      { line: 65, enclosingFunction: null },
-      { line: 66, enclosingFunction: null }
+      { line: 65, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
-    rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner.'
+    rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner. Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave: pure call-site line drift (-1 uniformly) from the harness modernization comment/arrangement reshaping; byte-verified that all five call sites pass only roleCode literals accounting/financial_controller — no broadening, helper body hash unchanged.'
   },
   {
     helperId: 'correction-action-permission-boundary.createStageRole',
