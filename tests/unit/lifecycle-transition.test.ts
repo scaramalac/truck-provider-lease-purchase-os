@@ -78,7 +78,7 @@ describe('recordContractorLifecycleTransitionAction', () => {
       contractorId: fixture.contractorId,
       transition: 'voluntary_termination',
       notes: 'Synthetic voluntary termination regression notes'
-    }))).rejects.toThrow('redirect:/contractors');
+    }))).rejects.toThrow(/^redirect:\/contractors\?lifecycleEvent=[0-9a-f-]{36}$/);
     sessionState.token = null;
 
     const after = await systemDb(async (db) => db.query<{ status: string; terminated_at: string | null; open_assignments: string; events: string }>(
@@ -130,7 +130,7 @@ describe('createPurchaseScheduleAction', () => {
       weeklyPaymentCents: '100000',
       termWeeks: '52',
       financingChargeCents: '0'
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?schedule=[0-9a-f-]{36}$/);
     sessionState.token = null;
 
     const schedule = await systemDb(async (db) => db.query<{ id: string; status: string; installments: string; maturity: string | null }>(
@@ -231,7 +231,7 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
     const fixture = await canonicalFixture(tag);
     const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
-    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('redirect:/ownership-progress');
+    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow(/^redirect:\/ownership-progress\?schedule=[0-9a-f-]{36}$/);
     sessionState.token = null;
     const schedule = await systemDb(async (db) => db.query<{ installments: string; residual: string; purchase_option: string }>(
       `select (select count(*) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installments,

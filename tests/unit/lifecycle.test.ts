@@ -1,8 +1,14 @@
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { allocateLevelPayment, newerModelEligibility, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { systemDb, withDbContext } from '@/lib/db';
-import { suffix } from './helpers';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { arrangeAndActivateActorSession, suffix } from './helpers';
+
+// 0307-genus harness completion: the contractor audit-write atom exercises the direct
+// lane exactly as production request serving does — with a real auth_sessions binding and
+// the raw cookie token serving the real getSessionTokenHash derivation.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 const schedule = {
   agreedEquipmentValueCents: 5_000_000,
@@ -110,14 +116,28 @@ describe('lifecycle schema controls', () => {
   });
 
   it('allows contractor-owned audit evidence inserts without exposing internal audit reads', async () => {
-    await systemDb(async (db) => {
+    const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations limit 1`);
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,'Contractor Audit Test ' || gen_random_uuid()::text,'prospect',true) returning id`, [org.rows[0]!.id]);
-      await withDbContext({ actorType: 'contractor', organizationId: org.rows[0]!.id, contractorId: contractor.rows[0]!.id }, async (scoped) => {
-        await scoped.query(`insert into audit_events(organization_id,contractor_id,actor_type,action,entity_type) values($1,$2,'contractor','portal.test','contractor_portal')`, [org.rows[0]!.id, contractor.rows[0]!.id]);
-        const read = await scoped.query(`select id from audit_events where organization_id=$1`, [org.rows[0]!.id]);
-        expect(read.rows).toHaveLength(0);
-      });
+      return { organizationId: org.rows[0]!.id, contractorId: contractor.rows[0]!.id };
+    });
+    const contractorUserId = await migrationFixtureDb(async (db) => {
+      const tag = suffix();
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+        [`synthetic.contractor-audit.${tag}@example.invalid`, `Synthetic contractor audit ${tag}`]
+      );
+      await db.query(
+        `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+        [fixture.organizationId, fixture.contractorId, user.rows[0]!.id]
+      );
+      return user.rows[0]!.id;
+    });
+    await arrangeAndActivateActorSession(fixture.organizationId, contractorUserId);
+    await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: contractorUserId }, async (scoped) => {
+      await scoped.query(`insert into audit_events(organization_id,contractor_id,actor_user_id,actor_type,action,entity_type) values($1,$2,$3,'contractor','portal.test','contractor_portal')`, [fixture.organizationId, fixture.contractorId, contractorUserId]);
+      const read = await scoped.query(`select id from audit_events where organization_id=$1`, [fixture.organizationId]);
+      expect(read.rows).toHaveLength(0);
     });
   });
 

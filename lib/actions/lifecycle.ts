@@ -74,7 +74,7 @@ export async function submitContractorApplicationAction(formData: FormData) {
   if (outcome.kind === 'created') {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.application_submitted', entityType: 'contractor_application', entityId: outcome.applicationId, afterHash: submissionHash });
   }
-  redirect(outcome.kind === 'duplicate' ? '/contractors?duplicate=application' : '/contractors');
+  redirect(outcome.kind === 'duplicate' ? '/contractors?duplicate=application' : `/contractors?application=${encodeURIComponent(outcome.applicationId)}`);
 }
 
 export async function reviewContractorApplicationAction(formData: FormData) {
@@ -125,7 +125,7 @@ export async function reviewContractorApplicationAction(formData: FormData) {
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`, [context.organizationId, row.contractor_id, context.session.userId, `application_${parsed.decision}`, JSON.stringify({ applicationId: row.id, notes: parsed.notes || null })]);
     await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: `contractor.application_${parsed.decision}`, entityType: 'contractor_application', entityId: row.id }, db);
   });
-  redirect('/contractors');
+  redirect(`/contractors?applicationReviewed=${encodeURIComponent(parsed.applicationId)}&decision=${encodeURIComponent(parsed.decision)}`);
 }
 
 export async function completeOnboardingTaskAction(formData: FormData) {
@@ -136,7 +136,7 @@ export async function completeOnboardingTaskAction(formData: FormData) {
     if (!result.rows[0]) redirect('/contractors?error=onboarding-task-not-found');
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'onboarding_task_completed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ taskId: parsed.taskId })]);
   });
-  redirect('/contractors');
+  redirect(`/contractors?taskCompleted=${encodeURIComponent(parsed.taskId)}`);
 }
 
 export async function upsertComplianceRecordAction(formData: FormData) {
@@ -153,7 +153,7 @@ export async function upsertComplianceRecordAction(formData: FormData) {
     );
   });
   await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.compliance_record_created', entityType: 'contractor_compliance_record', entityId: result.rows[0]!.id });
-  redirect('/contractors');
+  redirect(`/contractors?complianceRecord=${encodeURIComponent(result.rows[0]!.id)}`);
 }
 
 export async function verifyComplianceRecordAction(formData: FormData) {
@@ -163,7 +163,7 @@ export async function verifyComplianceRecordAction(formData: FormData) {
     const result = await db.query<{ contractor_id: string }>(`update contractor_compliance_records set status='verified',verified_by=$3,verified_at=now(),updated_at=now() where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, id, context.session.userId]);
     if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'compliance_record_verified',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ recordId: id })]);
   });
-  redirect('/contractors');
+  redirect(`/contractors?complianceVerified=${encodeURIComponent(id)}`);
 }
 
 export async function activateSyntheticContractorAction(formData: FormData) {
@@ -176,7 +176,7 @@ export async function activateSyntheticContractorAction(formData: FormData) {
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_operational_activation','{}')`, [context.organizationId, contractorId, context.session.userId]);
     await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.synthetic_activation', entityType: 'contractor', entityId: contractorId }, db);
   });
-  redirect('/contractors');
+  redirect(`/contractors?contractorActivated=${encodeURIComponent(contractorId)}`);
 }
 
 
@@ -194,7 +194,7 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
     successful_completion: ['active'],
     post_title_retention: ['completed']
   };
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const lifecycleEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const current = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, parsed.contractorId]);
     const sourceStatus = current.rows[0]?.status;
     if (!sourceStatus || !allowedSourceStates[parsed.transition].includes(sourceStatus)) redirect('/contractors?error=invalid-lifecycle-transition');
@@ -221,24 +221,26 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
     if (parsed.transition === 'voluntary_termination') {
       await db.query(`update equipment_assignments set status='ended',ended_at=coalesce(ended_at,now()) where organization_id=$1 and contractor_id=$2 and status='active'`, [context.organizationId, parsed.contractorId]);
     }
-    await db.query(
-      `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`,
+    const lifecycleEvent = await db.query<{ id: string }>(
+      `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5) returning id`,
       [context.organizationId, parsed.contractorId, context.session.userId, parsed.transition, JSON.stringify({ notes: parsed.notes, manualReviewRequired: true })]
     );
     await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: `contractor.${parsed.transition}`, entityType: 'contractor', entityId: parsed.contractorId, afterHash: objectHash(parsed) }, db);
+    return lifecycleEvent.rows[0]!.id;
   });
-  redirect('/contractors');
+  redirect(`/contractors?lifecycleEvent=${encodeURIComponent(lifecycleEventId)}`);
 }
 
 export async function updateEquipmentDetailsAction(formData: FormData) {
   const context = await requirePermission('equipment.write');
   const parsed = z.object({ equipmentId: uuid, acquisitionDate: z.string().optional(), acquisitionCostCents: z.coerce.number().int().min(0).optional(), financingSource: z.string().max(160).optional(), mileage: z.coerce.number().min(0).optional(), conditionStatus: z.enum(['unknown','serviceable','inspection_required','out_of_service','damaged','disposed']), warrantyExpiration: z.string().optional(), titleStatus: z.enum(['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue']) }).parse(Object.fromEntries(formData));
   if ((parsed.acquisitionDate && !isIsoDateString(parsed.acquisitionDate)) || (parsed.warrantyExpiration && !isIsoDateString(parsed.warrantyExpiration))) redirect('/equipment?error=invalid-equipment-dates');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const equipmentEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await db.query(`update equipment_units set acquisition_date=nullif($3,'')::date,acquisition_cost_cents=$4,financing_source=$5,mileage=$6,condition_status=$7,warranty_expiration=nullif($8,'')::date,title_status=$9,updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.acquisitionDate || '', parsed.acquisitionCostCents ?? null, parsed.financingSource || null, parsed.mileage ?? null, parsed.conditionStatus, parsed.warrantyExpiration || '', parsed.titleStatus]);
-    await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,condition_status,payload,synthetic) values($1,$2,$3,'acquisition',$4,$5,$6,$7,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.mileage ?? null, parsed.acquisitionCostCents ?? null, parsed.conditionStatus, JSON.stringify({ financingSource: parsed.financingSource || null, titleStatus: parsed.titleStatus })]);
+    const insertedEvent = await db.query<{ id: string }>(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,condition_status,payload,synthetic) values($1,$2,$3,'acquisition',$4,$5,$6,$7,true) returning id`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.mileage ?? null, parsed.acquisitionCostCents ?? null, parsed.conditionStatus, JSON.stringify({ financingSource: parsed.financingSource || null, titleStatus: parsed.titleStatus })]);
+    return insertedEvent.rows[0]!.id;
   });
-  redirect('/equipment');
+  redirect(`/equipment?event=${encodeURIComponent(equipmentEventId)}`);
 }
 
 export async function addEquipmentHistoryEventAction(formData: FormData) {
@@ -267,7 +269,7 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
       await auditLog({ organizationId: context.organizationId, contractorId: result.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assignment_ended', entityType: 'equipment_assignment', entityId: assignmentId }, db);
     }
   });
-  redirect('/equipment');
+  redirect(`/equipment?assignmentEnded=${encodeURIComponent(assignmentId)}`);
 }
 
 export async function createPurchaseScheduleAction(formData: FormData) {
@@ -348,7 +350,7 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     throw error;
   }
   if (!result) throw new Error('purchase schedule not created');
-  redirect('/ownership-progress');
+  redirect(`/ownership-progress?schedule=${encodeURIComponent(result)}`);
 }
 
 export async function recordPurchasePaymentAction(formData: FormData) {
@@ -397,7 +399,7 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   }
   if (outcome.status === 'duplicate') redirect('/ownership-progress?duplicate=payment');
   if (outcome.status === 'conflict') redirect('/ownership-progress?error=payment-idempotency-conflict');
-  redirect('/ownership-progress');
+  redirect(`/ownership-progress?payment=${encodeURIComponent(outcome.paymentId)}`);
 }
 
 function candidateTitleTransferStatus(eventType: string, eventStatus: string) {
@@ -496,7 +498,7 @@ export async function recordTitleTransferEventAction(formData: FormData) {
     throw error;
   }
   if (outcome.kind === 'conflict') redirect('/ownership-progress?error=title-event-idempotency-conflict');
-  redirect(outcome.kind === 'duplicate' ? '/ownership-progress?duplicate=title-event' : '/ownership-progress');
+  redirect(outcome.kind === 'duplicate' ? '/ownership-progress?duplicate=title-event' : `/ownership-progress?titleEvent=${encodeURIComponent(outcome.titleEventId)}`);
 }
 
 export async function submitContractorDisputeAction(formData: FormData) {
@@ -518,5 +520,5 @@ export async function updateDisputeStatusAction(formData: FormData) {
     const result = await db.query<{ contractor_id: string }>(`update contractor_disputes set status=$3,resolution_summary=coalesce($4,resolution_summary),resolved_at=case when $3 in ('resolved','closed') then now() else resolved_at end,updated_at=now(),assigned_to=$5 where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, parsed.disputeId, parsed.status, parsed.resolutionSummary || null, context.session.userId]);
     if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
   });
-  redirect('/disputes');
+  redirect(`/disputes?dispute=${encodeURIComponent(parsed.disputeId)}&status=${encodeURIComponent(parsed.status)}`);
 }

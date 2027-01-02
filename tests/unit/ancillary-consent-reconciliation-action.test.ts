@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { recordAncillaryConsentReconciliationAction } from '@/lib/actions/ancillary';
 
@@ -24,6 +24,12 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+
+// 0307-genus harness completion: the reconciliation action appends audit_events through the
+// governed write path. Production request serving always carries the server-side session
+// binding login minted, so the positive arrangement activates the raw cookie token whose real
+// hash derivation resolves that binding.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 function form(input: Record<string, string>) {
   const data = new FormData();
@@ -64,6 +70,7 @@ async function seedService(tag: string) {
 describe('recordAncillaryConsentReconciliationAction live-silence repair', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    activateSessionHarnessToken(null);
   });
 
   it('redirects with the created external-reconciliation evidence id and exact replay verifies the same row', async () => {
@@ -78,6 +85,7 @@ describe('recordAncillaryConsentReconciliationAction live-silence repair', () =>
       contractorIds: []
     }));
 
+    await arrangeAndActivateActorSession(setup.organizationId, setup.ownerId);
     const consent = await migrationFixtureDb(async (db) => createAncillaryConsentFixture(db, {
       organizationId: setup.organizationId,
       contractorId,
