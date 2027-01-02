@@ -1,4 +1,4 @@
-# SWARM BOT early warnings — current (2027-01-02T12:46:02.221Z)
+# SWARM BOT early warnings — current (2027-01-02T13:02:06.385Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **0**.
 
@@ -8,5 +8,5 @@ Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **0**.
 | critical | noe | dead | 15d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 16d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 9d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 42m | cloud/evidence-only | Security review/verdict relay | 2027-01-02T12:03:22.000Z |
+| warning | security-reviewer | idle | 58m | cloud/evidence-only | Security review/verdict relay | 2027-01-02T12:03:22.000Z |
 
