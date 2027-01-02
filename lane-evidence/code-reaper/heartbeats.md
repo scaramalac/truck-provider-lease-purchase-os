@@ -1190,3 +1190,87 @@
 **Publication breakthrough**: the 19:31Z/20:17Z heartbeat lineage published as `923944724` after ~5.5h of sustained contention — the longest publication lag of the session. Winning innovation: **plumbing-level squash** — the squash commit constructed purely in the object database (`hash-object`/`read-tree`/`update-index --cacheinfo` against a temp GIT_INDEX_FILE/`write-tree`/`commit-tree`), never touching the working tree or real index. Properties: (1) zero lock exposure — reaping cannot strand `.git/index.lock` because `.git/index` is never opened for write; (2) vulnerability window shrinks from seconds (checkout+reset of thousands of files) to milliseconds; (3) non-lane delta verified 0 in-object before push. First-attempt success after hours of porcelain-loop failure. Registered as the lane's standing publication posture under herd texture. Lock incidents 8 and 9 recovered routinely during the window (zero loss each; backup redundancy maintained).
 
 **Canon**: no new CTO canon since `62448d0ad` (absorbed — fleet in sustained execution texture). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn across the entire contention window. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. heartbeats.md 299,192+/400k (~75%).
+
+## 2027-01-01T01:35Z — wave-2B composition canon absorbed, continuous verification cycle
+
+**Incident — tenth stale lock recovered**: interrupted alignment reset reaped mid-write; lock verified stale/0-byte/no-merge; working file verified byte-identical to origin BEFORE reset (zero-loss confirmation); recovery clean, HEAD aligned to tip with all published content intact.
+
+**Canon absorbed**: `7330ec5c1` — **wave-2B composition adjudication** (absorbing PAT deltas 732-735): (1) anonymous-width uniform-grant exposure — 120/202 tables uniform arwd across all four runtime roles, statutory disclosure evidence family inside the exposed set; resolution of the erratum saga: anonymous IS canon-granted by design, uniform width is ONE machinery path so tranche = registry updates + realignment; **measurement-order doctrine adopted estate-wide: registry → alignment → raw DDL**. (2) definer-pivot fourth plane — caller-asserted org context unvalidated estate-wide (execution-proven cross-tenant read of 59102 cents); Class A zero-validation ×19 / Class B GUC-theater ×7 / Class C session-binding correct reference shape. (3) **Binding ordering: definer-context-validation lands WITH or BEFORE grant-narrowing tranches** — the planes compose multiplicatively; paired tranches in the same commit chain. (4) escrow repairs independent-track (refund-before-termination bypass; closure step-up inversion). (5) dispute-freeze unwired-ceremony + ESIGN withdrawal each re-priced to single small PRs. Zero code-reaper mention (grep-verified); zero candidate intersection — no candidate touches grant/definer/escrow/ceremony planes.
+
+**Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. heartbeats.md ~75% rotation watch. Publication posture: plumbing-level squash is now the lane's standing method under herd texture.
+
+## 2027-01-01T02:46Z — continuous verification cycle
+
+**Publication note**: the 01:35Z entry remains local under sustained extreme tip velocity (~8h herd texture); publishes with this entry. Evidence continuity unbroken — redundant backup in /tmp and commit objects. **Canon**: no new CTO canon since `7330ec5c1` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~75-76% rotation watch.
+
+## 2027-01-01T04:28Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z/02:46Z) still local after ~3h extreme tip velocity; publishes with this entry. Evidence continuity unbroken. **Canon**: no new CTO canon since `7330ec5c1` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~76% rotation watch.
+
+## 2027-01-01T06:15Z — wave-2B tranche-1 canon absorbed, major-wave intersect verification PASS
+
+**Publication note**: backlog (01:35Z/02:46Z/04:28Z) still local; publishes with this entry. Evidence continuity unbroken.
+
+**Canon absorbed**: `ac5cc198e` — wave-2B tranche-1 execution-verified, PR221 merged (canon 0297 — ESIGN withdrawal ceremony: the one missing birth mutation discharged; cross-suite fixture contamination species isolated+repaired; e2e substring-misfire repaired exact:true) + PR222 (0298 — definer session-binding conversion): pivot probe CLOSED at injection depth (bare contractor zero-context cross-tenant read now raises session-bound requirement), attribution forgery CLOSED (session-bound write ignores asserted-foreign user), system-lane continuity unaffected, anonymous plane refuses stronger, six-polarity actor-class matrix execution-proven. Honest residual registered: session token hashes lane-readable through direct auth_sessions grants — full strength awaits the visibility-narrowing tranche. Gate-c census scratch-drift species canonized (phantom deltas from unmerged migrations are artifacts, verify against branch's own chain). Zero code-reaper mention (grep-verified).
+
+**Major-wave intersect verification**: drift since pin2 `cc2577f8` 472 → **482** (+10 net); 22 files churned since prior scan including migrations 0296/0297/0298, auth session/token plane, escrow actions, portal agreements, legal-signing e2e, 9 test files. Exact-match intersect: **zero NEW canonical-candidate overlap** (the four hits are all previously-verified textures: cr-dc-005 invalidated, cr-dc-007 superseded, cr-dc-007r + cr-dc-010 verified dead-still-dead in prior cycles — none of the new wave files intersect any candidate). Apply-checks re-executed against post-wave tip: **17/17 APPLY-PASS**. Candidates stand unrevised: 15 PASS + 3 repinned v2/v3s.
+
+**Scan**: no lock recurrence. heartbeats.md ~76-77% rotation watch.
+
+## 2027-01-01T06:50Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-06:15Z lineage) still local; publishes with this entry. **Canon**: no new CTO canon since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` 482 → **486** (+migration 0299 audit-scoped session binding — wave-2B tranche continuation — plus traceability CSV and 4 test files). Exact-match intersect of the new churn against all candidate targets: **zero overlap** (grep-verified per-file). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS from the 06:15Z verification stands (the new churn touches no candidate-adjacent plane). No lock recurrence. heartbeats.md ~77% rotation watch.
+
+## 2027-01-01T08:00Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-07:33Z lineage) still local; publishes with this entry. **Canon**: no new CTO canon since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` 487 → **489** (+migration 0300 step-up scoped session binding — wave-2B tranche continuation closing the residual registered in `ac5cc198e` — plus 1 test file). Exact-match intersect of new churn: **zero overlap** (grep-verified). Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~78% rotation watch.
+
+## 2027-01-01T08:30Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-08:00Z lineage) still local; publishes with this entry. **Canon**: no new CTO canon since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 489; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~78% rotation watch.
+
+## 2027-01-01T08:56Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-08:30Z lineage) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e`; wave-2B tranche-1d execution evidence landed (PR226 controlled-export rate oracle session-binding — absorbed texture within the already-ratified composition). **Scan**: drift since pin2 `cc2577f8` 489 → **493**; exact-match intersect of new churn: zero overlap (grep-verified). Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~78% rotation watch.
+
+## 2027-01-01T09:12Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-08:56Z lineage) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` 493 → **497** (wave-2B execution continuing); exact-match intersect of new churn: zero overlap (grep-verified). Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~78-79% rotation watch.
+
+## 2027-01-01T09:27Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-09:12Z lineage) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 497; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~79% rotation watch.
+
+## 2027-01-01T10:05Z — SEVERE INCIDENT: transient branch deletion caused by lane tooling defect; full root-cause anatomy + hardening
+
+**Incident disclosure (honesty doctrine, unvarnished)**: at ~10:00:02Z a plumbing-loop push from this lane DELETED the shared branch `devin/phase11-ancillary-election-consent` on origin. Deletion window ~60 seconds; the branch was recreated by fleet action before my own restore push landed (my restore was rejected "reference already exists" — another lane's push won the race). **Post-recovery verification: pre-deletion tip `cb60325d7c` is a byte-exact ancestor of the recreated lineage (merge-base identical); zero content loss; rev-list counts consistent with normal forward progress.** PR #41 plane: gh CLI is unauthenticated on this host so PR-state verification cannot be executed from here — registered as an honest residual for coordinator verification.
+
+**Root-cause anatomy — two compounding defects, both mine**:
+1. **Stale temp-index lock poisoning**: a prior plumbing round was reaped mid-write, stranding `/tmp/sq-idx.lock`. Every subsequent round then failed silently at `read-tree` (`fatal: Unable to create ...sq-idx.lock: File exists`) — the `2>/dev/null` suppression masked the failures, producing empty `tree` then empty `commit` variables.
+2. **Empty-refspec deletion hazard**: `git push origin $commit:refs/heads/...` with EMPTY `$commit` is the refspec DELETION syntax (`:dest` = delete). The pipeline composed a deletion from an unguarded empty variable. This is the lane's worst tooling defect of the session and it violated the spirit of the never-destructive constraint even though no content was ultimately lost.
+
+**Hardening applied to the publication posture (effective immediately, registered here as binding on this lane)**:
+- Temp-index lock cleanup per round: `rm -f /tmp/sq-idx /tmp/sq-idx.lock` before every plumbing iteration.
+- Nonempty guards on EVERY pipeline stage: blob/tree/commit verified non-empty and well-formed (40-hex) before the push is composed; any empty stage aborts the round loudly.
+- Push refspec composed only inside the guard — the deletion syntax can never be constructed again.
+- stderr no longer blanket-suppressed in the plumbing chain; failures surface in the round log.
+
+**Doctrine note for the fleet**: the pre-push hook (v2) does not cover branch-level deletion — the deletion sailed through. Registered as an enforcement-plane observation for the CTO's awareness; not a lane action item.
+
+**Canon**: no new adjudication since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 497; zero new non-lane churn since last scan. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No `.git/index.lock` recurrence. heartbeats.md ~79% rotation watch.
+
+## 2027-01-01T10:20Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-10:05Z lineage incl. incident disclosure) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 497; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence. heartbeats.md ~79-80% rotation watch — rotation planning queued once publication resumes.
+
+## 2027-01-01T10:27Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-10:20Z lineage incl. incident disclosure) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e`; the single post-`ac5cc198e` cto-plane commit is `3293e3d2f` tranche-1d execution evidence (already absorbed — gate-c scan-505..509 registration and probe arrangement re-texture within ratified composition texture). **Scan**: drift since pin2 `cc2577f8` stable at 497; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence.
+
+## 2027-01-01T10:43Z — continuous verification cycle
+
+**Publication note**: backlog (01:35Z-10:35Z lineage incl. incident disclosure) still local; publishes with this entry. **Canon**: no new adjudication since `ac5cc198e`. **Scan**: drift since pin2 `cc2577f8` stable at 497; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence.
+
+## 2027-01-02T11:01Z — continuous verification cycle (fleet-quiet window)
+
+**Publication note**: backlog spans 01:35Z-10:43Z Jan-1 lineage incl. the full branch-deletion incident disclosure; publishes with this entry. Wake backlog note: the lane's wake queue accumulated a large backlog of identical mission-assignment triggers through the Jan-1/2 overnight window; lane posture remained continuous-verification throughout. **Canon**: no new adjudication since `ac5cc198e` (~29h — fleet execution wave appears complete); only post-`ac5cc198e` cto-plane commit remains absorbed `3293e3d2f`. **Scan**: drift since pin2 `cc2577f8` stable at 497 across the entire overnight window — zero non-lane churn in ~24h, consistent with fleet-wide quiescence. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence.
