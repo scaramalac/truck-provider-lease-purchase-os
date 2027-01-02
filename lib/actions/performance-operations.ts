@@ -23,9 +23,15 @@ function performanceErrorPath(value: FormDataEntryValue | null, code: string) {
   return `${withoutHash}${withoutHash.includes('?') ? '&' : '?'}error=${code}${hash ? `#${hash}` : ''}`;
 }
 
+function parsePerformanceForm<Schema extends z.ZodTypeAny>(schema: Schema, formData: FormData, errorPath: string): z.infer<Schema> {
+  const parsedResult = schema.safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect(errorPath);
+  return parsedResult.data;
+}
+
 export async function updatePerformanceViolationAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     violationId: uuid,
     expectedRowVersion: rowVersion,
     dataqsStatus: z.enum(['not_filed','filed','under_review','upheld','corrected','dismissed']),
@@ -33,7 +39,7 @@ export async function updatePerformanceViolationAction(formData: FormData) {
     finalDisposition: z.string().max(1000).optional(),
     correctiveAction: z.string().max(2000).optional(),
     returnPath: z.string().optional()
-  }).parse(Object.fromEntries(formData));
+  }), formData, performanceErrorPath(formData.get('returnPath'), 'invalid-performance-review-input'));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_violations set dataqs_status=$3,record_disposition=$4,final_disposition=coalesce($5,final_disposition),corrective_action=coalesce($6,corrective_action)
      where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
@@ -48,7 +54,7 @@ export async function updatePerformanceViolationAction(formData: FormData) {
 
 export async function updatePerformanceEquipmentIncidentAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     incidentId: uuid,
     expectedRowVersion: rowVersion,
     investigationStatus: z.enum(['open','verified_attributable','verified_partially_attributable','not_attributable','non_preventable','disputed','dismissed','closed']),
@@ -58,9 +64,9 @@ export async function updatePerformanceEquipmentIncidentAction(formData: FormDat
     finalRepairCostCents: z.coerce.number().int().min(0).max(100000000).optional(),
     insuranceRecoveryCents: z.coerce.number().int().min(0).max(100000000).optional(),
     returnPath: z.string().optional()
-  }).parse(Object.fromEntries(formData));
+  }), formData, performanceErrorPath(formData.get('returnPath'), 'invalid-performance-review-input'));
   if (['verified_attributable','verified_partially_attributable'].includes(parsed.investigationStatus) && ['non_preventable','not_applicable','unresolved'].includes(parsed.preventabilityStatus)) {
-    throw new Error('attributable equipment findings require a preventability determination');
+    redirect(performanceErrorPath(formData.get('returnPath'), 'attributable-preventability-required'));
   }
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_equipment_incidents set investigation_status=$3,preventability_status=$4,responsible_party_type=$5,scoring_excluded=$6,final_repair_cost_cents=coalesce($7,final_repair_cost_cents),insurance_recovery_cents=coalesce($8,insurance_recovery_cents)
@@ -76,7 +82,7 @@ export async function updatePerformanceEquipmentIncidentAction(formData: FormDat
 
 export async function updatePerformanceComplaintAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     complaintId: uuid,
     expectedRowVersion: rowVersion,
     investigationStatus: z.enum(['open','substantiated','partially_substantiated','unsubstantiated','disputed','dismissed','resolved']),
@@ -86,8 +92,8 @@ export async function updatePerformanceComplaintAction(formData: FormData) {
     correctiveAction: z.string().max(2000).optional(),
     scoringIncluded: z.preprocess((value) => value === 'on' || value === 'true', z.boolean()),
     returnPath: z.string().optional()
-  }).parse(Object.fromEntries(formData));
-  if (parsed.scoringIncluded && !['substantiated','partially_substantiated'].includes(parsed.investigationStatus)) throw new Error('only substantiated complaints can be score-included');
+  }), formData, performanceErrorPath(formData.get('returnPath'), 'invalid-performance-review-input'));
+  if (parsed.scoringIncluded && !['substantiated','partially_substantiated'].includes(parsed.investigationStatus)) redirect(performanceErrorPath(formData.get('returnPath'), 'score-inclusion-requires-substantiated-complaint'));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_complaints set investigation_status=$3,severity=$4,responsible_party_type=$5,resolution=coalesce($6,resolution),corrective_action=coalesce($7,corrective_action),scoring_included=$8
      where organization_id=$1 and id=$2 and row_version=$9 returning id,contractor_id`,
@@ -102,18 +108,18 @@ export async function updatePerformanceComplaintAction(formData: FormData) {
 
 export async function updatePerformanceLoadOutcomeAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     loadOfferId: uuid,
     expectedRowVersion: rowVersion,
     outcomeStatus: z.enum(['pending','completed','failed_attributable','failed_not_attributable','cancelled','excluded']),
     responsibilityType: z.enum(['driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved','not_applicable']),
     noncompletionReason: z.string().max(2000).optional(),
     returnPath: z.string().optional()
-  }).parse(Object.fromEntries(formData));
+  }), formData, performanceErrorPath(formData.get('returnPath'), 'invalid-performance-review-input'));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ response_status: string }>(`select response_status from performance_load_offers where organization_id=$1 and id=$2`, [context.organizationId, parsed.loadOfferId]);
-    if (!existing.rows[0]) throw new Error('performance load offer not found');
-    if (['safety_refusal','protected_refusal'].includes(existing.rows[0].response_status) && parsed.outcomeStatus === 'failed_attributable') throw new Error('protected or safety refusals cannot be marked attributable failures');
+    if (!existing.rows[0]) redirect(performanceErrorPath(formData.get('returnPath'), 'load-offer-not-found'));
+    if (['safety_refusal','protected_refusal'].includes(existing.rows[0].response_status) && parsed.outcomeStatus === 'failed_attributable') redirect(performanceErrorPath(formData.get('returnPath'), 'protected-refusal-not-attributable-failure'));
     return db.query<{ id: string; contractor_id: string | null }>(
       `update performance_load_offers set outcome_status=$3,responsibility_type=$4,noncompletion_reason=coalesce($5,noncompletion_reason)
        where organization_id=$1 and id=$2 and row_version=$6 returning id,contractor_id`,
@@ -129,7 +135,7 @@ export async function updatePerformanceLoadOutcomeAction(formData: FormData) {
 
 export async function updatePerformanceComplianceRecordAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     complianceRecordId: uuid,
     expectedRowVersion: rowVersion,
     status: z.enum(['pending','completed_on_time','completed_late','missed','exempt','system_outage','not_applicable','under_review']),
@@ -137,9 +143,9 @@ export async function updatePerformanceComplianceRecordAction(formData: FormData
     evidenceSummary: z.string().max(3000).optional(),
     exemptionReason: z.string().max(1000).optional(),
     returnPath: z.string().optional()
-  }).parse(Object.fromEntries(formData));
-  if (['completed_on_time','completed_late','missed'].includes(parsed.status) && parsed.verificationStatus !== 'verified') throw new Error('completion or missed-status scoring evidence must be verified before confirmation');
-  if (['exempt','system_outage','not_applicable'].includes(parsed.status) && !(parsed.exemptionReason ?? '').trim()) throw new Error('exempt, outage and not-applicable statuses require a reason');
+  }), formData, performanceErrorPath(formData.get('returnPath'), 'invalid-performance-review-input'));
+  if (['completed_on_time','completed_late','missed'].includes(parsed.status) && parsed.verificationStatus !== 'verified') redirect(performanceErrorPath(formData.get('returnPath'), 'compliance-evidence-not-verified'));
+  if (['exempt','system_outage','not_applicable'].includes(parsed.status) && !(parsed.exemptionReason ?? '').trim()) redirect(performanceErrorPath(formData.get('returnPath'), 'exemption-reason-required'));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_compliance_records set status=$3,verification_status=$4,evidence_summary=coalesce($5,evidence_summary),exemption_reason=coalesce($6,exemption_reason),completed_at=case when $3 in ('completed_on_time','completed_late') and completed_at is null then now() else completed_at end,scoring_included=case when $3 in ('completed_late','missed') and $4='verified' then true else false end
      where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
@@ -154,7 +160,7 @@ export async function updatePerformanceComplianceRecordAction(formData: FormData
 
 export async function recordPerformanceQualificationStatusAction(formData: FormData) {
   const context = await requirePermission('performance.screening.review');
-  const parsed = z.object({
+  const parsed = parsePerformanceForm(z.object({
     driverId: uuid,
     status: z.enum(['qualified','qualification_review_required','temporarily_restricted','legally_ineligible_to_operate']),
     effectiveFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -163,13 +169,13 @@ export async function recordPerformanceQualificationStatusAction(formData: FormD
     medicalQualificationStatus: z.enum(['current','expiring','expired','unknown']).optional(),
     clearinghouseStatus: z.enum(['not_applicable','clear','limited_query_required','full_query_required','prohibited','unknown']).optional(),
     accessPurpose: z.string().min(10).max(1000)
-  }).parse(Object.fromEntries(formData));
+  }), formData, '/performance/screening?error=invalid-qualification-status-input');
   if (parsed.status === 'legally_ineligible_to_operate' && !context.roles.some((role) => ['company_owner','executive_management','compliance'].includes(role))) {
-    throw new Error('legal ineligibility status requires authorized compliance review');
+    redirect('/performance/screening?error=legal-ineligibility-requires-compliance-authority');
   }
   const id = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const driver = await db.query<{ id: string; contractor_id: string | null }>(`select id,contractor_id from performance_drivers where organization_id=$1 and id=$2`, [context.organizationId, parsed.driverId]);
-    if (!driver.rows[0]) throw new Error('performance driver not found');
+    if (!driver.rows[0]) redirect('/performance/screening?error=performance-driver-not-found');
     const result = await db.query<{ id: string }>(
       `insert into performance_qualification_statuses(organization_id,driver_id,status,effective_from,reason,license_expiration,medical_qualification_status,clearinghouse_status,access_purpose,synthetic)
        values($1,$2,$3,$4::date,$5,$6::date,$7,$8,$9,true) returning id`,

@@ -158,7 +158,7 @@ export async function reviewPerformanceDisputeAction(formData: FormData) {
 function numericField(formData: FormData, name: string, fallback: number, options: { min?: number; max?: number } = {}) {
   const raw = String(formData.get(name) ?? '').trim();
   const value = raw === '' ? fallback : Number(raw);
-  if (!Number.isFinite(value) || value < (options.min ?? -1_000_000) || value > (options.max ?? 1_000_000)) throw new Error(`invalid numeric performance policy field ${name}`);
+  if (!Number.isFinite(value) || value < (options.min ?? -1_000_000) || value > (options.max ?? 1_000_000)) redirect('/performance?error=invalid-policy-numeric-input');
   return value;
 }
 
@@ -173,11 +173,11 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
       id: string; policy_id: string; version_number: number; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown>; prohibited_use_rules: Record<string, unknown>;
     }>(`select id,policy_id,version_number,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules,prohibited_use_rules from performance_scorecard_policy_versions where organization_id=$1 and id=$2`, [context.organizationId, parsed.sourceVersionId]);
     const sourceRow = source.rows[0];
-    if (!sourceRow) throw new Error('source performance policy version not found');
+    if (!sourceRow) redirect('/performance?error=policy-source-version-not-found');
     const next = await db.query<{ next: string }>(`select coalesce(max(version_number),0)+1 next from performance_scorecard_policy_versions where organization_id=$1 and policy_id=$2`, [context.organizationId, sourceRow.policy_id]);
     const categoryWeights = Object.fromEntries(Object.keys(performanceCategoryWeights).map((category) => [category, numericField(formData, `weight:${category}`, Number(sourceRow.category_weights[category] ?? 0), { min: 0, max: 100 })]));
     const weightTotal = Object.values(categoryWeights).reduce((sum, value) => sum + value, 0);
-    if (Math.abs(weightTotal - 100) > 0.0001) throw new Error('performance category weights must total 100');
+    if (Math.abs(weightTotal - 100) > 0.0001) redirect('/performance?error=policy-category-weights-total-100');
     const safetyCeilings = {
       serious: numericField(formData, 'ceiling:serious', Number(sourceRow.safety_ceilings.serious ?? 79), { min: 0, max: 100 }),
       major: numericField(formData, 'ceiling:major', Number(sourceRow.safety_ceilings.major ?? 59), { min: 0, max: 100 }),
@@ -190,13 +190,13 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
       provisionalCoveragePercent: numericField(formData, 'quality:provisionalCoveragePercent', Number(sourceRow.exposure_requirements.provisionalCoveragePercent ?? 70), { min: 0, max: 100 })
     };
     if (Number(exposureRequirements.provisionalCoveragePercent) >= Number(exposureRequirements.standardCoveragePercent)) {
-      throw new Error('provisional coverage threshold must be below the standard coverage threshold');
+      redirect('/performance?error=provisional-coverage-below-standard-required');
     }
     const applicableSubjectTypes = ['driver', 'contractor'].filter((subject) => formData.get(`population:subject:${subject}`) === 'on');
-    if (applicableSubjectTypes.length === 0) throw new Error('at least one performance subject population must remain applicable');
+    if (applicableSubjectTypes.length === 0) redirect('/performance?error=performance-subject-population-required');
     const driverTypeChoices = ['company_driver','owner_operator','lease_purchase_contractor','contractor_owned_tractor','additional_contractor_driver','team_driver'];
     const applicableDriverTypes = driverTypeChoices.filter((driverType) => formData.get(`population:driver:${driverType}`) === 'on');
-    if (applicableSubjectTypes.includes('driver') && applicableDriverTypes.length === 0) throw new Error('at least one driver population must remain applicable when driver scoring is enabled');
+    if (applicableSubjectTypes.includes('driver') && applicableDriverTypes.length === 0) redirect('/performance?error=driver-population-required');
     exposureRequirements.applicableSubjectTypes = applicableSubjectTypes;
     exposureRequirements.applicableDriverTypes = applicableDriverTypes;
     const recencyWeights: Record<string, unknown> = {
@@ -208,7 +208,7 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
       days91Plus: numericField(formData, 'recency:days91Plus', Number(sourceRow.recency_weights.days91Plus ?? 0.25), { min: 0, max: 1 })
     };
     if (!(Number(recencyWeights.days0To30) >= Number(recencyWeights.days31To60) && Number(recencyWeights.days31To60) >= Number(recencyWeights.days61To90) && Number(recencyWeights.days61To90) >= Number(recencyWeights.days91Plus))) {
-      throw new Error('recency weights must be non-increasing for older periods');
+      redirect('/performance?error=recency-weights-non-increasing-required');
     }
     const dataQualityRules: Record<string, unknown> = {
       ...sourceRow.data_quality_rules,
@@ -257,7 +257,7 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
     }
     const copied = await db.query<{ category_code: string; total: string }>(`select category_code,sum(max_points)::text total from performance_metric_definitions where organization_id=$1 and policy_version_id=$2 and enabled=true group by category_code`, [context.organizationId, newVersionId]);
     for (const row of copied.rows) {
-      if (Math.abs(Number(row.total) - Number(categoryWeights[row.category_code] ?? 0)) > 0.0001) throw new Error(`enabled metric points for ${row.category_code} must equal category weight`);
+      if (Math.abs(Number(row.total) - Number(categoryWeights[row.category_code] ?? 0)) > 0.0001) redirect('/performance?error=enabled-metric-points-must-match-category-weight');
     }
     const configHash = hash({ categoryWeights, safetyCeilings, exposureRequirements, recencyWeights, dataQualityRules, metrics: metricConfigurations, effectiveFrom: parsed.effectiveFrom });
     await db.query(`update performance_scorecard_policy_versions set config_hash=$3 where organization_id=$1 and id=$2`, [context.organizationId, newVersionId, configHash]);
@@ -274,10 +274,10 @@ export async function transitionPerformancePolicyVersionAction(formData: FormDat
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ status: string; created_by: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown> }>(`select status,created_by,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules from performance_scorecard_policy_versions where organization_id=$1 and id=$2`, [context.organizationId, parsed.policyVersionId]);
     const row = existing.rows[0];
-    if (!row) throw new Error('performance policy version not found');
+    if (!row) redirect('/performance?error=performance-policy-version-not-found');
     validatePerformancePolicyConfiguration({ categoryWeights: row.category_weights, safetyCeilings: row.safety_ceilings, exposureRequirements: row.exposure_requirements, recencyWeights: row.recency_weights });
     assertSafePerformanceDataQualityRules(row.data_quality_rules);
-    if (parsed.transition === 'submit' && row.status !== 'draft') throw new Error('only draft policy versions can be submitted');
+    if (parsed.transition === 'submit' && row.status !== 'draft') redirect('/performance?error=only-draft-policy-versions-can-be-submitted');
     if (['submit','approve_synthetic'].includes(parsed.transition)) {
       const consistency = await db.query<{ weight_total: string; mismatched_categories: string; enabled_total: string }>(
         `select
@@ -289,14 +289,14 @@ export async function transitionPerformancePolicyVersionAction(formData: FormDat
       );
       const check = consistency.rows[0];
       if (!check || Math.abs(Number(check.weight_total) - 100) > 0.0001 || Number(check.mismatched_categories) !== 0 || Math.abs(Number(check.enabled_total) - 100) > 0.0001) {
-        throw new Error('performance policy category weights and enabled metric points must each total 100');
+        redirect('/performance?error=policy-configuration-totals-invalid');
       }
     }
     if (parsed.transition === 'approve_synthetic') {
-      if (row.status !== 'pending_management_approval') throw new Error('policy version must be pending approval');
-      if (row.created_by === context.session.userId) throw new Error('policy creator cannot approve the same version');
+      if (row.status !== 'pending_management_approval') redirect('/performance?error=policy-version-not-pending-approval');
+      if (row.created_by === context.session.userId) redirect('/performance?error=independent-policy-approval-required');
     }
-    if (parsed.transition === 'reject' && !['draft','pending_management_approval'].includes(row.status)) throw new Error('only draft or pending policy versions can be rejected');
+    if (parsed.transition === 'reject' && !['draft','pending_management_approval'].includes(row.status)) redirect('/performance?error=only-draft-or-pending-policy-versions-can-be-rejected');
     const status = parsed.transition === 'submit' ? 'pending_management_approval' : parsed.transition === 'approve_synthetic' ? 'approved_for_synthetic_modeling' : 'rejected';
     return db.query<{ id: string }>(
       `update performance_scorecard_policy_versions set status=$3,management_approved_by=case when $3='approved_for_synthetic_modeling' then $4 else management_approved_by end,management_approved_at=case when $3='approved_for_synthetic_modeling' then now() else management_approved_at end,immutable=case when $3='approved_for_synthetic_modeling' then true else immutable end
@@ -306,7 +306,7 @@ export async function transitionPerformancePolicyVersionAction(formData: FormDat
       [context.organizationId, parsed.policyVersionId, status, context.session.userId, parsed.expectedRowVersion]
     );
   });
-  if (!updated.rows[0]) throw new Error('performance policy version changed or transition is no longer valid');
+  if (!updated.rows[0]) redirect('/performance?error=stale-or-missing-performance-policy-version');
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: `performance.policy_${parsed.transition}`, entityType: 'performance_scorecard_policy_version', entityId: updated.rows[0]?.id ?? parsed.policyVersionId, afterHash: objectHash(parsed) });
   revalidatePath('/performance/policy');
   redirect('/performance/policy?policy=updated');
