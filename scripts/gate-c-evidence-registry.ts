@@ -10267,6 +10267,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove when the readback no longer requires migration-owner fixture access or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..559 same-genus ratified",
     presence: "required",
+  },
+  {
+    id: "scan-563",
+    file: "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+    line: 130,
+    sqlSha256: "1ffb05ac42e8f1efcbdf973e3439a334ede4154fcf1785fd16b2fcd9e66dc754",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["auth_sessions"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO real-defect repairs REAL-001..005 session-binding tranche 0307-0311",
+    justification: "Exact migration-owner fixture arrangement inserting an auth_sessions row for the settlement-floor lifecycle portal-dispute harness — production request lanes always carry a server-side session binding, so atoms driving governed settlement-floor actions arrange exactly what production provides (session_token_hash arrangement only, never a genuine credential). Line shifted by the canon merge carrying PR252 protected-floor dispute initiation; re-registered occurrence-specifically at the post-merge line. Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..562.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..562 same-genus ratified",
+    presence: "required",
   }
 
 ];
