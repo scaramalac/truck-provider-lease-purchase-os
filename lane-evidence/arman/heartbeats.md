@@ -303,3 +303,6 @@ New heartbeats append below this header.
 - Corroborated SR direct-table audit forgery execution proof — all bytes exact; additive atomicity-coverage inversion filed (in-transaction branch = dominant high-stakes path, bypasses 0299 conversion in honest operation).
 - T1 contractor-refusal anomaly re-registered open — zero restrictive policies estate-wide verified with positive control; bytes do not explain refusal.
 - Standing watch: tranche-2 grant narrowing, determination-pinning tail, transport settlement-consistency census unread.
+
+## 2027-01-02 continued
+- Corroborated transport settlement internal-consistency census — all statically decidable bytes exact; composition-window escape genus named (forfeiture = estate's only post-composition additive line species); arithmetic recomputation honestly un-reproduced (DB unreachable).
