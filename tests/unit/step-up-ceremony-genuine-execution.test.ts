@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { withDbContext } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization } from './helpers';
 
 
 // the genuine production invocation path: the ceremony executes on the management lane,
 // with the organization context the action layer carries in production
-async function managementDb<T>(work: (client: PoolClient) => Promise<T>, organizationId?: string): Promise<T> {
-  return withDbContext({ actorType: 'management', organizationId: organizationId ?? null }, work);
+async function managementDb<T>(work: (client: PoolClient) => Promise<T>, organizationId?: string, sessionTokenHash?: string): Promise<T> {
+  return withDbContext({ actorType: 'management', organizationId: organizationId ?? null, sessionTokenHash: sessionTokenHash ?? null }, work);
 }
 
 // FINDING-1 executability pin — lane-evidence/cto/adjudication-finding1-stepup-ceremony-role-axis-2026-12-27.md
@@ -33,25 +33,23 @@ const MANAGEMENT_PLANE_ROLES = [
 ] as const;
 
 async function fixtureActor(tag: string, roles: string[]) {
-  return migrationFixtureDb(async (db) => {
-    const orgId = await firstOrganization();
+  const orgId = await firstOrganization();
+  const tokenHash = createHash('sha256').update(`f1-${tag}-${Date.now()}`).digest('hex');
+  const userId = await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email, full_name, status) values($1, 'F1 Genuine Probe', 'active') returning id`,
       [`f1-genuine-${tag}-${Date.now()}@probe.invalid`]
     );
-    const userId = user.rows[0]!.id;
-    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, userId]);
+    const id = user.rows[0]!.id;
+    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, id]);
     for (const role of roles) {
-      await db.query(`insert into user_roles(organization_id, user_id, role_code) values($1,$2,$3)`, [orgId, userId, role]);
+      await db.query(`insert into user_roles(organization_id, user_id, role_code) values($1,$2,$3)`, [orgId, id, role]);
     }
-    await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:probe-secret', now())`, [userId]);
-    const tokenHash = createHash('sha256').update(`f1-${tag}-${Date.now()}`).digest('hex');
-    await db.query(
-      `insert into auth_sessions(user_id, session_token_hash, expires_at, selected_organization_id) values($1,$2, now() + interval '1 hour', $3)`,
-      [userId, tokenHash, orgId]
-    );
-    return { orgId, userId, tokenHash };
+    await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:probe-secret', now())`, [id]);
+    return id;
   });
+  await arrangeSessionBindingForLiteralHash(orgId, userId, tokenHash);
+  return { orgId, userId, tokenHash };
 }
 
 // monotonic per-enrollment: each fixture user is fresh, so a time-derived step is always ahead
@@ -78,7 +76,7 @@ describe('FINDING-1: genuine step-up ceremony execution (anti-arrangement pin)',
       // by omitting the organization context the production lane carries)
       const evidence = await managementDb(async (db) =>
         db.query<{ action_class: string }>('select action_class from privileged_step_up_verifications where id=$1 and organization_id=$2', [evidenceId, orgId])
-      , orgId);
+      , orgId, tokenHash);
       expect(evidence.rows[0]!.action_class).toBe('financial_approval');
     }
   });
@@ -124,14 +122,8 @@ describe('FINDING-1: genuine step-up ceremony execution (anti-arrangement pin)',
     await managementDb(async (db) => {
       await db.query('select record_privileged_step_up_ceremony($1,$2,$3,$4,$5)', [tokenHash, orgId, 'financial_approval', step, 'totp']);
     });
-    const { tokenHash: secondSession } = await migrationFixtureDb(async (db) => {
-      const second = createHash('sha256').update(`f1-replay-second-${Date.now()}`).digest('hex');
-      await db.query(
-        `insert into auth_sessions(user_id, session_token_hash, expires_at, selected_organization_id) values($1,$2, now() + interval '1 hour', $3)`,
-        [userId, second, orgId]
-      );
-      return { tokenHash: second };
-    });
+    const secondSession = createHash('sha256').update(`f1-replay-second-${Date.now()}`).digest('hex');
+    await arrangeSessionBindingForLiteralHash(orgId, userId, secondSession);
     await managementDb(async (db) => {
       await expect(
         db.query('select record_privileged_step_up_ceremony($1,$2,$3,$4,$5)', [secondSession, orgId, 'financial_approval', step, 'totp'])

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { withDbContext, systemDb } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization } from './helpers';
 
 // REAL-003 interim narrowing regression atoms (lane real003-stepup-otp-authority-design,
 // migration 0311). The core defect — caller-parametric OTP-step authority — is design-stratum
@@ -16,8 +16,8 @@ import { firstOrganization } from './helpers';
 
 type Db = Pick<PoolClient, 'query'>;
 
-async function managementDb<T>(work: (client: PoolClient) => Promise<T>, organizationId?: string): Promise<T> {
-  return withDbContext({ actorType: 'management', organizationId: organizationId ?? null }, work);
+async function managementDb<T>(work: (client: PoolClient) => Promise<T>, organizationId?: string, sessionTokenHash?: string): Promise<T> {
+  return withDbContext({ actorType: 'management', organizationId: organizationId ?? null, sessionTokenHash: sessionTokenHash ?? null }, work);
 }
 
 function genuineStep() {
@@ -25,27 +25,25 @@ function genuineStep() {
 }
 
 async function fixtureActor(tag: string, confirmed: boolean) {
-  return migrationFixtureDb(async (db) => {
-    const orgId = await firstOrganization();
+  const orgId = await firstOrganization();
+  const tokenHash = createHash('sha256').update(`r3-${tag}-${Date.now()}`).digest('hex');
+  const userId = await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email, full_name, status) values($1, 'R3 Probe', 'active') returning id`,
       [`r3-${tag}-${Date.now()}@probe.invalid`]
     );
-    const userId = user.rows[0]!.id;
-    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, userId]);
-    await db.query(`insert into user_roles(organization_id, user_id, role_code) values($1,$2,$3)`, [orgId, userId, 'company_owner']);
+    const id = user.rows[0]!.id;
+    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, id]);
+    await db.query(`insert into user_roles(organization_id, user_id, role_code) values($1,$2,$3)`, [orgId, id, 'company_owner']);
     if (confirmed) {
-      await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:r3-probe-secret', now())`, [userId]);
+      await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:r3-probe-secret', now())`, [id]);
     } else {
-      await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:r3-probe-secret', null)`, [userId]);
+      await db.query(`insert into mfa_enrollments(user_id, secret_ciphertext, confirmed_at) values($1,'v1:r3-probe-secret', null)`, [id]);
     }
-    const tokenHash = createHash('sha256').update(`r3-${tag}-${Date.now()}`).digest('hex');
-    await db.query(
-      `insert into auth_sessions(user_id, session_token_hash, expires_at, selected_organization_id) values($1,$2, now() + interval '1 hour', $3)`,
-      [userId, tokenHash, orgId]
-    );
-    return { orgId, userId, tokenHash };
+    return id;
   });
+  await arrangeSessionBindingForLiteralHash(orgId, userId, tokenHash);
+  return { orgId, userId, tokenHash };
 }
 
 describe('REAL-003 interim narrowing atoms (0311)', () => {
@@ -89,7 +87,7 @@ describe('REAL-003 interim narrowing atoms (0311)', () => {
     expect(evidenceId).toBeTruthy();
     const evidence = await managementDb(async (db) =>
       db.query<{ consumed_otp_step: string }>('select consumed_otp_step::text from privileged_step_up_verifications where id=$1 and organization_id=$2', [evidenceId, orgId])
-    , orgId);
+    , orgId, tokenHash);
     expect(Number(evidence.rows[0]!.consumed_otp_step), 'consumed step must be pinned on the evidence row for defender cross-checking').toBe(step);
   });
 
@@ -99,14 +97,8 @@ describe('REAL-003 interim narrowing atoms (0311)', () => {
     await managementDb(async (db) => {
       await db.query('select record_privileged_step_up_ceremony($1,$2,$3,$4,$5)', [tokenHash, orgId, 'financial_approval', step, 'totp']);
     });
-    const second = await migrationFixtureDb(async (db) => {
-      const hash = createHash('sha256').update(`r3-replay-second-${Date.now()}`).digest('hex');
-      await db.query(
-        `insert into auth_sessions(user_id, session_token_hash, expires_at, selected_organization_id) values($1,$2, now() + interval '1 hour', $3)`,
-        [userId, hash, orgId]
-      );
-      return hash;
-    });
+    const second = createHash('sha256').update(`r3-replay-second-${Date.now()}`).digest('hex');
+    await arrangeSessionBindingForLiteralHash(orgId, userId, second);
     await managementDb(async (db) => {
       await expect(
         db.query('select record_privileged_step_up_ceremony($1,$2,$3,$4,$5)', [second, orgId, 'financial_approval', step, 'totp'])

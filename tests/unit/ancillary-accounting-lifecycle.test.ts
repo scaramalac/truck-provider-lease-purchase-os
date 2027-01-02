@@ -1,16 +1,44 @@
 import { readFileSync } from 'node:fs';
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { createIsolatedContractor, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, createIsolatedContractor, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
+// 0320-genus harness completion: direct contractor consent is written through the real
+// contractor request lane inside createAncillaryConsentFixture. Arrange the production
+// session plane — real auth_sessions binding plus served raw cookie — before that lane writes.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
+
+async function arrangeDirectConsentSession(organizationId: string, contractorId: string) {
+  const contractorUser = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+    `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+    [organizationId, contractorId]
+  ));
+  if (!contractorUser.rows[0]) throw new Error('direct-consent arrangement requires a bound active contractor portal user');
+  await arrangeAndActivateActorSession(organizationId, contractorUser.rows[0]!.user_id);
+}
+
 describe('ancillary accounting lifecycle validation', () => {
+  beforeEach(() => {
+    activateSessionHarnessToken(null);
+  });
+
   it('validates representative services through election, authorization, settlement, allocation, refund and reversal controls', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
-    const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'ancillary lifecycle', ownerId));
+    // Production contractor consent is performed by the contractor's own portal principal,
+    // not the management owner. A per-test principal also keeps repeated non-transactional
+    // verify-database runs session-bound to this contractor rather than accumulating multiple
+    // contractor mappings on the fixed seed owner.
+    const portalUserId = await migrationFixtureDb(async (db) => (await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`synthetic.ancillary.lifecycle.portal.${tag}@example.invalid`, `Synthetic ancillary lifecycle portal ${tag}`]
+    )).rows[0]!.id);
+    const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'ancillary lifecycle', portalUserId));
+    await arrangeDirectConsentSession(organizationId, contractorId);
     const categories = ['compliance_permit', 'insurance', 'maintenance', 'equipment_rental', 'tax_registration'] as const;
 
     const results = await systemDb(async (db) => {
@@ -108,6 +136,7 @@ describe('ancillary accounting lifecycle validation', () => {
     const organizationId = await firstOrganization();
     const contractorId = await firstContractor(organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(organizationId, contractorId);
     const ids = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(`insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic) values($1,$2,$3,'other','synthetic eligibility gate',$4,false,'not_required',true,$5,now(),'commercial_revenue',true) returning id`, [organizationId, `eligibility-${tag}`, `Eligibility ${tag}`, entity.rows[0]!.id, ownerId]);

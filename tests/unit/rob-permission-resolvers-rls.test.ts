@@ -265,6 +265,10 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
       )
     )).rejects.toThrow(/lacks ledger\.(prepare|approve) permission/);
 
+    // Post-0320 the controlled-actor trigger is session-truthful. Authenticate the
+    // denied user as itself so the probe reaches the reconciliation-permission control
+    // instead of stopping at an arrangement-only actor mismatch.
+    await arrangeAndActivateActorSession(fx.organizationId, fx.deniedUserId);
     await expect(withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.deniedUserId }, async (db) =>
       recordEvidenceReference(db, {
         organizationId: fx.organizationId,

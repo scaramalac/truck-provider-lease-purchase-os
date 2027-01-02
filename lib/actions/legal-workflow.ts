@@ -391,6 +391,7 @@ export async function beginManagementCountersignAction(formData: FormData) {
       intentTextVersion: 'synthetic-package-intent-v1',
       authenticationMethod: 'management_authenticated_session',
       actorType: 'management',
+      actorUserId: context.session.userId,
       ipAddress: capture.ipAddress,
       userAgent: capture.userAgent
     });

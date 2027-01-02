@@ -85,7 +85,17 @@ describe('recordAncillaryConsentReconciliationAction live-silence repair', () =>
       contractorIds: []
     }));
 
-    await arrangeAndActivateActorSession(setup.organizationId, setup.ownerId);
+    const ownerSessionToken = await arrangeAndActivateActorSession(setup.organizationId, setup.ownerId);
+    // 0320-genus harness completion: the direct consent fixture itself writes through the
+    // contractor request lane, so temporarily activate the real contractor portal session
+    // production would carry for that write, then restore the owner session that drives the
+    // management reconciliation action under test.
+    const contractorUser = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+      `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+      [setup.organizationId, contractorId]
+    ));
+    if (!contractorUser.rows[0]) throw new Error('direct-consent arrangement requires a bound active contractor portal user');
+    await arrangeAndActivateActorSession(setup.organizationId, contractorUser.rows[0]!.user_id);
     const consent = await migrationFixtureDb(async (db) => createAncillaryConsentFixture(db, {
       organizationId: setup.organizationId,
       contractorId,
@@ -94,6 +104,7 @@ describe('recordAncillaryConsentReconciliationAction live-silence repair', () =>
       submittedBy: setup.ownerId,
       tag
     }));
+    activateSessionHarnessToken(ownerSessionToken);
     const document = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
        values($1,$2,'contractor',$2,$3,$4,'text/plain',100,$5,'internal',$6,'clean',now(),$7,true,'synthetic reconciliation action evidence') returning id`,

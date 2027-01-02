@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeRequestSessionToken, createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction } from '@/lib/actions/settlements';
 
@@ -52,7 +52,7 @@ async function createSessionUser(db: PoolClient, input: { organizationId: string
   return { userId, token };
 }
 
-function useSession(token: string | null) {
+function serveSession(token: string | null) {
   sessionState.token = token;
 }
 
@@ -75,7 +75,20 @@ async function stateCounts(input: { organizationId: string; approvalSource: stri
 async function createPassThroughFixture(tag: string, input: { inferredLegacy?: boolean; withPostedSettlement?: boolean } = {}) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
-  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', ownerId));
+  // 0320 arrangement repair: the consent fixture's genuine contractor-lane insert
+  // resolves identity from a committed server-side session. Use one dedicated portal
+  // user per contractor so the session-bound contractor mapping is unambiguous (a
+  // multi-contractor user is production-fail-closed texture, not a positive path).
+  const portalUserId = await migrationFixtureDb(async (db) => {
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`synthetic.correction.portal.${tag}@example.invalid`, `Synthetic correction portal ${tag}`]
+    );
+    return user.rows[0]!.id;
+  });
+  const portalToken = await arrangeRequestSessionToken(organizationId, portalUserId);
+  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', portalUserId));
+  serveSession(portalToken);
   return systemDb(async (db) => {
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
     const provenance = input.inferredLegacy ? 'inferred_legacy' : 'management_asserted';
@@ -172,26 +185,26 @@ describe('correction approval action permission boundaries', () => {
       artifactType: 'pass_through_reopening'
     };
 
-    useSession(actors.noPermission.token);
+    serveSession(actors.noPermission.token);
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-deny-prepare-${tag}` }), stateInput);
 
-    useSession(actors.preparer.token);
+    serveSession(actors.preparer.token);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
 
-    useSession(actors.prepareOnly.token);
+    serveSession(actors.prepareOnly.token);
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-deny-review-${tag}`, correctionDecisionReason: 'review without permission' }), stateInput);
 
-    useSession(actors.reviewer.token);
+    serveSession(actors.reviewer.token);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-${tag}`, correctionDecisionReason: 'boundary correction reviewed' }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
 
-    useSession(actors.accounting.token);
+    serveSession(actors.accounting.token);
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-deny-approve-${tag}`, correctionDecisionReason: 'approve without permission' }), stateInput);
     expect((await stateCounts(stateInput))!.artifacts).toBe('0');
 
-    useSession(actors.approver.token);
+    serveSession(actors.approver.token);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-${tag}`, correctionDecisionReason: 'boundary correction approved' }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
     expect((await stateCounts(stateInput))!.artifacts).toBe('1');
-    useSession(null);
+    serveSession(null);
   });
 
   it('rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation', async () => {
@@ -207,26 +220,26 @@ describe('correction approval action permission boundaries', () => {
       artifactType: 'classification_confirmation'
     };
 
-    useSession(actors.noPermission.token);
+    serveSession(actors.noPermission.token);
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-deny-prepare-${tag}` }), stateInput);
 
-    useSession(actors.preparer.token);
+    serveSession(actors.preparer.token);
     await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
 
-    useSession(actors.prepareOnly.token);
+    serveSession(actors.prepareOnly.token);
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-deny-review-${tag}`, correctionDecisionReason: 'review without permission' }), stateInput);
 
-    useSession(actors.reviewer.token);
+    serveSession(actors.reviewer.token);
     await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'boundary classification reviewed' }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
 
-    useSession(actors.accounting.token);
+    serveSession(actors.accounting.token);
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-deny-approve-${tag}`, correctionDecisionReason: 'approve without permission' }), stateInput);
     expect((await stateCounts(stateInput))!.artifacts).toBe('0');
 
-    useSession(actors.approver.token);
+    serveSession(actors.approver.token);
     await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'boundary classification approved' }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
     expect((await stateCounts(stateInput))!.artifacts).toBe('1');
-    useSession(null);
+    serveSession(null);
   });
 
   it('preserves separation-of-duties after real permission resolution succeeds', async () => {
@@ -246,10 +259,10 @@ describe('correction approval action permission boundaries', () => {
       artifactType: 'pass_through_reopening'
     };
 
-    useSession(actors.preparer.token);
+    serveSession(actors.preparer.token);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-sod-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-sod-review-${tag}`, correctionDecisionReason: 'self review attempt' }))).rejects.toThrow(/distinct from the preparer/);
     expect(await stateCounts(stateInput)).toMatchObject({ approvals: '1', evidence: '1', artifacts: '0' });
-    useSession(null);
+    serveSession(null);
   });
 });

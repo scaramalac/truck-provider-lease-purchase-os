@@ -1,16 +1,139 @@
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { describe, expect, it, vi } from 'vitest';
+import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import manifestJson from '@/legal-package/phase11-legal-document-manifest.json';
 import { resolveLegalChecklist, type LegalManifest } from '@/lib/legal-workflow/rules-engine';
 import { deriveLegalTransactionFacts } from '@/lib/legal-workflow/fact-derivation';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
 import { basePayload } from './base-payload';
 import { createCanonicalFinancingArtifacts } from './canonical-artifact-fixture';
-import { createFactFixture } from './fact-fixture';
-import { suffix } from './helpers';
+import { createFactFixture, sha256Hex } from './fact-fixture';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, firstUser, suffix } from './helpers';
+
+// 0320-genus arrangement completion: createFactFixture's internal consent path writes the
+// contractor consent evidence through the real contractor request lane, which post-0320
+// requires the server-side session binding production always carries (submitted_by must
+// resolve to the session user and the contractor mapping of the session user+organization).
+// The fixture births a brand-new organization internally, so the session cannot be arranged
+// before it exists — the service/consent arrangement is therefore performed here, after the
+// fixture returns, through the identical byte texture the fixture used (same tables, same
+// column sets, same election statuses) with one addition: the consent evidence write is
+// preceded by a genuine auth_sessions binding row plus the served raw cookie token, exactly
+// what a production contractor portal session provides. No assertion or election-shape byte
+// is altered.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
+
+type ServiceArrangementInput = {
+  serviceKey: string;
+  status: 'elected_pending_activation' | 'active' | 'suspended' | 'cancelled' | 'rejected';
+  affirmativeElection: boolean;
+};
+
+async function insertDirectConsentEvidence(
+  fixture: { organizationId: string; contractorId: string },
+  serviceRow: { serviceCatalogId: string; priceVersionId: string },
+  submittedBy: string,
+  tag: string
+) {
+  const terms = await systemDb(async (db) => db.query(
+    `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+            v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash
+       from ancillary_service_catalog s
+       join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id
+      where s.id=$1 and s.organization_id=$2 and v.id=$3`,
+    [serviceRow.serviceCatalogId, fixture.organizationId, serviceRow.priceVersionId]
+  ));
+  if (!terms.rows[0]) throw new Error('synthetic legal-fact consent terms missing');
+  const termsSource = ancillaryTermsSourceFromDb(terms.rows[0]);
+  const termsHash = ancillaryTermsDisclosureHash(termsSource);
+  const termsPayload = ancillaryTermsPayload(termsSource);
+  const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
+  const requestKey = `legal-fact-consent-${tag}`;
+  const evidence = await withDbContext(
+    { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: submittedBy },
+    async (db) => db.query<{ id: string }>(
+      `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,effective_start,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
+       values($1,'contractor_consent',$2,$2,$2,'Synthetic contractor affirmative consent for exact ancillary terms',null,$3,'contractor_portal',null,$4,$5) returning id`,
+      [fixture.organizationId, termsHash, fixture.contractorId, requestKey, submittedBy]
+    )
+  );
+  return { evidenceReferenceId: evidence.rows[0]!.id, termsHash, termsPayload, termsCanonical, requestKey };
+}
+
+async function arrangeServicesWithGenuineConsent(fixture: { organizationId: string; contractorId: string }, tag: string, services: ServiceArrangementInput[]) {
+  const consentUserId = await firstUser();
+  const needsConsent = services.some((service) => service.status === 'elected_pending_activation' || service.status === 'active');
+  const serviceRows = await systemDb(async (db) => {
+    const legalEntity = await db.query<{ id: string }>(
+      `insert into legal_entities(organization_id,legal_name,entity_type) values($1,$2,'synthetic_service_entity') returning id`,
+      [fixture.organizationId, `Synthetic Legal Fact Service Entity ${tag}`]
+    );
+    if (needsConsent) {
+      await db.query(
+        `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+        [fixture.organizationId, fixture.contractorId, consentUserId]
+      );
+    }
+    const rows: Array<{ input: ServiceArrangementInput; serviceCatalogId: string; priceVersionId: string }> = [];
+    for (const service of services) {
+      const catalog = await db.query<{ id: string }>(
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic)
+         values($1,$2,$3,'other',$4,$5,false,'not_required',true,$6,timestamptz '2020-01-01 00:00:00+00','commercial_revenue',true) returning id`,
+        [fixture.organizationId, service.serviceKey, `Synthetic ${service.serviceKey}`, `Synthetic service ${service.serviceKey}`, legalEntity.rows[0]!.id, consentUserId]
+      );
+      const price = await db.query<{ id: string }>(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,billing_frequency,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,date '2020-01-01','approved_for_modeling',3000,'usage','pro_rata_daily','Synthetic exact terms',$3,$4,timestamptz '2020-01-01 00:00:00+00') returning id`,
+        [fixture.organizationId, catalog.rows[0]!.id, sha256Hex(`price-${tag}-${service.serviceKey}`), consentUserId]
+      );
+      rows.push({ input: service, serviceCatalogId: catalog.rows[0]!.id, priceVersionId: price.rows[0]!.id });
+    }
+    return rows;
+  });
+
+  const consentByServiceKey = new Map<string, Awaited<ReturnType<typeof insertDirectConsentEvidence>>>();
+  if (needsConsent) {
+    // Genuine contractor-portal session arrangement: a real auth_sessions binding row plus
+    // the served raw cookie token — the exact shape production login mints before any
+    // contractor-lane consent write.
+    await arrangeAndActivateActorSession(fixture.organizationId, consentUserId);
+  }
+  try {
+    for (const serviceRow of serviceRows) {
+      if (serviceRow.input.status === 'elected_pending_activation' || serviceRow.input.status === 'active') {
+        consentByServiceKey.set(serviceRow.input.serviceKey, await insertDirectConsentEvidence(fixture, serviceRow, consentUserId, `${tag}-${serviceRow.input.serviceKey}`));
+      }
+    }
+  } finally {
+    activateSessionHarnessToken(null);
+  }
+
+  await systemDb(async (db) => {
+    for (const serviceRow of serviceRows) {
+      const consent = consentByServiceKey.get(serviceRow.input.serviceKey) ?? null;
+      await db.query(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,elected_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,$5,$6,timestamptz '2020-01-02 00:00:00+00',$7,$8,$9::jsonb,$10,$11,true)`,
+        [
+          fixture.organizationId,
+          fixture.contractorId,
+          serviceRow.serviceCatalogId,
+          serviceRow.priceVersionId,
+          serviceRow.input.status,
+          serviceRow.input.affirmativeElection,
+          consent?.evidenceReferenceId ?? null,
+          consent?.termsHash ?? null,
+          consent ? JSON.stringify(consent.termsPayload) : null,
+          consent?.termsCanonical ?? null,
+          consent?.requestKey ?? null
+        ]
+      );
+    }
+  });
+}
 
 const legalManifest = manifestJson as unknown as LegalManifest;
 
@@ -32,10 +155,10 @@ describe('C-1 applicability probes (spec section 2 pass conditions)', () => {
           ancillaryServiceElections: []
         }
       }],
-      services: [
-        { serviceKey: 'eld_service', status: 'active', affirmativeElection: true }
-      ]
     });
+    await arrangeServicesWithGenuineConsent(fixture, `c1elected-${tag}`, [
+      { serviceKey: 'eld_service', status: 'active', affirmativeElection: true }
+    ]);
 
     const derived = await systemDb(async (db) => deriveLegalTransactionFacts(db, fixture.organizationId, fixture.contractorId));
     expect(derived.facts.optionalServiceSlugs).toEqual(['eld_service']);
