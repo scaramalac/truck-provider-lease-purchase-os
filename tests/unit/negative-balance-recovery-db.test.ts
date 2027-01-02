@@ -341,7 +341,7 @@ describe('negative-balance recovery — execution-proven effect chain', () => {
     await approvePost(week2Id, approver, poster);
     // origin reversal now blocked — recovery consumption exists.
     actorUserId = poster;
-    await expect(reverseSettlementAction(settlementForm({ settlementId: statementId, reversalReason: 'probe origin reversal' }))).rejects.toThrow(/dependency order/);
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'probe origin reversal' }), poster, '/settlements?error=reversal-dependency-order-required');
     // reverse the recovering week first — genuine path.
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: week2Id, reversalReason: 'synthetic dependency-order correction' }), poster, '/settlements?reversed=1');
     // obligation reopens in lockstep — derivation counts only posted recovering statements.
@@ -686,8 +686,7 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
       `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
       [balance.id]
     ));
-    actorUserId = approver;
-    await expect(completeNegativeBalanceWriteOffAction(settlementForm({ writeOffId: prepared.rows[0]!.id }))).rejects.toThrow(/separation of duties/);
+    await expectActionRedirect(completeNegativeBalanceWriteOffAction, settlementForm({ writeOffId: prepared.rows[0]!.id }), approver, '/settlements?error=write-off-separation-of-duties');
     const status = await systemDb(async (db) => db.query<{ status: string }>(
       `select status from settlement_negative_balance_write_offs where id=$1`,
       [prepared.rows[0]!.id]
@@ -759,8 +758,7 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     const { fixture, statementId, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
     const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
     await prepareAndCompleteWriteOff(balance.id, 'synthetic documented closure: reversal-guard probe', approver, poster);
-    actorUserId = poster;
-    await expect(reverseSettlementAction(settlementForm({ settlementId: statementId, reversalReason: 'probe reversal through write-off' }))).rejects.toThrow(/write-off is terminal/);
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'probe reversal through write-off' }), poster, '/settlements?error=reversal-write-off-terminal');
   });
 
   // Terminality-overreach regression atoms (arman delta-726): only completed write-offs

@@ -23,7 +23,7 @@ function escrowDateField(formData: FormData, key: string) {
 
 async function requiredSessionTokenHash() {
   const sessionTokenHash = await getSessionTokenHash();
-  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  if (!sessionTokenHash) redirect('/escrow-reserves?error=authenticated-session-required');
   return sessionTokenHash;
 }
 
@@ -247,7 +247,7 @@ export async function payEscrowInterestAction(formData: FormData) {
   const postingUserId = requiredString(formData, 'postingUserId');
   if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const idempotencyKey = requiredString(formData, 'idempotencyKey');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid interest payment idempotency key is required');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) redirect('/escrow-reserves?error=invalid-interest-payment-idempotency-key');
   const sessionTokenHash = await requiredSessionTokenHash();
   const sourceReference = `interest-payment:${idempotencyKey}`;
   let paymentId = '';
@@ -542,7 +542,7 @@ export async function processMaintenanceDisbursementAction(formData: FormData) {
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
   const idempotencyKey = requiredString(formData, 'idempotencyKey');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid maintenance disbursement idempotency key is required');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) redirect('/escrow-reserves?error=invalid-maintenance-disbursement-idempotency-key');
   const sessionTokenHash = await requiredSessionTokenHash();
   const sourceReference = `maintenance-disbursement:${idempotencyKey}`;
   let disbursementId = '';
