@@ -502,5 +502,24 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     ],
     securityParameters: {},
     rationale: 'Transition-guard batch-B3 migration-owner arrangement helper walking only scan-546 synthetic fixtures through registered valid forward edges into terminal signature states before inversion probes. It carries no permission, role, or email security parameters; the exact body and caller surface are pinned against silent arrangement drift.'
+  },
+{
+    helperId: 'transition-guard-b4.arrangeBatchFixture',
+    file: 'tests/unit/transition-guard-b4.test.ts',
+    functionName: 'arrangeBatchFixture',
+    bodySha256: 'b3464a3d9a029657dfc7890158c487d2f643a67ac33e1f341793f34e9b464778',
+    approvedCallSites: [
+      { line: 147, enclosingFunction: null },
+      { line: 165, enclosingFunction: null },
+      { line: 192, enclosingFunction: null },
+      { line: 220, enclosingFunction: null },
+      { line: 225, enclosingFunction: null },
+      { line: 230, enclosingFunction: null },
+      { line: 235, enclosingFunction: null },
+      { line: 240, enclosingFunction: null },
+      { line: 245, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard rollout batch B4 migration-owner arrangement helper minting only synthetic contractor/application/equipment/assignment/dispute/title lifecycle fixtures and reading the seed purchase-schedule linkage as test-control input. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
   }
 ];
