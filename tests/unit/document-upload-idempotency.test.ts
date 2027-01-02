@@ -112,7 +112,8 @@ describe('document upload idempotency', () => {
     // DELETE never reaches the trigger on the controlled-system runtime lane after F01
     // mutable_no_delete narrowing; the grant refusal is a strictly earlier no-delete boundary.
     await expect(systemDb(async (db) => db.query(
-      `delete from document_objects where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`
+      `delete from document_objects where organization_id=$1 and id=$2`,
+      [fixture.organizationId, documentObjectId]
     ))).rejects.toThrow(/permission denied for table document_objects/);
     const lifecycleUpdate = await systemDb(async (db) => db.query(
       `update document_objects set immutable_executed=true where organization_id=$1 and id=$2`,
