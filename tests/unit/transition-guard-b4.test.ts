@@ -276,16 +276,16 @@ describe('transition guard batch B4 — catalog posture', () => {
         dispute_inversion_shadow_edges: string;
       }>(
         `select p.prosecdef,
-                (select count(*)::text from status_transition_guard_tables where migration_version='0317') guarded_tables,
-                (select count(*)::text from status_transition_guard_tables where migration_version='0317' and enforcement_mode='enforce' and table_name in ('contractors','contractor_applications','equipment_units','equipment_assignments','title_transfer_events')) enforce_tables,
-                (select count(*)::text from status_transition_guard_tables where migration_version='0317' and enforcement_mode='shadow' and table_name in ('contractor_onboarding_tasks','contractor_compliance_records','contractor_disputes','equipment_acquisition_records','equipment_financing_delinquency_events','equipment_repossession_recovery_events','purchase_schedules','maintenance_projected_obligations','maintenance_service_orders')) shadow_tables,
+                (select count(*)::text from status_transition_guard_tables where table_name in ('contractors','contractor_applications','equipment_units','equipment_assignments','title_transfer_events','contractor_onboarding_tasks','contractor_compliance_records','contractor_disputes','equipment_acquisition_records','equipment_financing_delinquency_events','equipment_repossession_recovery_events','purchase_schedules','maintenance_projected_obligations','maintenance_service_orders') and column_name='status') guarded_tables,
+                (select count(*)::text from status_transition_guard_tables where enforcement_mode='enforce' and table_name in ('contractors','contractor_applications','equipment_units','equipment_assignments','title_transfer_events','contractor_onboarding_tasks','contractor_compliance_records','equipment_acquisition_records','equipment_financing_delinquency_events','equipment_repossession_recovery_events','purchase_schedules')) enforce_tables,
+                (select count(*)::text from status_transition_guard_tables where enforcement_mode='shadow' and table_name in ('contractor_disputes','maintenance_projected_obligations','maintenance_service_orders')) shadow_tables,
                 (select count(*)::text
                    from status_transition_guard_tables g
                    join pg_class c on c.relname=g.table_name
                    join pg_namespace tn on tn.oid=c.relnamespace and tn.nspname='public'
                    join pg_trigger t on t.tgrelid=c.oid and not t.tgisinternal
                    join pg_proc tp on tp.oid=t.tgfoid
-                  where g.migration_version='0317'
+                  where g.table_name in ('contractors','contractor_applications','equipment_units','equipment_assignments','title_transfer_events','contractor_onboarding_tasks','contractor_compliance_records','contractor_disputes','equipment_acquisition_records','equipment_financing_delinquency_events','equipment_repossession_recovery_events','purchase_schedules','maintenance_projected_obligations','maintenance_service_orders')
                     and g.attachment_validation_state='validated'
                     and tp.oid=p.oid
                     and position('UPDATE OF status' in pg_get_triggerdef(t.oid)) > 0) validated_attachments,
@@ -306,8 +306,8 @@ describe('transition guard batch B4 — catalog posture', () => {
       expect(posture.rows[0]).toMatchObject({
         prosecdef: false,
         guarded_tables: '14',
-        enforce_tables: '5',
-        shadow_tables: '9',
+        enforce_tables: '11',
+        shadow_tables: '3',
         validated_attachments: '14',
         derived_guard_rows: '0',
         derived_registry_rows: '0',

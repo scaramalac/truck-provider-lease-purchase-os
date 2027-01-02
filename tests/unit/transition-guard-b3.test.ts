@@ -249,32 +249,28 @@ describe('transition guard batch B3 — evidence births and shadow posture', () 
     });
   });
 
-  it('shadow-measures the uncertain contract_instances inversion instead of enforcing it', async () => {
+  it('refuses the unregistered contract_instances execution inversion in every lane after the 0323 promotion', async () => {
+    // Batch B3 originally shadow-measured this uncertain inversion because contract_instances
+    // was a shadow-mode table. The 0323 adjudicated promotion byte-proved management birth
+    // draft as the only production write and closed the world: the execution lifecycle is
+    // unimplemented, so draft -> executed is a completely unregistered edge and enforcement
+    // must refuse it rather than measure it. Registering it shadow would permit production
+    // texture the bytes do not carry, so refusal is the correct strengthened posture.
     const fixture = await arrangeB3Fixture(`shadow-${suffix()}`);
 
-    await withDbContext(laneContext('management', fixture), async (db) => {
+    await expect(withDbContext(laneContext('management', fixture), async (db) => {
       await db.query(
         `update contract_instances set status='executed' where organization_id=$1 and id=$2`,
         [fixture.organizationId, fixture.contractInstanceId]
       );
-    });
+    })).rejects.toThrow(/status transition guard refusal: contract_instances\.status draft -> executed is not registered for actor class management/);
 
     await systemDb(async (db) => {
-      const measured = await db.query<{ count: string }>(
-        `select count(*)::text count
-           from status_transition_shadow_events
-          where organization_id=$1
-            and table_name='contract_instances'
-            and column_name='status'
-            and row_key=$2
-            and operation='UPDATE'
-            and from_status='draft'
-            and to_status='executed'
-            and actor_class='management'
-            and table_enforcement_mode='shadow'`,
+      const unchanged = await db.query<{ status: string }>(
+        `select status from contract_instances where organization_id=$1 and id=$2`,
         [fixture.organizationId, fixture.contractInstanceId]
       );
-      expect(measured.rows[0]).toEqual({ count: '1' });
+      expect(unchanged.rows[0]).toEqual({ status: 'draft' });
     });
   });
 
@@ -290,14 +286,14 @@ describe('transition guard batch B3 — evidence births and shadow posture', () 
         event_update_edges: string;
       }>(
         `with expected(table_name,enforcement_mode) as (values
-           ('contract_instances','shadow'),('contract_package_assemblies','shadow'),
+           ('contract_instances','enforce'),('contract_package_assemblies','enforce'),
            ('legal_document_approvals','enforce'),('legal_document_delivery_records','enforce'),
            ('legal_document_exceptions','shadow'),('legal_deadlines','shadow'),
            ('legal_workflow_definitions','shadow'),('legal_workflow_versions','shadow'),
            ('legal_workflow_instances','shadow'),('legal_workflow_stage_instances','shadow'),
            ('embedded_signing_sessions','enforce'),('signature_requests','enforce'),
            ('signature_envelopes','enforce'),('signature_envelope_recipients','enforce'),
-           ('signature_provider_configurations','shadow'),('signature_reconciliation_runs','shadow'),
+           ('signature_provider_configurations','shadow'),('signature_reconciliation_runs','enforce'),
            ('signature_webhook_processing_events','enforce')
          ), terminal(table_name,terminal_status) as (values
            ('embedded_signing_sessions','completed'),('embedded_signing_sessions','cancelled'),('embedded_signing_sessions','expired'),('embedded_signing_sessions','revoked'),
