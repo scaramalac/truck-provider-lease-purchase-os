@@ -248,10 +248,9 @@ describe('authentication and authorization controls', () => {
     const token = randomToken(32);
     await migrationFixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Suspended Invite','invited',true) returning id`, [email]);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Suspended Invite','suspended',true) returning id`, [email]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited')`, [organization.rows[0]!.id, user.rows[0]!.id]);
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organization.rows[0]!.id, email, hashToken(token)]);
-      await db.query(`update users set status='suspended' where id=$1`, [user.rows[0]!.id]);
     });
     const form = new FormData();
     form.set('token', token);
