@@ -7,6 +7,7 @@ import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader
 import { BadgeDollarSign, FileCheck2, ShieldCheck, Truck } from 'lucide-react';
 import { RefusalBanner } from '@/components/refusal-banner';
 import { StepUpForm } from '@/components/step-up-form';
+import { isUuidString } from '@/lib/validation-guards';
 
 export default async function OwnershipProgressPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -30,7 +31,14 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     const titleEventsCountResult = await db.query(`select count(*)::text as total from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id`);
     const titleEventsParsedTotal = Number(titleEventsCountResult.rows[0]?.total ?? 0);
     const titleEventsTotalCount = titleEventsParsedTotal > 0 || titleEvents.rows.length === 0 ? titleEventsParsedTotal : undefined;
-    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentsTotalCount, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentsTotalCount, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, titleEventsTotalCount, acquisitions: acquisitions.rows };
+    const uuidParam = (key: string) => typeof params[key] === 'string' && isUuidString(params[key]) ? params[key]! : null;
+    const scheduleRef = uuidParam('schedule');
+    const paymentRef = uuidParam('payment');
+    const titleEventRef = uuidParam('titleEvent');
+    const scheduleVerified = scheduleRef ? (await db.query(`select id from purchase_schedules where id=$1 and organization_id=$2 limit 1`, [scheduleRef, context.organizationId])).rows.length > 0 : false;
+    const paymentVerified = paymentRef ? (await db.query(`select id from purchase_payment_events where id=$1 and organization_id=$2 limit 1`, [paymentRef, context.organizationId])).rows.length > 0 : false;
+    const titleEventVerified = titleEventRef ? (await db.query(`select id from title_transfer_events where id=$1 and organization_id=$2 limit 1`, [titleEventRef, context.organizationId])).rows.length > 0 : false;
+    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentsTotalCount, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentsTotalCount, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, titleEventsTotalCount, acquisitions: acquisitions.rows, scheduleVerified, paymentVerified, titleEventVerified };
   });
   const paymentTotalsByScheduleId = new Map(data.paymentTotals.map((row) => [row.purchase_schedule_id, row]));
   const voidedInstallmentByScheduleId = new Map(data.installmentAdjustments.map((row) => [row.purchase_schedule_id, Number(row.voided_installment_cents)]));
@@ -68,6 +76,10 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     {params.duplicate === 'payment' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate payment retry recognized. The original append-only payment was preserved and no second accounting effect was created.</p> : null}
 
     {params.duplicate === 'title-event' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate title-transfer milestone retry recognized. The original event and any credit resolution were preserved without a second effect.</p> : null}
+
+    {data.scheduleVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Purchase schedule created with its installment stream.</p> : null}
+    {data.paymentVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Purchase payment recorded with exact installment allocation.</p> : null}
+    {data.titleEventVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Title-transfer milestone recorded.</p> : null}
 
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Active schedules" value={ownershipMetrics.active} detail={`${data.schedules.length} total synthetic schedules`} tone="blue" icon={<Truck className="h-5 w-5" />} />
