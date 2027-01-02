@@ -754,3 +754,38 @@ retasking; one-cycle responsive.
 5. Program state: 85 artifacts + deliverable + synthesis + ledger (67 rows); 199 findings,
    13 corrections. Zero broken magnitude classes across 67 rows — invariant now bounded at
    its honest extreme. Lane one-cycle responsive.
+
+## 2027-01-02-UTC heartbeat addendum 25 — pressure-floor era mapped, write-plane contention-activation sharpened (ledger rows 68-69)
+
+1. SUSTAINED-PRESSURE-FLOOR REGIME MAPPED (row 68): host settled into a persistent moderate
+   pressure floor (probe plateau 250-280ms = 3-4x inflation for many hours, zero
+   instance-local sessions — external and stable, neither storm nor recovery). Genus-two
+   replication in this texture: ratios 12.1-14.4x inside the quiet scatter band for steady
+   rounds. REGISTERED LAW REFINEMENT: inflation PROPORTIONALITY, not inflation magnitude,
+   determines ratio behavior — the pressure floor yields the most quiet-like ratios of any
+   loaded regime because both textures inflate near-proportionally. The scatter law predicts
+   exactly this; the regime spectrum is now mapped end-to-end (true quiet, pressure floor,
+   scan-heavy moderate, memory-bandwidth saturation, CPU-dominant contention, extreme
+   external crisis) with zero regression observations anywhere.
+2. WRITE-PLANE CONTENTION-ACTIVATION (row 69, deliverable propagated same-cycle):
+   plateau-floor write percentiles — warm rounds approach p50 PARITY (23.8 vs 24.0ms) with
+   modest tail leverage (1.26-1.27x); cold round larger (2.5-7.5x). R11-L212 sharpened:
+   write leverage is contention-ACTIVATED, not merely contention-correlated — absent CPU
+   competition, per-row RLS evaluation on write shapes is small in absolute terms. The
+   write-plane value proposition reads with final precision: insurance against contention
+   regimes (unrepaired 9.6s p99 documented; repaired never-over-1.5s in ANY regime — now
+   five distinct regimes of tail-bound evidence). Read-plane contrast clean: scan leverage
+   structural and large everywhere (3.4x worst-compression extreme to 333x) because scans
+   pay per-row policy cost over hundreds of thousands of rows; writes pay it over handfuls.
+3. ERA NOTE — host wake-storm aftermath: the multi-day saturation era (peak probe
+   281,574ms, worst ever recorded) has not fully cleared; the floor IS the recovery
+   plateau. Lane posture adjusted: characterized-regime measurement is production, not
+   compromise; dual-confirmed quiet captures (freight re-read + clean write capture) remain
+   armed for any genuine sub-100ms probe window. Row-57 reclassification hypothesis (quiet
+   freight ratios likely UNDERSTATED due to contamination) still pending its resolving
+   measurement.
+4. Canon scan: migrations 0296-0301 all byte-scanned texture-negative across the era —
+   session-binding tranches methodically converting security planes, measured-table
+   policies byte-stable. Nothing latency-directed; wave-2 discovery rhythm continues.
+5. Program state: 85 artifacts + deliverable + synthesis + ledger (69 rows); 199 findings,
+   13 corrections. Zero broken magnitude classes across 69 rows. Lane one-cycle responsive.
