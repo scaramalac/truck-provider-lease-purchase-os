@@ -3927,7 +3927,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-191",
     file: "tests/unit/ancillary-charge-permission-boundary.test.ts",
-    line: 36,
+    line: 40,
     sqlSha256: "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -3945,7 +3945,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-192",
     file: "tests/unit/ancillary-charge-permission-boundary.test.ts",
-    line: 44,
+    line: 48,
     sqlSha256: "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_sessions"],
@@ -3963,7 +3963,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-193",
     file: "tests/unit/ancillary-charge-permission-boundary.test.ts",
-    line: 65,
+    line: 73,
     sqlSha256: "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
