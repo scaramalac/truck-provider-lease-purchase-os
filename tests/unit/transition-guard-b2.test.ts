@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
-import { createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
 // Transition-guard batch B2 atoms (migration 0315). Arrangement rows are synthetic and are
 // inserted through the migration-owner fixture lane; execution polarities are measured in the
@@ -23,21 +23,32 @@ type BaseFixture = {
   consent: Awaited<ReturnType<typeof createAncillaryConsentFixture>>;
 };
 
-function laneContext(actorType: ActorContext['actorType'], fixture: { organizationId: string; contractorId?: string }): ActorContext {
+function laneContext(actorType: ActorContext['actorType'], fixture: { organizationId: string; contractorId?: string; ownerId?: string; sessionTokenHash?: string }): ActorContext {
+  const sessionBoundLane = actorType === 'management' || actorType === 'contractor';
   return {
     actorType,
     organizationId: fixture.organizationId,
-    contractorId: actorType === 'contractor' ? fixture.contractorId ?? null : null
+    contractorId: actorType === 'contractor' ? fixture.contractorId ?? null : null,
+    userId: sessionBoundLane ? fixture.ownerId ?? null : null,
+    sessionTokenHash: sessionBoundLane ? fixture.sessionTokenHash ?? null : null
   };
 }
 
 async function arrangeIsolatedContractor(tag: string) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
-  return migrationFixtureDb(async (db) => {
+  const arranged = await migrationFixtureDb(async (db) => {
     const contractorId = await createIsolatedContractor(db, organizationId, tag, 'transition guard B2', ownerId);
     return { organizationId, ownerId, contractorId };
   });
+  // 0307-0311 session-binding adaptation: runtime request lanes only reach the
+  // session-bound source-table policies when a real server-side auth_sessions row
+  // resolves the exact token hash carried in the transaction context. The raw cookie
+  // plane is irrelevant in these direct SQL atoms, so the literal-hash binding helper
+  // is the honest minimal arrangement; no enforcement is bypassed or weakened.
+  const sessionTokenHash = hash64(`b2-session-${tag}`);
+  await arrangeSessionBindingForLiteralHash(organizationId, ownerId, sessionTokenHash);
+  return { ...arranged, sessionTokenHash };
 }
 
 async function arrangeAncillaryBase(tag: string): Promise<BaseFixture> {
@@ -233,14 +244,23 @@ describe('transition guard batch B2 — ancillary charge and election enforcemen
     const tag = suffix();
     const fixture = await arrangeSettledCharge(tag);
 
-    await expect(withDbContext(laneContext(actorType, fixture), async (db) => {
-      const visible = await db.query<{ status: string }>(
-        `select status from ancillary_service_charge_events where organization_id=$1 and id=$2`,
-        [fixture.organizationId, fixture.chargeId]
-      );
-      expect(visible.rows).toEqual([{ status: 'settled' }]);
+    const probe = withDbContext(laneContext(actorType, fixture), async (db) => {
+      if (actorType !== 'anonymous') {
+        const visible = await db.query<{ status: string }>(
+          `select status from ancillary_service_charge_events where organization_id=$1 and id=$2`,
+          [fixture.organizationId, fixture.chargeId]
+        );
+        expect(visible.rows).toEqual([{ status: 'settled' }]);
+      }
       await db.query(`update ancillary_service_charge_events set status='pending_authorization' where organization_id=$1 and id=$2`, [fixture.organizationId, fixture.chargeId]);
-    })).rejects.toThrow(new RegExp(`status transition guard refusal: ancillary_service_charge_events\\.status settled -> pending_authorization is not registered for actor class ${actorType}`));
+    });
+    // 0309 deliberately revoked the anonymous grant plane before trigger evaluation. That
+    // permission refusal is strictly stronger than the transition refusal and preserves the
+    // probe's verification value: the inversion write is still refused. Session-bound
+    // management and system lanes reach the trigger plane and must carry the exact guard message.
+    await expect(probe).rejects.toThrow(actorType === 'anonymous'
+      ? /permission denied for table ancillary_service_charge_events/
+      : new RegExp(`status transition guard refusal: ancillary_service_charge_events\\.status settled -> pending_authorization is not registered for actor class ${actorType}`));
   });
 
   it.each(actorTypes)('refuses cancelled -> active election terminal inversion in the %s lane', async (actorType) => {
@@ -308,10 +328,16 @@ describe('transition guard batch B2 — price, rental, insurance, and shadow pos
     expect(result).toMatchObject({ assignment_status: 'returned', item_status: 'available' });
 
     for (const actorType of actorTypes) {
+      // 0309 removes the anonymous/contractor grant plane for rental source tables, so
+      // those lanes refuse before trigger evaluation; management/system still measure the
+      // exact transition-guard inversion refusal. Either way the resurrection write is impossible.
+      const noDirectGrantLane = actorType === 'anonymous' || actorType === 'contractor';
       await expect(withDbContext(laneContext(actorType, principal), async (db) => db.query(
         `update rental_equipment_assignments set status='active' where organization_id=$1 and id=$2`,
         [principal.organizationId, result.assignmentId]
-      ))).rejects.toThrow(new RegExp(`status transition guard refusal: rental_equipment_assignments\\.status returned -> active is not registered for actor class ${actorType}`));
+      ))).rejects.toThrow(noDirectGrantLane
+        ? /permission denied for table rental_equipment_assignments/
+        : new RegExp(`status transition guard refusal: rental_equipment_assignments\\.status returned -> active is not registered for actor class ${actorType}`));
     }
   });
 

@@ -239,7 +239,7 @@ describe('ancillary database controls', () => {
       `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
        values($1,$2,$3,$4,'active',true,$5,$6,$7::jsonb,$8,$9,true)`,
       [setup.organizationId, contractorId, setup.serviceId, setup.versionId, secondConsent.evidenceReferenceId, secondConsent.termsHash, JSON.stringify(secondConsent.termsPayload), secondConsent.termsCanonical, secondConsent.requestKey]
-    ))).rejects.toThrow(/cannot initially use active status|row-level security/);
+    ))).rejects.toThrow(/cannot initially use active status|row-level security|status transition guard refusal: contractor_service_elections\.status birth -> active is not registered for actor class contractor/);
 
     const twoStepConsent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `contractor-two-step-${tag}` }));
     const contractorPendingId = await withDbContext({ actorType: 'contractor', organizationId: setup.organizationId, contractorId, userId: contractorUser.rows[0]?.user_id ?? null }, async (db) => (await db.query<{ id: string }>(
@@ -250,7 +250,7 @@ describe('ancillary database controls', () => {
     await expect(withDbContext({ actorType: 'contractor', organizationId: setup.organizationId, contractorId, userId: contractorUser.rows[0]?.user_id ?? null }, async (db) => db.query(
       `update contractor_service_elections set status='active' where organization_id=$1 and id=$2`,
       [setup.organizationId, contractorPendingId]
-    ))).rejects.toThrow(/controlled management or system authority|row-level security/);
+    ))).rejects.toThrow(/controlled management or system authority|row-level security|status transition guard refusal: contractor_service_elections\.status elected_pending_activation -> active is not registered for actor class contractor/);
 
     await systemDb(async (db) => db.query(`update contractor_service_elections set status='rejected' where organization_id=$1 and id=$2`, [setup.organizationId, contractorPendingId]));
     const activeConsent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `service-suspension-${tag}` }));
