@@ -442,5 +442,30 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       emailDomains: []
     },
     rationale: 'Bespoke single-permission stage-role factory for correction-action boundary probes. The role it generates is consumed by the createSessionUser line-139 approved-dynamic exception; pinning its static permission input closes that chain exactly.'
+  },
+  {
+    helperId: 'transition-guard-pilot.arrangeContractor',
+    file: 'tests/unit/transition-guard-pilot.test.ts',
+    functionName: 'arrangeContractor',
+    bodySha256: '7923d960aec8f4b4adfc761c8e9305277a79f3eee6734e6acfae3146169a11de',
+    approvedCallSites: [
+      { line: 33, enclosingFunction: 'arrangeClosedAccount' },
+      { line: 64, enclosingFunction: null },
+      { line: 87, enclosingFunction: null },
+      { line: 127, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard pilot migration-owner arrangement helper minting synthetic contractor fixtures only. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
+  },
+  {
+    helperId: 'transition-guard-pilot.arrangeClosedAccount',
+    file: 'tests/unit/transition-guard-pilot.test.ts',
+    functionName: 'arrangeClosedAccount',
+    bodySha256: '14b79f5c22ade4036c5020bf7f8285ddc50376bcd3540bc9a7f63fe5fd37df1c',
+    approvedCallSites: [
+      { line: 110, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard pilot migration-owner arrangement helper walking a synthetic escrow account through the documented open -> closing -> closed lifecycle before terminal-inversion probes. It carries no permission, role, or email security parameters; the exact body and sole caller surface are pinned against silent arrangement drift.'
   }
 ];

@@ -872,6 +872,7 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
   legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
   legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+  settlement_floor_deferral_dispute_initiate_scoped: 'contractor-transaction-internal governed initiation mediation invoked through a caller-supplied transaction client inside withDbContext from the protected-floor dispute initiation lane only, not an approved bare outer direct-access exemption',
   user_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside governed write enforcement chains, never called directly from request lanes',
   approval_actor_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside approval enforcement triggers, never called directly from request lanes',
   evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes',
@@ -879,11 +880,13 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
   app_session_bound_organization_id: 'enforcement-chain-internal session-binding resolution oracle invoked inside governed definer validation chains, never called directly from request lanes',
   app_session_bound_user_id: 'enforcement-chain-internal session-binding identity resolution oracle invoked inside governed definer validation chains, never called directly from request lanes',
+  app_session_bound_contractor_id: 'enforcement-chain-internal session-binding contractor identity resolution oracle invoked inside governed definer validation chains, never called directly from request lanes',
   app_validate_org_session_binding: 'enforcement-chain-internal session-binding validation oracle invoked inside governed definer write and derivation chains, never called directly from request lanes',
   record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption',
   settlement_negative_balance_outstanding: 'transaction-internal derivation oracle invoked inside governed settlement posting, sweep-recovery and write-off closure chains through a caller-supplied transaction client, never called directly from request lanes',
   step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-throttle function invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',
-  step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-count oracle invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption'
+  step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-count oracle invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',
+  enforce_status_transition: 'enforcement-chain-internal SECURITY INVOKER transition guard invoked by database trigger attachments in the invoking lane, never called directly from request lanes'
 } as const;
 
 const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
