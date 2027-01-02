@@ -227,7 +227,7 @@ export async function markNotificationReadAction(formData: FormData) {
 
 function triState(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? 'unknown');
-  if (!['unknown','true','false'].includes(value)) throw new Error(`${key} must be unknown, true, or false`);
+  if (!['unknown','true','false'].includes(value)) redirect('/compliance?governance_error=invalid-tri-state-value#related-party-controls');
   return value === 'unknown' ? null : value === 'true';
 }
 
