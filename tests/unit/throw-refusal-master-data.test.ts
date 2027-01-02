@@ -97,8 +97,11 @@ describe('throw-refusal posture — lib/actions/master-data.ts', () => {
     expect(fnSlice).toContain("await client.query('rollback')");
   });
 
-  it('pins success-path redirect texture is preserved (actions remain redirect-shaped)', () => {
-    expect(source).toContain("redirect('/contractors')");
-    expect(source).toContain("redirect('/equipment')");
+  it('pins success-path echo texture and forbids silent bare redirects', () => {
+    expect(source).toContain('redirect(`/contractors?contractor=${encodeURIComponent(contractorId)}`)');
+    expect(source).toContain('redirect(`/equipment?equipment=${encodeURIComponent(equipmentId)}`)');
+    expect(source).toContain('redirect(`/equipment?assignment=${encodeURIComponent(outcome.assignmentId)}`)');
+    expect(source).not.toContain("redirect('/contractors')");
+    expect(source).not.toContain("redirect('/equipment')");
   });
 });

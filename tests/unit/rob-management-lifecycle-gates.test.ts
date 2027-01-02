@@ -117,7 +117,7 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
-      .rejects.toThrow('redirect:/equipment');
+      .rejects.toThrow('redirect:/equipment?assignment=assign-1');
     const insert = db.calls.find((sql) => /insert into equipment_assignments/i.test(sql));
     expect(insert).toMatch(/select \$1,\$2,\$3/i);
     expect(insert).toMatch(/where exists\(select 1 from contractors/i);
@@ -210,22 +210,24 @@ describe('DEFECT-G: lifecycle transitions enforce source-state allowlist', () =>
   ])('allows %s -> %s', async (status, transition) => {
     const db = fakeDb([
       [/select status from contractors/i, [{ status }]],
-      [/update contractors/i, [{ id: uuid1 }]]
+      [/update contractors/i, [{ id: uuid1 }]],
+      [/insert into contractor_lifecycle_events/i, [{ id: 'event-1' }]]
     ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(recordContractorLifecycleTransitionAction(transitionForm(transition)))
-      .rejects.toThrow('redirect:/contractors');
+      .rejects.toThrow('redirect:/contractors?lifecycleEvent=event-1');
     expect(db.calls.some((sql) => /insert into contractor_lifecycle_events/i.test(sql))).toBe(true);
   });
 
   it('pins the status write atomically to the observed source state', async () => {
     const db = fakeDb([
       [/select status from contractors/i, [{ status: 'active' }]],
-      [/update contractors/i, [{ id: uuid1 }]]
+      [/update contractors/i, [{ id: uuid1 }]],
+      [/insert into contractor_lifecycle_events/i, [{ id: 'event-1' }]]
     ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(recordContractorLifecycleTransitionAction(transitionForm('voluntary_termination')))
-      .rejects.toThrow('redirect:/contractors');
+      .rejects.toThrow('redirect:/contractors?lifecycleEvent=event-1');
     expect(db.calls.find((sql) => /update contractors set status/i.test(sql))).toMatch(/status=\$4 returning id/i);
   });
 
