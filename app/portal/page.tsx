@@ -31,6 +31,7 @@ const portalAncillaryRefusalCopy: Record<string, string> = {
   'contractor-context-required': 'Your contractor account context could not be determined. Nothing was saved. Contact support if this continues.',
   'service-not-found': 'The selected service could not be found. Nothing was saved.',
   'invalid-effective-start': 'The requested start date is not a valid date. Nothing was saved.',
+  'election-request-key-invalid': 'This election form\'s submission reference is missing or invalid. Nothing was saved. Reload this page, review the current terms, and elect again.',
   'approved-service-price-version-not-found': 'No currently approved price version exists for this service, so it cannot be elected yet. Nothing was saved. Contact support before electing this service.',
   'terms-changed-reconfirm': 'The terms for this service changed since you last reviewed them. Nothing was saved. Review the updated terms shown now and confirm your election again.',
   'contractor-not-found': 'Your contractor record could not be found. Nothing was saved. Contact support if this continues.',

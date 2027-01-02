@@ -48,7 +48,7 @@ export async function recordFinancingElectionAction(formData: FormData) {
   const supersedesIdRaw = optionalString(formData, 'supersedesId');
   if (supersedesIdRaw && !isUuidString(supersedesIdRaw)) redirect('/portal/agreements?election_error=superseded-artifact-not-found');
   const sessionTokenHash = await getSessionTokenHash();
-  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  if (!sessionTokenHash) redirect('/portal/agreements?election_error=session-token-required');
 
   let savedId: string | null = null;
   try {
