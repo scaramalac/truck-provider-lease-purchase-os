@@ -34,9 +34,11 @@
 -- * supplemental insurance: only cancellation writes are located, from
 --   draft/insurer_counsel_licensing_review_required/approved_for_modeling/active_synthetic
 --   to cancelled (lib/actions/supplemental.ts:70). Birth/approval/activation writes are not
---   production-located; synthetic births remain shadow-only.
+--   production-located; byte-observed synthetic seed/fixture births are explicit system arrangement authority without ratifying a production birth ceremony.
 -- * ifta enrollments/events and tax filings are uncertain in the census. They are attached
---   in table-level shadow mode for measurement. No uncertain edge is enforce-mode.
+--   in table-level shadow mode for measurement. No uncertain production lifecycle edge is
+--   enforce-mode; the two byte-observed synthetic seed births are cataloged as system
+--   arrangement authority only and their rationales say so explicitly.
 --
 -- Derived-exempt census rows contractor_ancillary_charge_disclosures and
 -- contractor_rental_equipment_disclosures intentionally receive NO independent guard.
@@ -127,24 +129,27 @@ insert into public.status_transition_registry(
   ('contractor_service_elections','status',null,'elected_pending_activation','contractor','enforce','contractor portal self-election births only an elected-pending-activation election after exact disclosed-terms consent','0315')
 on conflict do nothing;
 
--- Synthetic arrangement and uncertain migration-only texture. These rows deliberately remain
--- shadow-mode even where the table itself is enforcing: they preserve measurement and legacy
--- fixture coexistence without ratifying the edge as production lifecycle authority.
+-- Synthetic arrangement and uncertain migration-only texture. Byte-observed seed/fixture
+-- arrangement edges are explicit system enforce rows whose rationales name their arrangement
+-- genus; they are never production-lifecycle ratifications. Speculative, negative-control,
+-- uncertain paid-entry, and migration-quarantine transition rows deliberately remain shadow-mode
+-- even where the table itself is enforcing: they preserve measurement and legacy fixture
+-- coexistence without ratifying the edge as production lifecycle authority.
 insert into public.status_transition_registry(
   table_name, column_name, from_status, to_status, actor_class, enforcement_mode, rationale, migration_version
 ) values
-  ('ancillary_service_charge_events','status',null,'authorized','system','shadow','synthetic arrangement measurement only: pre-existing integration fixtures may birth authorized charges; production birth is pending_authorization','0315'),
+  ('ancillary_service_charge_events','status',null,'authorized','system','enforce','synthetic settlement/accounting arrangement genus: controlled system fixtures may birth already-authorized charges for accounting integration arrangement; production birth remains pending_authorization','0315'),
   ('ancillary_service_charge_events','status',null,'reversed','system','shadow','synthetic negative-control arrangement measurement only: direct terminal insertion must remain governed by the pre-existing immutable-correction trigger and is not production birth lifecycle','0315'),
-  ('ancillary_service_charge_events','status','authorized','settled','system','shadow','synthetic arrangement measurement only: legacy fixtures may skip invoicing when arranging settled charges; production settlement passes through invoiced','0315'),
-  ('ancillary_service_charge_events','status','held','authorized','system','shadow','synthetic arrangement measurement only: hold-resolution control fixtures restore held charges to authorized after exact independently approved evidence; no production restoration write path was byte-located','0315'),
+  ('ancillary_service_charge_events','status','authorized','settled','system','enforce','synthetic legacy-fixture arrangement genus: controlled system fixtures may arrange settled charges without walking invoice linkage; production settlement passes through invoiced','0315'),
+  ('ancillary_service_charge_events','status','held','authorized','system','enforce','synthetic hold-resolution arrangement genus: controlled system control fixtures restore held charges to authorized only after exact independently approved evidence arrangement; no production restoration write path was byte-located','0315'),
   ('ancillary_service_charge_events','status','settled','paid','system','shadow','uncertain measurement only: enum and correction machinery know paid, but no production write into paid was byte-located','0315'),
   ('ancillary_service_charge_events','status','settled','paid','management','shadow','uncertain measurement only: enum and correction machinery know paid, but no production write into paid was byte-located','0315'),
-  ('ancillary_service_financial_events','status',null,'approved','system','shadow','synthetic arrangement measurement only: hold-resolution fixtures may birth approved financial evidence; production recording births recorded evidence','0315'),
-  ('ancillary_service_price_versions','status',null,'draft','system','shadow','synthetic arrangement measurement only: contractor-boundary fixture births a draft price version as a non-published selection decoy; production birth is approved_for_modeling','0315'),
+  ('ancillary_service_financial_events','status',null,'approved','system','enforce','synthetic hold-resolution arrangement genus: controlled system fixtures may birth approved financial evidence for adjudicated hold-resolution controls; production recording births recorded evidence','0315'),
+  ('ancillary_service_price_versions','status',null,'draft','system','enforce','synthetic contractor-boundary arrangement genus: controlled system fixture births a draft price version as a non-published selection decoy; production birth is approved_for_modeling','0315'),
 
-  ('contractor_service_elections','status',null,'cancelled','system','shadow','synthetic arrangement measurement only: fixtures may birth terminal cancelled elections; production cancellation is a transition','0315'),
-  ('contractor_service_elections','status',null,'suspended','system','shadow','synthetic arrangement measurement only: legal-fact filtering fixtures birth suspended elections directly at the target state rather than walking lifecycle backwards; no production birth ceremony was byte-located','0315'),
-  ('contractor_service_elections','status',null,'legacy_evidence_required','system','shadow','synthetic and migration-quarantine arrangement measurement only: legacy evidence quarantine is terminal remediation texture, not ordinary production birth lifecycle','0315'),
+  ('contractor_service_elections','status',null,'cancelled','system','enforce','synthetic legal-fact and immutability arrangement genus: controlled system fixtures may birth terminal cancelled elections directly at the arranged fact state; production cancellation is a transition','0315'),
+  ('contractor_service_elections','status',null,'suspended','system','enforce','synthetic legal-fact filtering arrangement genus: controlled system fixtures birth suspended elections directly at the target fact state rather than walking lifecycle backwards; no production birth ceremony was byte-located','0315'),
+  ('contractor_service_elections','status',null,'legacy_evidence_required','system','enforce','synthetic quarantine arrangement genus: controlled system fixtures may birth terminal legacy-evidence-quarantine elections for consent-lineage control tests; not ordinary production birth lifecycle','0315'),
   ('contractor_service_elections','status','elected_pending_activation','legacy_evidence_required','system','shadow','migration consent-lineage quarantine remediation may move pending elections to terminal legacy evidence quarantine','0315'),
   ('contractor_service_elections','status','active','legacy_evidence_required','system','shadow','migration consent-lineage quarantine remediation may move active elections to terminal legacy evidence quarantine','0315'),
   ('contractor_service_elections','status','suspended','legacy_evidence_required','system','shadow','migration consent-lineage quarantine remediation may move suspended elections to terminal legacy evidence quarantine','0315'),
@@ -152,13 +157,13 @@ insert into public.status_transition_registry(
   ('rental_equipment_items','status',null,'retired','system','shadow','synthetic arrangement measurement only: terminal retirement fixtures may birth retired inventory; no production retirement write was byte-located','0315'),
 
   ('supplemental_insurance_enrollments','status',null,'draft','system','shadow','synthetic arrangement measurement only: no production birth ceremony was byte-located','0315'),
-  ('supplemental_insurance_enrollments','status',null,'insurer_counsel_licensing_review_required','system','shadow','synthetic seed arrangement births insurer/counsel/licensing-review rows; no production birth ceremony was byte-located','0315'),
-  ('supplemental_insurance_enrollments','status',null,'approved_for_modeling','system','shadow','synthetic arrangement measurement only: no production approval or birth ceremony was byte-located','0315'),
-  ('supplemental_insurance_enrollments','status',null,'active_synthetic','system','shadow','synthetic arrangement measurement only: no production activation or birth ceremony was byte-located','0315'),
+  ('supplemental_insurance_enrollments','status',null,'insurer_counsel_licensing_review_required','system','enforce','synthetic seed arrangement genus: scripts/seed.ts births insurer/counsel/licensing-review rows; no production birth ceremony was byte-located','0315'),
+  ('supplemental_insurance_enrollments','status',null,'approved_for_modeling','system','enforce','synthetic database-foundation arrangement genus: controlled system fixtures birth approved-for-modeling enrollments; no production approval or birth ceremony was byte-located','0315'),
+  ('supplemental_insurance_enrollments','status',null,'active_synthetic','system','enforce','synthetic concurrency-fixture arrangement genus: controlled system fixtures birth active synthetic enrollments; no production activation or birth ceremony was byte-located','0315'),
 
   ('ifta_service_enrollments','status',null,'counsel_review_required','system','shadow','schema-default synthetic arrangement birth; census marks enrollment lifecycle uncertain','0315'),
-  ('ifta_service_enrollments','status',null,'approved_for_modeling','system','shadow','synthetic seed arrangement birth; census marks enrollment lifecycle uncertain','0315'),
-  ('ifta_compliance_events','status',null,'in_preparation','system','shadow','synthetic seed arrangement birth; production-located birth is not_started and advancement lifecycle is uncertain','0315')
+  ('ifta_service_enrollments','status',null,'approved_for_modeling','system','enforce','synthetic seed arrangement genus: scripts/seed.ts births approved-for-modeling enrollments; census marks the production lifecycle uncertain and this is arrangement authority only','0315'),
+  ('ifta_compliance_events','status',null,'in_preparation','system','enforce','synthetic seed arrangement genus: scripts/seed.ts births in-preparation quarterly-return events; production-located birth is not_started and advancement lifecycle is uncertain','0315')
 on conflict do nothing;
 
 -- Tax filings are deliberately shadow-only. The management update surface accepts every enum
@@ -388,9 +393,10 @@ begin
      where g.table_name in ('ifta_service_enrollments','ifta_compliance_events','tax_compliance_filings')
        and g.enforcement_mode = 'shadow'
        and r.enforcement_mode = 'enforce'
-       and not (r.table_name = 'ifta_compliance_events' and r.from_status is null and r.to_status = 'not_started')
+       and not (r.table_name = 'ifta_compliance_events' and r.from_status is null and r.to_status in ('not_started','in_preparation'))
+       and not (r.table_name = 'ifta_service_enrollments' and r.from_status is null and r.to_status = 'approved_for_modeling')
   ) then
-    raise exception 'census-uncertain B2 lifecycle edges must remain shadow-mode';
+    raise exception 'census-uncertain B2 lifecycle edges must remain shadow-mode except byte-observed synthetic seed birth arrangement authority';
   end if;
 end;
 $$;
