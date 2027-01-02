@@ -9,7 +9,7 @@ Rules enforced here: documentation or design completion is never classified as o
 implementation; local testing is never classified as cloud deployment; untested AWS
 functionality is never represented as verified.
 
-Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one.
+Last updated: 2027-01-01 — RTM drift repair against current implementation bytes; initial inventory created 2026-12-22 ~14:45 PT.
 
 ## 1. Compute and application hosting
 
@@ -36,7 +36,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 2.6 | Deletion protection + final snapshot | Locally validated | deletion_protection, skip_final_snapshot=false |
 | 2.7 | No public accessibility, data-tier subnets only | Locally validated | publicly_accessible=false, no-egress data subnets |
 | 2.8 | DDL-only statement logging (no financial values in logs) | Locally validated | log_statement=ddl |
-| 2.9 | Migration chain execution against RDS-compatible pg16 | Locally validated | all 248 migrations apply clean on scratch pg16 + app boots production mode against the result; RDS-specific parameter validation still pending provider validation |
+| 2.9 | Migration chain execution against RDS-compatible pg16 | Locally validated | current tree carries 300 migration files; migration-list synchronization reports 300 conformant migrations and CI executes `npm run db:migrate` twice against postgres:16-alpine; app boots production mode against the migrated pg16 result; RDS-specific parameter validation still pending provider validation |
 | 2.10 | Five role separation (app_runtime/migration_owner/backup/reporting/breakglass) | Designed | architecture doc; role provisioning SQL not yet written |
 
 ## 3. Networking
@@ -70,7 +70,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 5.1 | S3 private + Object Lock | Locally validated | COMPLIANCE mode 1yr default retention |
 | 5.2 | Versioning + glacier lifecycle | Locally validated | modules/aws-storage |
 | 5.3 | Public access fully blocked | Locally validated | public_access_block all four |
-| 5.4 | Application integration with document bucket | Not started | gino WS5 — app currently uses local/db artifact storage |
+| 5.4 | Application integration with document bucket | Locally validated | `lib/storage.ts` selects the `s3_private_documents` backend through `lib/object-storage-s3.ts`; `tests/unit/document-storage-s3.test.ts` (361 lines) covers write/read/retention-at-commit/cleanup/fail-closed backend selection; no provider bucket is provisioned and live AWS validation remains pending |
 | 5.5 | tfstate backend bucket + locking | Locally validated | bucket module; backend wiring at bootstrap |
 
 ## 6. Monitoring, alerting, incident management
@@ -82,7 +82,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 6.3 | ECS/ALB/RDS health alarm set | Locally validated | modules/aws-monitoring |
 | 6.4 | Application error-rate alarm | Locally validated | ERROR log metric filter |
 | 6.5 | Alert recipient email configured | Not started | DR-7 owner decision |
-| 6.6 | Incident runbooks | Not started | metric WS6 |
+| 6.6 | Incident runbooks | Designed | `docs/PHASE13_INCIDENT_RUNBOOKS.md` carries nine alarm-bound runbooks (RB-1 through RB-6 plus three RB-7-series entries); alarms remain unprovisioned and no operational drill evidence exists |
 | 6.7 | Status page / status subdomain | Not started | reserved, post-pilot |
 
 ## 6b. Audit and evidence trail
@@ -118,9 +118,9 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 
 | Req | Requirement | Status | Evidence |
 |---|---|---|---|
-| 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified, production isolation guard correctly refuses unmigrated databases, boots clean against migrated pg16 |
+| 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified and boots clean against migrated pg16; negative-control smoke honestly records an open readiness-enforcement question because `/api/health` can return a content-free 200 against an unmigrated database rather than proving boot refusal |
 | 9.2 | App connects to RDS via secrets-injected env | Independently validated | alva byte-verified PASS (mechanism genuine, zero secret values in bytes, honest inventory) + CTO execution verification; per-role lane bindings honestly deferred until roles exist |
-| 9.3 | Document storage abstraction → S3 | Not started | gino WS5 |
+| 9.3 | Document storage abstraction → S3 | Locally validated | PrivateObjectStorageBackend seam wired to the S3 adapter (`lib/storage.ts` + `lib/object-storage-s3.ts`) with unit coverage for bytes, retention, cleanup, and fail-closed production backend selection; live provider bucket validation remains pending |
 | 9.4 | No Truck-Provider-specific hardcoding in infra | Locally validated | modules parameterized by name_prefix |
 | 9.5 | Synthetic data only in staging | Standing constraint | enforced in all staging planning |
 
