@@ -1116,3 +1116,6 @@
 
 ## 2027-01-02T09:19:39.817Z
 - CRITICAL: `cto` entered no-signal (was dead), age 16d, last activity never observed; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2027-01-02T10:48:23.786Z
+- CRITICAL: `security-reviewer` entered no-signal (was dead), age 16d, last activity never observed; assignment: Security review/verdict relay
