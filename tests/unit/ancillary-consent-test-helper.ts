@@ -1,6 +1,8 @@
 import type { PoolClient } from 'pg';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
 import { withDbContext } from '@/lib/db';
+import { hashToken } from '@/lib/crypto';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 
 export async function createAncillaryConsentFixture(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; submittedBy: string; tag: string; effectiveStart?: string | null; sourceSystem?: string }) {
   const terms = await db.query(
@@ -34,8 +36,22 @@ export async function createAncillaryConsentFixture(db: PoolClient, input: { org
     );
     if (!contractorUser.rows[0]) throw new Error('ancillary direct-consent fixture requires a bound active contractor portal user');
     const submittedBy = contractorUser.rows[0].user_id;
+    // 0320-genus harness completion: the consent evidence insert shares the
+    // validate_controlled_actor_identity trigger, which derives the authenticated user
+    // exclusively from the server-side session binding post-0320. Production always
+    // carries a real auth_sessions row because login mints it; arrange exactly that
+    // on a committed fixture connection (the outer arrangement transaction cannot
+    // supply visibility to the inner context connection).
+    const rawToken = `fixture-consent-session-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+    await migrationFixtureDb(async (fixtureDb) => {
+      await fixtureDb.query(
+        `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+         values ($1, $2, true, now() + interval '1 hour', $3)`,
+        [submittedBy, hashToken(rawToken), input.organizationId]
+      );
+    });
     evidence = await withDbContext(
-      { actorType: 'contractor', organizationId: input.organizationId, contractorId: input.contractorId, userId: submittedBy },
+      { actorType: 'contractor', organizationId: input.organizationId, contractorId: input.contractorId, userId: submittedBy, sessionTokenHash: hashToken(rawToken) },
       async (contractorDb) => insertEvidence(contractorDb, submittedBy, null, input.sourceSystem ?? 'contractor_portal')
     );
   }
