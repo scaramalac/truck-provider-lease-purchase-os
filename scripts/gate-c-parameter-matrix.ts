@@ -107,24 +107,26 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createContractFreightFixture',
     bodySha256: '5e38764044ed4360d102304eea46a802f073ed3d2a8ca102e4e052c6f51ab056',
     approvedCallSites: [
-      { line: 246, enclosingFunction: null },
-      { line: 288, enclosingFunction: null },
-      { line: 339, enclosingFunction: null },
-      { line: 400, enclosingFunction: null },
-      { line: 412, enclosingFunction: null },
-      { line: 434, enclosingFunction: null },
-      { line: 498, enclosingFunction: null },
-      { line: 592, enclosingFunction: null },
-      { line: 615, enclosingFunction: null },
-      { line: 978, enclosingFunction: null },
-      { line: 1028, enclosingFunction: null }
+      { line: 256, enclosingFunction: null },
+      { line: 283, enclosingFunction: null },
+      { line: 325, enclosingFunction: null },
+      { line: 376, enclosingFunction: null },
+      { line: 437, enclosingFunction: null },
+      { line: 449, enclosingFunction: null },
+      { line: 471, enclosingFunction: null },
+      { line: 535, enclosingFunction: null },
+      { line: 629, enclosingFunction: null },
+      { line: 652, enclosingFunction: null },
+      { line: 1068, enclosingFunction: null },
+      { line: 1118, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
-      'Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave (commit d7a428e0d): the bespoke per-actor auth_sessions arrangement inside the helper body was replaced by lazy session activation through the shared session-harness helpers (registerActorSessionOrganization in-arrangement + arrangeRequestSessionToken/activateSessionHarnessToken at activation) — the same server-side session binding production login provides, arranged through the hardened shared harness rather than hand-rolled inserts; arrangement texture equivalent-or-strengthened, never weakened, no permission or role surface change. Call sites byte-verified: every createContractFreightFixture caller passes only positional tag/periodStart/freightAmountCents plus the adjudicated { portalDispute: true } option at the two dispute atoms; no new permission, role, or identity-domain input flows through any call site. ' +
-      'Repinned 2027-01-02 for the PR206 protected-floor contractor dispute initiation reconstruction: the helper now optionally arranges the exact protected-population portal dispute facts (active contractor-user mapping, posted protected-floor statement/deferral, and foreign-contractor negative-control facts) needed by the new positive and negative mediation atoms — arrangement strengthened for a new enforcement boundary, never weakened; the two new call sites are scanner-observed at lines 958 and 1007 and the pre-existing call surface shifted by line drift only. ' +
+      'Repinned 2027-01-02 post-merge recomputation (0307-genus session-harness adaptation x canon-preservation-0301 union): the helper body hash was scanner-recomputed against the current merged helper bytes and carries the harness adaptation — the bespoke per-actor auth_sessions arrangement is replaced by lazy session activation through the shared session-harness helpers (registerActorSessionOrganization in-arrangement + arrangeRequestSessionToken/activateSessionHarnessToken at activation), the same server-side session binding production login provides, arranged through the hardened shared harness rather than hand-rolled inserts. Arrangement texture equivalent-or-strengthened, never weakened; no permission, role, or identity-domain surface change. ' +
+      'The merged call surface carries both the canon live-silence legacy missing-control-artifact refusal atom and the PR206 protected-floor contractor dispute initiation atoms (portalDispute-optional arrangement strengthening, never weakened). Every createContractFreightFixture caller passes only positional tag/periodStart/freightAmountCents plus the adjudicated { portalDispute: true } option at the two dispute atoms; all twelve call-site lines were scanner-observed against the merged test file rather than blindly unioned. ' +
+      'Repinned 2027-01-02 for the PR206 protected-floor contractor dispute initiation reconstruction: the helper optionally arranges the exact protected-population portal dispute facts (active contractor-user mapping, posted protected-floor statement/deferral, and foreign-contractor negative-control facts) needed by the positive and negative mediation atoms — arrangement strengthened for a new enforcement boundary, never weakened. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +
@@ -446,5 +448,30 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       emailDomains: []
     },
     rationale: 'Bespoke single-permission stage-role factory for correction-action boundary probes. The role it generates is consumed by the createSessionUser line-139 approved-dynamic exception; pinning its static permission input closes that chain exactly.'
+  },
+  {
+    helperId: 'transition-guard-pilot.arrangeContractor',
+    file: 'tests/unit/transition-guard-pilot.test.ts',
+    functionName: 'arrangeContractor',
+    bodySha256: '7923d960aec8f4b4adfc761c8e9305277a79f3eee6734e6acfae3146169a11de',
+    approvedCallSites: [
+      { line: 33, enclosingFunction: 'arrangeClosedAccount' },
+      { line: 64, enclosingFunction: null },
+      { line: 87, enclosingFunction: null },
+      { line: 127, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard pilot migration-owner arrangement helper minting synthetic contractor fixtures only. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
+  },
+  {
+    helperId: 'transition-guard-pilot.arrangeClosedAccount',
+    file: 'tests/unit/transition-guard-pilot.test.ts',
+    functionName: 'arrangeClosedAccount',
+    bodySha256: '14b79f5c22ade4036c5020bf7f8285ddc50376bcd3540bc9a7f63fe5fd37df1c',
+    approvedCallSites: [
+      { line: 110, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard pilot migration-owner arrangement helper walking a synthetic escrow account through the documented open -> closing -> closed lifecycle before terminal-inversion probes. It carries no permission, role, or email security parameters; the exact body and sole caller surface are pinned against silent arrangement drift.'
   }
 ];
