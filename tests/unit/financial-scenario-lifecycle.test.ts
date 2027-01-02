@@ -229,7 +229,7 @@ describe('financial scenario lifecycle action boundaries', () => {
 
     const blankName = await createScenarioFixture({ tag: suffix(), permissions: ['finance.scenario.create'] });
     sessionState.token = blankName.token;
-    await expect(saveFinancialScenarioAction({ ...invalidTypePayload, name: '   ' })).rejects.toThrow('Scenario name is required');
+    await expect(saveFinancialScenarioAction({ ...invalidTypePayload, name: '   ' })).rejects.toThrow('redirect:/profitability?error=scenario-name-required');
     expect(await artifactCounts(blankName)).toEqual({ scenarios: '0', events: '0', audits: '0' });
 
     const invalidPayload = await createScenarioFixture({ tag: suffix(), permissions: ['finance.scenario.create'] });
@@ -275,7 +275,7 @@ describe('financial scenario lifecycle action boundaries', () => {
       }
     ]);
 
-    await expect(approveFinancialScenarioAction(scenario.id, scenario.row_version + 1)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
+    await expect(approveFinancialScenarioAction(scenario.id, scenario.row_version + 1)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
     const unchanged = await scenarioEvidence(fixture, scenario.id);
     expect(unchanged.scenario?.status).toBe('approved');
     expect(unchanged.scenario?.row_version).toBe(scenario.row_version + 1);
@@ -306,7 +306,7 @@ describe('financial scenario lifecycle action boundaries', () => {
     expectLifecycleEventEvidence(afterArchive.events, fixture.userId, ['approved', 'archived']);
     expectLifecycleAuditEvidence(afterArchive.audits, { userId: fixture.userId, scenarioId: approvedScenario.id, scenarioHash: approvedScenario.scenario_hash, actions: ['finance.scenario_approved', 'finance.scenario_archived'] });
 
-    await expect(archiveFinancialScenarioAction(approvedScenario.id, 3)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
+    await expect(archiveFinancialScenarioAction(approvedScenario.id, 3)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
     const unchanged = await scenarioEvidence(fixture, approvedScenario.id);
     expectLifecycleEventEvidence(unchanged.events, fixture.userId, ['approved', 'archived']);
     expectLifecycleAuditEvidence(unchanged.audits, { userId: fixture.userId, scenarioId: approvedScenario.id, scenarioHash: approvedScenario.scenario_hash, actions: ['finance.scenario_approved', 'finance.scenario_archived'] });
@@ -343,7 +343,7 @@ describe('financial scenario lifecycle action boundaries', () => {
     expectLifecycleAuditEvidence(approvedEvidence.audits, { userId: fixture.userId, scenarioId: approvedScenario!.id, scenarioHash: approvedScenario!.scenario_hash, actions: ['finance.scenario_approved', 'finance.scenario_deleted'] });
     expectLifecycleAuditEvidence(archivedEvidence.audits, { userId: fixture.userId, scenarioId: archivedScenario!.id, scenarioHash: archivedScenario!.scenario_hash, actions: ['finance.scenario_archived', 'finance.scenario_deleted'] });
 
-    await expect(deleteFinancialScenarioAction(activeScenario!.id, 2)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
+    await expect(deleteFinancialScenarioAction(activeScenario!.id, 2)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
     const terminalEvidence = await scenarioEvidence(fixture, activeScenario!.id);
     expectLifecycleEventEvidence(terminalEvidence.events, fixture.userId, ['deleted']);
     expectLifecycleAuditEvidence(terminalEvidence.audits, { userId: fixture.userId, scenarioId: activeScenario!.id, scenarioHash: activeScenario!.scenario_hash, actions: ['finance.scenario_deleted'] });
@@ -357,9 +357,9 @@ describe('financial scenario lifecycle action boundaries', () => {
     const otherScenario = other.scenarios[0]!;
     sessionState.token = fixture.token;
 
-    await expect(approveFinancialScenarioAction(scenario.id, scenario.row_version + 1)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
-    await expect(approveFinancialScenarioAction(randomUUID(), scenario.row_version)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
-    await expect(approveFinancialScenarioAction(otherScenario.id, otherScenario.row_version)).rejects.toThrow('scenario changed, is already transitioned, or was not found');
+    await expect(approveFinancialScenarioAction(scenario.id, scenario.row_version + 1)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
+    await expect(approveFinancialScenarioAction(randomUUID(), scenario.row_version)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
+    await expect(approveFinancialScenarioAction(otherScenario.id, otherScenario.row_version)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
 
     expect(await artifactCounts(fixture)).toEqual({ scenarios: '1', events: '0', audits: '0' });
     expect(await artifactCounts(other)).toEqual({ scenarios: '1', events: '0', audits: '0' });
@@ -398,7 +398,7 @@ describe('financial scenario lifecycle action boundaries', () => {
   it('validates expected row version before session lookup or lifecycle mutation', async () => {
     sessionState.token = null;
     for (const invalidVersion of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
-      await expect(approveFinancialScenarioAction(randomUUID(), invalidVersion)).rejects.toThrow('financial scenario row version is required');
+      await expect(approveFinancialScenarioAction(randomUUID(), invalidVersion)).rejects.toThrow('redirect:/profitability?error=scenario-row-version-required');
     }
   });
 });

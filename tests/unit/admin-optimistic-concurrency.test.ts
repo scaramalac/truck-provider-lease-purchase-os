@@ -314,7 +314,7 @@ describe('I-8 admin optimistic concurrency', () => {
     const rejected = settled.find((result) => result.status === 'rejected');
     expect(rejected?.status).toBe('rejected');
     if (rejected?.status !== 'rejected') throw new Error('expected one concurrent scenario approval to reject');
-    expect(String(rejected.reason instanceof Error ? rejected.reason.message : rejected.reason)).toContain('scenario changed');
+    expect(String(rejected.reason instanceof Error ? rejected.reason.message : rejected.reason)).toBe('redirect:/profitability?error=scenario-transition-conflict');
 
     const afterApproval = await systemDb(async (db) => db.query<{ status: string; row_version: number; approved_events: string; archived_events: string }>(
       `select fs.status,fs.row_version,
@@ -325,7 +325,7 @@ describe('I-8 admin optimistic concurrency', () => {
     ));
     expect(afterApproval.rows[0]).toMatchObject({ status: 'approved', row_version: arranged.scenario.row_version + 1, approved_events: '1', archived_events: '0' });
 
-    await expect(approveFinancialScenarioAction(arranged.scenario.id, afterApproval.rows[0]!.row_version)).rejects.toThrow('scenario changed');
+    await expect(approveFinancialScenarioAction(arranged.scenario.id, afterApproval.rows[0]!.row_version)).rejects.toThrow('redirect:/profitability?error=scenario-transition-conflict');
     await archiveFinancialScenarioAction(arranged.scenario.id, afterApproval.rows[0]!.row_version);
 
     const afterArchive = await systemDb(async (db) => db.query<{ status: string; row_version: number; approved_events: string; archived_events: string }>(
