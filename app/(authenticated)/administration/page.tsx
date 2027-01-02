@@ -48,6 +48,7 @@ export default async function AdministrationPage({ searchParams }: { searchParam
   return <div className="space-y-6">
     <div><Pill tone="blue">Administrative controls</Pill><h1 className="mt-3 text-3xl font-bold">Administration</h1></div>
     {query.error === 'privileged-step-up-required' || query.error === 'step-up-invalid' ? <StepUpForm actionClass="administrative_configuration" returnPath="/administration" /> : null}
+    {query.error === 'step-up-enrollment-missing' ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Multifactor enrollment is required before privileged verification.</p> : null}
     {query.step_up ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Multifactor verification recorded. You may now retry the privileged action.</p> : null}
     <Card title="Invite user"><InviteUserForm roles={assignableRoles} contractors={contractors.rows} idempotencyKey={randomUUID()} /></Card>
     <Card title="Management decision register"><p className="text-sm text-muted">Review and resolve business, legal, financial, and technical decision blockers.</p><a className="mt-3 inline-block text-sm font-semibold text-primary" href="/administration/decisions">Open decision register</a></Card>

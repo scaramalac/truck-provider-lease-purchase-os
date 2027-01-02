@@ -37,6 +37,7 @@ const ancillaryRefusalKeys = new Set([
   'consent-document-scan-not-clean',
   'consent-evidence-not-found',
   'consent-external-reference-too-long',
+  'consent-request-key-invalid',
   'contractor-consent-evidence-lineage-required',
   'contractor-consent-evidence-required',
   'contractor-not-active',

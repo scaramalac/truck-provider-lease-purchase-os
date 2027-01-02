@@ -81,11 +81,26 @@ const performanceErrorBanners: Record<string, string> = {
   'dispute-decision-required': 'A dispute decision is required before continuing.',
   'dispute-not-found': 'The referenced dispute record was not found.',
     'driver-not-found': 'The selected driver record was not found.',
+  'driver-population-required': 'Select at least one driver type when the driver subject population is enabled.',
+  'enabled-metric-points-must-match-category-weight': 'Enabled metric points must total the category weight in every category. Review the metric definitions before continuing.',
   'independent-dispute-review-required': 'Dispute review requires independence from the original decision.',
+  'independent-policy-approval-required': 'Policy approval requires review by someone other than the version author.',
+  'invalid-policy-numeric-input': 'A policy numeric input is not a valid number or is outside its allowed range. Correct the value before continuing.',
   'invalid-target-date': 'The target completion date is not a valid date.',
   'legally-required-coaching-needs-compliance-authority': 'Legally required coaching requires compliance-authority review before assignment.',
+  'only-draft-or-pending-policy-versions-can-be-rejected': 'Only draft or pending-approval policy versions can be rejected.',
+  'only-draft-policy-versions-can-be-submitted': 'Only draft policy versions can be submitted for approval.',
+  'performance-policy-version-not-found': 'The selected policy version record was not found.',
+  'performance-subject-population-required': 'Select at least one subject population for the policy.',
+  'policy-category-weights-total-100': 'Category weights must total exactly 100. Adjust the weights before continuing.',
+  'policy-configuration-totals-invalid': 'The policy configuration totals are inconsistent: category weights, per-category metric points and enabled totals must each total 100.',
+  'policy-source-version-not-found': 'The source policy version record was not found.',
+  'policy-version-not-pending-approval': 'Only policy versions pending approval can be approved.',
+  'provisional-coverage-below-standard-required': 'Provisional coverage must be lower than the standard coverage requirement.',
+  'recency-weights-non-increasing-required': 'Recency weights must be non-increasing from the most recent period to the oldest.',
   'stale-or-missing-coaching-plan': 'The coaching plan is missing or no longer current. Reload and retry.',
-  'stale-or-missing-performance-dispute': 'The performance dispute is missing or no longer current. Reload and retry.'
+  'stale-or-missing-performance-dispute': 'The performance dispute is missing or no longer current. Reload and retry.',
+  'stale-or-missing-performance-policy-version': 'The performance policy version is missing or no longer current. Reload and retry.'
 };
 
 export default async function PerformanceCommandCenterPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {

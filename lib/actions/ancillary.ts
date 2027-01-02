@@ -66,14 +66,14 @@ function boundedPercent(formData: FormData, key: string, maxInclusive: number, e
 }
 
 function validElectionRequestKey(formData: FormData) {
-  const value = requiredString(formData, 'electionRequestKey');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) throw new Error('electionRequestKey is invalid');
+  const value = optionalString(formData, 'electionRequestKey') ?? '';
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) redirect('/portal?ancillary_error=election-request-key-invalid');
   return value;
 }
 
 function validConsentRequestKey(formData: FormData) {
-  const value = requiredString(formData, 'consentRequestKey');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) throw new Error('consentRequestKey is invalid');
+  const value = optionalString(formData, 'consentRequestKey') ?? '';
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) ancillaryError('consent-request-key-invalid');
   return value;
 }
 

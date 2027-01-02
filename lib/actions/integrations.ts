@@ -11,9 +11,9 @@ import { isDbEnforcementError, redirectOnEnforcementError } from '@/lib/actions/
 export async function uploadDatatruckCsvAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const file = formData.get('file');
-  if (!(file instanceof File)) throw new Error('CSV file is required');
-  if (!file.name.toLowerCase().endsWith('.csv')) throw new Error('Only CSV files are supported');
-  if (file.size > 5 * 1024 * 1024) throw new Error('CSV exceeds the 5 MB foundation limit');
+  if (!(file instanceof File)) redirect('/integrations?csvError=csv-file-required');
+  if (!file.name.toLowerCase().endsWith('.csv')) redirect('/integrations?csvError=csv-file-type-invalid');
+  if (file.size > 5 * 1024 * 1024) redirect('/integrations?csvError=csv-file-too-large');
   const text = await file.text();
   let result: DatatruckUploadResult;
   try {
@@ -119,6 +119,11 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    // Exact-whitelist conversion: the zero-row update means the development
+    // integration connection row is absent — a refusal-definite existence gate
+    // fired before any write (the update matched nothing, the audit insert never
+    // ran). Keyed redirect; all other internals rethrow as digests by design.
+    if (error instanceof Error && error.message === 'Development integration connection is not registered') redirect('/integrations?configError=connection-not-registered');
     throw error;
   }
   if (!configuredConnectionId) redirect('/integrations?configError=configuration-invalid');

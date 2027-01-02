@@ -15,7 +15,7 @@ const centsField = z.coerce.number().int().min(0).max(1_000_000_000_000);
 function centsValue(value: FormDataEntryValue | null, fallback = 0) {
   if (value === null || value === '') return fallback;
   const parsed = centsField.safeParse(value);
-  if (!parsed.success) throw new Error('integer cents required');
+  if (!parsed.success) redirect('/equipment-financing?error=cents-integer-required');
   return parsed.data;
 }
 
@@ -46,7 +46,7 @@ export async function recordEquipmentAcquisitionAction(formData: FormData) {
   };
   const landed = parsed.auctionPurchasePriceCents + Object.values(components).reduce((sum, amount) => sum + amount, 0);
   const sessionTokenHash = await getSessionTokenHash();
-  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  if (!sessionTokenHash) redirect('/equipment-financing?error=authenticated-session-required');
   const acquisitionId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const valuation = await db.query<{ id: string }>(
       `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)

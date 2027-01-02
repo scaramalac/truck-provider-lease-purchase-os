@@ -10,6 +10,20 @@ import { checkDocumentUploadRetry, processDocumentUpload, type DocumentUploadRec
 
 const documentClassifications = new Set(['public','internal','confidential','restricted','legal_hold']);
 
+// Operator-correctable document-input validation emerges from the storage validation
+// helper as internal Error text. Convert only the exact whitelisted validation species
+// to keyed redirects; unknown machinery failures rethrow untouched and never egress
+// internal detail to the operator.
+function documentFileValidationErrorKey(message: string) {
+  if (message === 'Unsupported file type. Allowed: PDF, PNG, JPEG, TXT, ZIP.') return 'unsupported-document-file-type';
+  if (message === 'Document is empty') return 'document-file-empty';
+  if (message === 'Document exceeds the 20 MB limit') return 'document-file-too-large';
+  if (message === 'File extension must match content type') return 'document-file-extension-mismatch';
+  if (message === 'File content signature does not match declared type') return 'document-file-signature-mismatch';
+  if (message === 'Text document contains binary content') return 'document-file-binary-content';
+  return null;
+}
+
 export async function uploadDocumentAction(formData: FormData) {
   const context = await requirePermission('documents.write');
   const file = formData.get('file');
@@ -17,16 +31,22 @@ export async function uploadDocumentAction(formData: FormData) {
   const classification = String(formData.get('classification') ?? 'internal');
   const contractorVisible = ['true','on','1'].includes(String(formData.get('contractorVisible') ?? '').toLowerCase());
   const contractorSharedPurpose = String(formData.get('contractorSharedPurpose') ?? '').trim();
-  if (!documentClassifications.has(classification)) throw new Error('Invalid document classification');
+  if (!documentClassifications.has(classification)) redirect('/legal-documents?error=invalid-document-classification');
   if (contractorId && !isUuidString(contractorId)) redirect('/legal-documents?error=invalid-contractor-id');
-  if (contractorVisible && !contractorId) throw new Error('A contractor-visible document must belong to a contractor');
-  if (contractorVisible && !contractorSharedPurpose) throw new Error('A contractor-visible document requires an explicit shared purpose');
-  if (contractorSharedPurpose.length > 500) throw new Error('Contractor shared purpose must not exceed 500 characters');
-  if (!(file instanceof File)) throw new Error('File is required');
+  if (contractorVisible && !contractorId) redirect('/legal-documents?error=contractor-visible-document-requires-contractor');
+  if (contractorVisible && !contractorSharedPurpose) redirect('/legal-documents?error=contractor-visible-purpose-required');
+  if (contractorSharedPurpose.length > 500) redirect('/legal-documents?error=contractor-shared-purpose-too-long');
+  if (!(file instanceof File)) redirect('/legal-documents?error=document-file-required');
   const idempotencyKey = String(formData.get('idempotencyKey') ?? '');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid one-time upload request key is required');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) redirect('/legal-documents?error=invalid-upload-idempotency-key');
   const bytes = Buffer.from(await file.arrayBuffer());
-  validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
+  try {
+    validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
+  } catch (error) {
+    const key = error instanceof Error ? documentFileValidationErrorKey(error.message) : null;
+    if (key) redirect(`/legal-documents?error=${key}`);
+    throw error;
+  }
   const scan = scanDocumentBytesLocally(file.type, bytes);
   const inputWithoutStorage = {
     organizationId: context.organizationId,

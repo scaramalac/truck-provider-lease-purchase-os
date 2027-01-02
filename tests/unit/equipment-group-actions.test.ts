@@ -594,7 +594,7 @@ describe('equipment group action orchestration boundaries', () => {
     const validInput = fullAcquisitionInput(fixture.equipmentUnitId);
     const input = { ...validInput, auctionBuyerFeesCents: '12.5' };
 
-    await expect(recordEquipmentAcquisitionAction(form(input))).rejects.toThrow('integer cents required');
+    await expect(recordEquipmentAcquisitionAction(form(input))).rejects.toThrow('redirect:/equipment-financing?error=cents-integer-required');
     const validationCases = [
       [{ acquisitionDate: '03/05/2026' }, 'Invalid string: must match pattern'],
       [{ auctionDiscountPercent: '100.01' }, 'Too big: expected number to be <=100'],
@@ -623,7 +623,7 @@ describe('equipment group action orchestration boundaries', () => {
     useManagementContext(fixture);
     mocks.getSessionTokenHash.mockResolvedValue(null);
 
-    await expect(recordEquipmentAcquisitionAction(form(fullAcquisitionInput(fixture.equipmentUnitId)))).rejects.toThrow('Authenticated session token is required');
+    await expect(recordEquipmentAcquisitionAction(form(fullAcquisitionInput(fixture.equipmentUnitId)))).rejects.toThrow('redirect:/equipment-financing?error=authenticated-session-required');
     expect(mocks.requirePermission).toHaveBeenCalledWith('equipment.write');
     expect(mocks.getSessionTokenHash).toHaveBeenCalledTimes(1);
     expect(await actionCounts(fixture)).toEqual({
