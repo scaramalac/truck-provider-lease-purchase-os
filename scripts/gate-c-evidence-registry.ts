@@ -11451,7 +11451,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     targetTables: ["users"],
     operation: "insert",
     classification: "scan-control",
-    disposition: "registered-arrangement-access",
+    disposition: "registered-fixture-arrangement-access",
     owner: "CTO direct-write session-binding tranche repair lane r4 2027-01-02",
     justification: "Exact migration-owner fixture arrangement inserting one dedicated synthetic active contractor portal user per isolated correction-boundary contractor for the 0320 session-binding adaptation. Post-0320 contractor controlled-evidence writes require submitted_by to equal the server-side session user and contractor lineage to equal app_session_bound_contractor_id; because that oracle resolves the session user's contractor mapping, a genuine unambiguous contractor session requires a unique user/contractor binding rather than reusing the management owner across multiple isolated contractors. This is the second byte-identical users-insert occurrence in this file under one-to-one scanner semantics; scan-223 covers createSessionUser and this occurrence-specific registration covers the portal fixture birth. Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..545.",
     dataClassification: "infrastructure actor metadata only",
