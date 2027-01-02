@@ -549,12 +549,15 @@ describe('ancillary database controls', () => {
   it('denies contractors direct access to internal ancillary cost, margin and compensation tables', async () => {
     const organizationId = await firstOrganization();
     const contractorId = await firstContractor(organizationId);
-    const visibility = await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => ({
-      versions: (await db.query<{ count: string }>(`select count(*)::text count from ancillary_service_price_versions`)).rows[0]!.count,
-      charges: (await db.query<{ count: string }>(`select count(*)::text count from ancillary_service_charge_events`)).rows[0]!.count,
-      insurance: (await db.query<{ count: string }>(`select count(*)::text count from ancillary_insurance_coverage_details`)).rows[0]!.count,
-      maintenance: (await db.query<{ count: string }>(`select count(*)::text count from maintenance_service_orders`)).rows[0]!.count
-    }));
-    expect(visibility).toEqual({ versions: '0', charges: '0', insurance: '0', maintenance: '0' });
+    // REAL-004/0309 narrowed these statutory-disclosure source tables to contractor
+    // no_access at the grant plane. The control is therefore stronger than RLS-zero
+    // visibility: even a count probe must be refused before row evaluation.
+    // Each probe needs its own runtime transaction: PostgreSQL correctly aborts the
+    // transaction after the first privilege refusal, so coalescing the probes would
+    // measure transaction state rather than the remaining tables' grants.
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_service_price_versions`))).rejects.toThrow('permission denied for table ancillary_service_price_versions');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_service_charge_events`))).rejects.toThrow('permission denied for table ancillary_service_charge_events');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_insurance_coverage_details`))).rejects.toThrow('permission denied for table ancillary_insurance_coverage_details');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from maintenance_service_orders`))).rejects.toThrow('permission denied for table maintenance_service_orders');
   });
 });

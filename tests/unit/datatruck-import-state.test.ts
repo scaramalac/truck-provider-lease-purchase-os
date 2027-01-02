@@ -1,8 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { PoolClient } from 'pg';
 import { withDbContext } from '@/lib/db';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '@/lib/integrations/datatruck-import';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, firstOrganization, suffix } from './helpers';
+
+// 0307 session-binding harness: these integration lanes write audit_events through
+// the real request-runtime derivation. Arrange exactly what production login carries —
+// a real auth_sessions row plus the raw cookie token served through next/headers.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 async function createManagementUser(organizationId: string, tag: string, label: string, roleCode: string) {
   return migrationFixtureDb(async (db) => {
@@ -17,8 +23,20 @@ async function createManagementUser(organizationId: string, tag: string, label: 
   });
 }
 
-function managementContext(organizationId: string, userId: string) {
-  return { actorType: 'management' as const, organizationId, userId };
+const actorSessionTokens = new Map<string, string>();
+
+async function withManagementSession<T>(organizationId: string, userId: string, operation: (db: PoolClient) => Promise<T>) {
+  let token = actorSessionTokens.get(userId);
+  if (!token) {
+    token = await arrangeRequestSessionToken(organizationId, userId);
+    actorSessionTokens.set(userId, token);
+  }
+  activateSessionHarnessToken(token);
+  try {
+    return await withDbContext({ actorType: 'management' as const, organizationId, userId }, operation);
+  } finally {
+    activateSessionHarnessToken(null);
+  }
 }
 
 describe('Datatruck import batch state machine', () => {
@@ -34,38 +52,38 @@ describe('Datatruck import batch state machine', () => {
       ''
     ].join('\n');
 
-    const upload = await withDbContext(managementContext(organizationId, uploaderId), async (db) =>
+    const upload = await withManagementSession(organizationId, uploaderId, async (db) =>
       uploadDatatruckCsvImport(db, { organizationId, actorUserId: uploaderId, csvText })
     );
     expect(upload.status).toBe('created');
     expect(upload.invalidCount).toBe(0);
 
-    await expect(withDbContext(managementContext(organizationId, reviewerId), async (db) =>
+    await expect(withManagementSession(organizationId, reviewerId, async (db) =>
       reviewDatatruckImportBatch(db, { organizationId, actorUserId: reviewerId, batchId: upload.batchId })
     )).rejects.toThrow(/processed/);
-    await expect(withDbContext(managementContext(organizationId, approverId), async (db) =>
+    await expect(withManagementSession(organizationId, approverId, async (db) =>
       approveDatatruckImportBatch(db, { organizationId, actorUserId: approverId, batchId: upload.batchId })
     )).rejects.toThrow(/processed/);
 
-    const processed = await withDbContext(managementContext(organizationId, uploaderId), async (db) =>
+    const processed = await withManagementSession(organizationId, uploaderId, async (db) =>
       processDatatruckImportBatch(db, { organizationId, actorUserId: uploaderId, batchId: upload.batchId })
     );
     expect(processed.status).toBe('processed');
     expect(processed.freightCount).toBe(0);
 
-    const reviewed = await withDbContext(managementContext(organizationId, reviewerId), async (db) =>
+    const reviewed = await withManagementSession(organizationId, reviewerId, async (db) =>
       reviewDatatruckImportBatch(db, { organizationId, actorUserId: reviewerId, batchId: upload.batchId })
     );
     expect(reviewed.status).toBe('reviewed');
     expect(reviewed.freightCount).toBe(0);
 
-    const approved = await withDbContext(managementContext(organizationId, approverId), async (db) =>
+    const approved = await withManagementSession(organizationId, approverId, async (db) =>
       approveDatatruckImportBatch(db, { organizationId, actorUserId: approverId, batchId: upload.batchId })
     );
     expect(approved.status).toBe('approved');
     expect(approved.freightCount).toBe(0);
 
-    const replayedProcess = await withDbContext(managementContext(organizationId, uploaderId), async (db) =>
+    const replayedProcess = await withManagementSession(organizationId, uploaderId, async (db) =>
       processDatatruckImportBatch(db, { organizationId, actorUserId: uploaderId, batchId: upload.batchId })
     );
     expect(replayedProcess.status).toBe('duplicate');
@@ -81,13 +99,13 @@ describe('Datatruck import batch state machine', () => {
       ''
     ].join('\n');
 
-    const upload = await withDbContext(managementContext(organizationId, uploaderId), async (db) =>
+    const upload = await withManagementSession(organizationId, uploaderId, async (db) =>
       uploadDatatruckCsvImport(db, { organizationId, actorUserId: uploaderId, csvText })
     );
     expect(upload.status).toBe('created');
     expect(upload.invalidCount).toBeGreaterThan(0);
 
-    await expect(withDbContext(managementContext(organizationId, uploaderId), async (db) =>
+    await expect(withManagementSession(organizationId, uploaderId, async (db) =>
       processDatatruckImportBatch(db, { organizationId, actorUserId: uploaderId, batchId: upload.batchId })
     )).rejects.toThrow(/validation and duplicate exceptions/);
 

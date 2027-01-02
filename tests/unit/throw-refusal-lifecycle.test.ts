@@ -135,10 +135,23 @@ describe('throw-refusal repair — lib/actions/lifecycle.ts', () => {
     expect(fnSlice).toContain("await client.query('rollback')");
   });
 
-  it('pins success-path redirect texture is preserved', () => {
-    expect(source).toContain("redirect('/contractors')");
-    expect(source).toContain("redirect('/ownership-progress')");
-    expect(source).toContain("redirect('/equipment')");
-    expect(source).toContain("redirect('/disputes')");
+  it('pins success-path echo texture and forbids silent bare redirects', () => {
+    expect(source).toContain('`/contractors?application=${encodeURIComponent(outcome.applicationId)}`');
+    expect(source).toContain('redirect(`/contractors?applicationReviewed=${encodeURIComponent(parsed.applicationId)}&decision=${encodeURIComponent(parsed.decision)}`)');
+    expect(source).toContain('redirect(`/contractors?taskCompleted=${encodeURIComponent(parsed.taskId)}`)');
+    expect(source).toContain('redirect(`/contractors?complianceRecord=${encodeURIComponent(result.rows[0]!.id)}`)');
+    expect(source).toContain('redirect(`/contractors?complianceVerified=${encodeURIComponent(id)}`)');
+    expect(source).toContain('redirect(`/contractors?contractorActivated=${encodeURIComponent(contractorId)}`)');
+    expect(source).toContain('redirect(`/contractors?lifecycleEvent=${encodeURIComponent(lifecycleEventId)}`)');
+    expect(source).toContain('redirect(`/equipment?event=${encodeURIComponent(equipmentEventId)}`)');
+    expect(source).toContain('redirect(`/equipment?assignmentEnded=${encodeURIComponent(assignmentId)}`)');
+    expect(source).toContain('redirect(`/ownership-progress?schedule=${encodeURIComponent(result)}`)');
+    expect(source).toContain('redirect(`/ownership-progress?payment=${encodeURIComponent(outcome.paymentId)}`)');
+    expect(source).toContain('`/ownership-progress?titleEvent=${encodeURIComponent(outcome.titleEventId)}`');
+    expect(source).toContain('redirect(`/disputes?dispute=${encodeURIComponent(parsed.disputeId)}&status=${encodeURIComponent(parsed.status)}`)');
+    expect(source).not.toContain("redirect('/contractors')");
+    expect(source).not.toContain("redirect('/ownership-progress')");
+    expect(source).not.toContain("redirect('/equipment')");
+    expect(source).not.toContain("redirect('/disputes')");
   });
 });
