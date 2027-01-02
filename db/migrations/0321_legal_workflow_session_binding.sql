@@ -34,6 +34,14 @@
 --     either null or the same session user in actor_user_id; in governed/system execution
 --     they pass through the system arm. Null actor and actor_type='system' therefore must
 --     remain lawful, while victim-user impersonation must not.
+-- Post-census corrective record (same PR, integration verification): the census correctly
+-- identified the management signing paths but the byte check on actor_user_id population was
+-- incomplete — signature-service recordPackageIntent/finalize completion events and
+-- lifecycle-operations markEnvelopeTerminal wrote actor_type='management' events with no
+-- actor_user_id at all, so this policy correctly refused the production countersign/cancel
+-- ceremonies in fresh-chain validation. The repair landed in the honest direction: the
+-- production paths now populate actor_user_id from the authenticated session (improving
+-- audit attribution evidence quality), not the policy weakened.
 -- Consequently the management direct insert arm permits only semantic management/system
 -- event classes, binds every non-null actor_user_id to public.app_session_bound_user_id(),
 -- and additionally requires actor_user_id to be present and session-bound whenever

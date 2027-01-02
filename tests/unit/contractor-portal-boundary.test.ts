@@ -1,10 +1,15 @@
 import '../load-env-helper';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+import { arrangeAndActivateActorSession, firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
+
+// 0320 arrangement completion: the shared consent fixture executes the genuine
+// contractor lane, whose evidence attribution now resolves the server-side session
+// through the real cookie-token hash derivation.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 describe('contractor portal mutation and exposure boundary', () => {
   it('requires self-election mutation authority, RLS context, and active approved price/service selection', () => {
@@ -78,6 +83,12 @@ describe('contractor portal mutation and exposure boundary', () => {
     const userId = await firstUser();
     const contractorAId = await firstContractor(organizationId);
     const tag = suffix();
+    const contractorBinding = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+      `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+      [organizationId, contractorAId]
+    ));
+    if (!contractorBinding.rows[0]) throw new Error('seeded active contractor portal user is required');
+    await arrangeAndActivateActorSession(organizationId, contractorBinding.rows[0].user_id);
     const fixture = await systemDb(async (db) => {
       const contractorB = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor B ${tag}`]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);

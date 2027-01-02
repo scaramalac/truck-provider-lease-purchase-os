@@ -40,7 +40,7 @@ async function closeEnvelopeDocuments(db: Db, input: { organizationId: string; s
   );
 }
 
-async function markEnvelopeTerminal(db: Db, input: { organizationId: string; signatureEnvelopeId: string; status: 'declined' | 'cancelled' | 'expired'; documentState: 'declined' | 'voided' | 'expired'; actorType: string; reason: string }) {
+async function markEnvelopeTerminal(db: Db, input: { organizationId: string; signatureEnvelopeId: string; status: 'declined' | 'cancelled' | 'expired'; documentState: 'declined' | 'voided' | 'expired'; actorType: string; actorUserId?: string | null; reason: string }) {
   const envelope = await envelopeContext(db, input.organizationId, input.signatureEnvelopeId);
   if (terminalEnvelopeStatuses.includes(envelope.status)) return false;
   const transitioned = await db.query<{ id: string }>(
@@ -52,9 +52,9 @@ async function markEnvelopeTerminal(db: Db, input: { organizationId: string; sig
   await db.query(`update embedded_signing_sessions set status='cancelled',cancelled_at=now() where organization_id=$1 and signature_envelope_id=$2 and status in ('created','opened')`, [input.organizationId,input.signatureEnvelopeId]);
   await closeEnvelopeDocuments(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, state: input.documentState });
   await db.query(
-    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
-     values($1,$2,$3,$4,$5::jsonb)`,
-    [input.organizationId,envelope.workflow_instance_id,`signature_envelope_${input.status}`,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, reason: input.reason, nonbindingSynthetic: true })]
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+     values($1,$2,$3,$4,$5,$6::jsonb)`,
+    [input.organizationId,envelope.workflow_instance_id,`signature_envelope_${input.status}`,input.actorUserId ?? null,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, reason: input.reason, nonbindingSynthetic: true })]
   );
   return true;
 }
@@ -90,7 +90,7 @@ export async function declineSyntheticEnvelopeRecipient(db: Db, input: {
   if (!declined.rows[0]) throw new Error('recipient is already terminal or signed');
   await db.query(`update embedded_signing_sessions set status='cancelled',cancelled_at=now() where organization_id=$1 and signature_envelope_recipient_id=$2 and status in ('created','opened')`, [input.organizationId,row.id]);
   await insertEnvelopeEvent(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, recipientId: row.id, eventType: 'declined', actorType: input.actorType, actorIdentifier: input.authenticatedUserId ?? input.contractorId ?? row.email, payload: { reason: input.reason, nonbindingSynthetic: true } });
-  await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'declined', documentState: 'declined', actorType: input.actorType, reason: input.reason });
+  await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'declined', documentState: 'declined', actorType: input.actorType, actorUserId: input.actorType === 'management' ? (input.authenticatedUserId ?? null) : null, reason: input.reason });
   return { declined: true as const };
 }
 
@@ -108,7 +108,7 @@ export async function cancelSyntheticSignatureEnvelope(db: Db, input: {
   await createSignatureProviderAdapter('synthetic').cancelEnvelope(envelope.provider_envelope_id, input.reason);
   await db.query(`update signature_envelope_recipients set status='failed',updated_at=now() where organization_id=$1 and signature_envelope_id=$2 and status in ('created','invited','viewed')`, [input.organizationId,input.signatureEnvelopeId]);
   await insertEnvelopeEvent(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, eventType: 'cancelled', actorType: 'management', actorIdentifier: input.actorUserId ?? null, payload: { reason: input.reason, nonbindingSynthetic: true } });
-  await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'cancelled', documentState: 'voided', actorType: 'management', reason: input.reason });
+  await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'cancelled', documentState: 'voided', actorType: 'management', actorUserId: input.actorUserId ?? null, reason: input.reason });
   return { cancelled: true as const };
 }
 

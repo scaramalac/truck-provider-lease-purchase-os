@@ -1,10 +1,16 @@
 import { randomUUID } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+
+// 0320-genus harness completion: direct contractor consent is written through the real
+// contractor request lane inside createAncillaryConsentFixture. Production always carries
+// a server-side auth_sessions binding and the raw session cookie; arrange both rather than
+// weakening the controlled-evidence actor binding.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 async function seedService(tag: string) {
   const organizationId = await firstOrganization();
@@ -14,6 +20,15 @@ async function seedService(tag: string) {
     const version = await db.query<{ id: string }>(`insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,contractor_price_cents,billing_frequency,terms_summary,version_hash,approved_by,approved_at) values($1,$2,1,current_date,'approved_for_modeling',1000,3000,'per_transaction','synthetic test',$3,$4,now()) returning id`, [organizationId, service.rows[0]!.id, hash64(tag), await firstUser()]);
     return { organizationId, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id };
   });
+}
+
+async function arrangeDirectConsentSession(organizationId: string, contractorId: string) {
+  const contractorUser = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+    `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+    [organizationId, contractorId]
+  ));
+  if (!contractorUser.rows[0]) throw new Error('direct-consent arrangement requires a bound active contractor portal user');
+  await arrangeAndActivateActorSession(organizationId, contractorUser.rows[0]!.user_id);
 }
 
 async function createExternalReconciliationFixture(db: Parameters<Parameters<typeof systemDb>[0]>[0], input: { organizationId: string; contractorId: string; subjectEvidenceReferenceId: string; submittedBy: string; tag: string }) {
@@ -42,11 +57,16 @@ async function createExternalReconciliationFixture(db: Parameters<Parameters<typ
 }
 
 describe('ancillary database controls', () => {
+  beforeEach(() => {
+    activateSessionHarnessToken(null);
+  });
+
   it('prevents duplicate active service elections and duplicate active inclusion keys', async () => {
     const tag = suffix();
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(setup.organizationId, contractorId);
     await systemDb(async (db) => {
       await db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]);
       const consent = await createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag });
@@ -73,6 +93,7 @@ describe('ancillary database controls', () => {
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(setup.organizationId, contractorId);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
     await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic) values($1,$2,$3,$4,'elected_pending_activation',true,true)`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId]))).rejects.toThrow(/typed consent evidence/);
 
@@ -221,6 +242,7 @@ describe('ancillary database controls', () => {
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(setup.organizationId, contractorId);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
     const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `activation-${tag}` }));
     const electionId = await systemDb(async (db) => (await db.query<{ id: string }>(
@@ -363,6 +385,7 @@ describe('ancillary database controls', () => {
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(setup.organizationId, contractorId);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
     const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `closed-${tag}` }));
     const electionId = await systemDb(async (db) => (await db.query<{ id: string }>(
@@ -504,6 +527,7 @@ describe('ancillary database controls', () => {
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
     const ownerId = await firstUser();
+    await arrangeDirectConsentSession(setup.organizationId, contractorId);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
     const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `decomposition-${tag}` }));
     const election = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,$5,'active',true,$6,$7,$8::jsonb,$9,$10,true) returning id`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey])).rows[0]!.id);

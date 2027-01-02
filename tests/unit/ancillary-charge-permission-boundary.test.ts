@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeRequestSessionToken, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { authorizeAncillaryChargeAction, createAncillaryChargeEventAction, recordAncillaryFinancialEventAction, recordContractorServiceElectionAction, upsertAncillaryServiceAction } from '@/lib/actions/ancillary';
 
@@ -93,8 +93,14 @@ async function createAncillaryFixture(tag: string) {
        values($1,$2,'contractor',$2,$3,$4,'text/plain',20,$5) returning id`,
       [organizationId, contractorId, `test/${tag}/characterization.txt`, `characterization-${tag}.txt`, hash64(`characterization-${tag}`)]
     );
-    return { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, ownerId, eligibilityEvidenceDocumentId: characterizationDocument.rows[0]!.id };
+    return { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, ownerId, portalUserId: portalUser.rows[0]!.id, eligibilityEvidenceDocumentId: characterizationDocument.rows[0]!.id };
   });
+  // 0320-genus harness completion: the consent fixture writes through the real contractor
+  // request lane. Serve the portal user's raw cookie whose hash resolves the real
+  // auth_sessions binding arranged by the helpers.ts primitive; the keyed-copy oracle is
+  // unchanged because session arrangement creates no ancillary domain or audit rows.
+  const contractorConsentToken = await arrangeRequestSessionToken(organizationId, base.portalUserId);
+  useSession(contractorConsentToken);
   const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, {
     organizationId,
     contractorId: base.contractorId,
@@ -103,6 +109,7 @@ async function createAncillaryFixture(tag: string) {
     submittedBy: base.ownerId,
     tag: `boundary-${tag}`
   }));
+  useSession(null);
   return { ...base, consent };
 }
 

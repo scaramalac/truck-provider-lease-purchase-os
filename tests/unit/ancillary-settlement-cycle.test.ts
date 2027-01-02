@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { activateSessionHarnessToken, arrangeRequestSessionToken, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, arrangeRequestSessionToken, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
@@ -64,9 +64,19 @@ function addDays(dateIso: string, days: number) {
   return date.toISOString().slice(0, 10);
 }
 
+async function arrangeDirectConsentSession(organizationId: string, contractorId: string) {
+  const contractorUser = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+    `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+    [organizationId, contractorId]
+  ));
+  if (!contractorUser.rows[0]) throw new Error('direct-consent arrangement requires a bound active contractor portal user');
+  await arrangeAndActivateActorSession(organizationId, contractorUser.rows[0]!.user_id);
+}
+
 describe('ancillary charge settlement ledger cycles', () => {
   beforeEach(() => {
     actorUserId = '';
+    activateSessionHarnessToken(null);
     mocks.requirePermission.mockImplementation(async () => ({
       organizationId: currentOrganizationId,
       session: { userId: actorUserId },
@@ -115,6 +125,7 @@ describe('ancillary charge settlement ledger cycles', () => {
          values($1,$2,1,current_date,'approved_for_modeling',3000,'per_transaction','fixed_selling_price','synthetic cycle terms',$3,$4,now()) returning id`,
         [organizationId, service.rows[0]!.id, hash64(`cycle-${tag}`), ownerId]
       );
+      await arrangeDirectConsentSession(organizationId, contractorId);
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `cycle-${tag}` });
       const election = await db.query<{ id: string }>(
         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
@@ -397,6 +408,7 @@ describe('ancillary charge settlement ledger cycles', () => {
          values($1,$2,1,current_date,'approved_for_modeling',0,700,'per_transaction','pass_through_only','synthetic inferred legacy terms',$3,$4,now()) returning id`,
         [organizationId, service.rows[0]!.id, hash64(`legacy-pass-${tag}`), ownerId]
       );
+      await arrangeDirectConsentSession(organizationId, contractorId);
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `legacy-pass-${tag}` });
       const election = await db.query<{ id: string }>(
         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
@@ -518,6 +530,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(`insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic) values($1,$2,$3,'other','synthetic link negative service',$4,false,'not_required',true,$5,now(),'commercial_revenue',true) returning id`, [organizationId, `links-${tag}`, `Links ${tag}`, entity.rows[0]!.id, ownerId]);
       const version = await db.query<{ id: string }>(`insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,billing_frequency,pricing_mode,version_hash,approved_by,approved_at) values($1,$2,1,current_date,'approved_for_modeling','per_transaction','fixed_selling_price',$3,$4,now()) returning id`, [organizationId, service.rows[0]!.id, hash64(`links-${tag}`), ownerId]);
+      await arrangeDirectConsentSession(organizationId, contractorId);
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `links-${tag}` });
       const election = await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true) returning id`, [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]);
       const charge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,1000,'pending_authorization','synthetic linkage negative basis',true) returning id`, [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `LINK-NEG-${tag}`]);

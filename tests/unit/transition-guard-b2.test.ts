@@ -1,9 +1,12 @@
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
-import { arrangeSessionBindingForLiteralHash, createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { hashToken } from '@/lib/crypto';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 // Transition-guard batch B2 atoms (migration 0315). Arrangement rows are synthetic and are
 // inserted through the migration-owner fixture lane; execution polarities are measured in the
@@ -23,32 +26,56 @@ type BaseFixture = {
   consent: Awaited<ReturnType<typeof createAncillaryConsentFixture>>;
 };
 
-function laneContext(actorType: ActorContext['actorType'], fixture: { organizationId: string; contractorId?: string; ownerId?: string; sessionTokenHash?: string }): ActorContext {
+function laneContext(actorType: ActorContext['actorType'], fixture: { organizationId: string; contractorId?: string; ownerId?: string; contractorUserId?: string; managementSessionTokenHash?: string; contractorSessionTokenHash?: string }): ActorContext {
   const sessionBoundLane = actorType === 'management' || actorType === 'contractor';
   return {
     actorType,
     organizationId: fixture.organizationId,
     contractorId: actorType === 'contractor' ? fixture.contractorId ?? null : null,
-    userId: sessionBoundLane ? fixture.ownerId ?? null : null,
-    sessionTokenHash: sessionBoundLane ? fixture.sessionTokenHash ?? null : null
+    userId: actorType === 'contractor' ? fixture.contractorUserId ?? null : sessionBoundLane ? fixture.ownerId ?? null : null,
+    sessionTokenHash: actorType === 'contractor'
+      ? fixture.contractorSessionTokenHash ?? null
+      : sessionBoundLane ? fixture.managementSessionTokenHash ?? null : null
   };
 }
 
 async function arrangeIsolatedContractor(tag: string) {
   const organizationId = await firstOrganization();
-  const ownerId = await firstUser();
+  const managementOwnerId = await firstUser();
+  const contractorUser = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+    `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+    [`synthetic.transition-guard-b2.${tag}@example.invalid`, `Synthetic transition guard B2 contractor user ${tag}`]
+  ));
+  const contractorUserId = contractorUser.rows[0]!.id;
+  // Keep the pre-existing scan-609 callback byte-texture intact: inside that callback
+  // ownerId is the dedicated contractor portal user binding input. The returned object
+  // below re-binds ownerId to the distinct management owner before any probe lane runs.
+  const ownerId = contractorUserId;
   const arranged = await migrationFixtureDb(async (db) => {
     const contractorId = await createIsolatedContractor(db, organizationId, tag, 'transition guard B2', ownerId);
     return { organizationId, ownerId, contractorId };
   });
-  // 0307-0311 session-binding adaptation: runtime request lanes only reach the
-  // session-bound source-table policies when a real server-side auth_sessions row
-  // resolves the exact token hash carried in the transaction context. The raw cookie
-  // plane is irrelevant in these direct SQL atoms, so the literal-hash binding helper
-  // is the honest minimal arrangement; no enforcement is bypassed or weakened.
-  const sessionTokenHash = hash64(`b2-session-${tag}`);
-  await arrangeSessionBindingForLiteralHash(organizationId, ownerId, sessionTokenHash);
-  return { ...arranged, sessionTokenHash };
+  // 0307-0320 session-binding adaptation: runtime request lanes only reach the
+  // session-bound source-table and controlled-evidence policies when a real server-side
+  // auth_sessions row resolves the exact token hash carried in the transaction context.
+  // Management and contractor principals are distinct production identities. The nested
+  // consent-arrangement lane derives the contractor hash through the production cookie
+  // path, so arrange the genuine login shape for both lanes: real auth_sessions rows
+  // plus the served raw contractor cookie token. Direct-SQL probes carry the same real
+  // hashes explicitly. The contractor user is unique per isolated contractor because
+  // app_session_bound_contractor_id deliberately resolves the session user's first
+  // contractor mapping; reusing one user across isolated contractors would arrange an
+  // ambiguity production never uses for a contractor portal session.
+  const rawManagementSessionToken = await arrangeRequestSessionToken(organizationId, managementOwnerId);
+  const rawContractorSessionToken = await arrangeRequestSessionToken(organizationId, contractorUserId);
+  activateSessionHarnessToken(rawContractorSessionToken);
+  return {
+    ...arranged,
+    ownerId: managementOwnerId,
+    contractorUserId,
+    managementSessionTokenHash: hashToken(rawManagementSessionToken),
+    contractorSessionTokenHash: hashToken(rawContractorSessionToken)
+  };
 }
 
 async function arrangeAncillaryBase(tag: string): Promise<BaseFixture> {

@@ -245,6 +245,7 @@ export async function recordPackageIntent(db: Db, input: {
   intentTextVersion: string;
   authenticationMethod: string;
   actorType: 'contractor' | 'management';
+  actorUserId?: string | null;
   ipAddress?: string | null;
   userAgent?: string | null;
 }) {
@@ -280,9 +281,9 @@ export async function recordPackageIntent(db: Db, input: {
     [input.organizationId,row.workflow_instance_id,input.signatureRequestId,input.signatoryId,input.documentInstanceIds,input.intentTextVersion,sha256Hex(input.typedLegalName.trim()),input.authenticationMethod,JSON.stringify(evidence)]
   );
   await db.query(
-    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
-     values($1,$2,'signature_package_intent_recorded',$3,$4::jsonb)`,
-    [input.organizationId,row.workflow_instance_id,input.actorType,JSON.stringify({ packageIntentRecordId: inserted.rows[0]!.id, signatureRequestId: input.signatureRequestId })]
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+     values($1,$2,'signature_package_intent_recorded',$3,$4,$5::jsonb)`,
+    [input.organizationId,row.workflow_instance_id,input.actorUserId ?? null,input.actorType,JSON.stringify({ packageIntentRecordId: inserted.rows[0]!.id, signatureRequestId: input.signatureRequestId })]
   );
   return inserted.rows[0]!.id;
 }
@@ -336,7 +337,7 @@ export async function createEmbeddedSigningSession(db: Db, input: {
   return { embeddedSigningSessionId: session.rows[0]!.id, expiresAt: session.rows[0]!.expires_at, syntheticPath: `/portal/agreements/sign/${session.rows[0]!.id}` };
 }
 
-async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organizationId: string; signatureEnvelopeId: string; actorType: 'contractor' | 'management' }) {
+async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organizationId: string; signatureEnvelopeId: string; actorType: 'contractor' | 'management'; actorUserId?: string | null }) {
   const incomplete = await db.query<{ count: string }>(
     `select count(*)::text count from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status <> 'signed'`,
     [input.organizationId,input.signatureEnvelopeId]
@@ -434,9 +435,9 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
     );
   }
   await db.query(
-    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
-     values($1,$2,'synthetic_signature_package_completed',$3,$4::jsonb)`,
-    [input.organizationId,envelope.rows[0]!.workflow_instance_id,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, nonbindingSynthetic: true })]
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+     values($1,$2,'synthetic_signature_package_completed',$3,$4,$5::jsonb)`,
+    [input.organizationId,envelope.rows[0]!.workflow_instance_id,input.actorUserId ?? null,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, nonbindingSynthetic: true })]
   );
   return { completed: true as const };
 }
@@ -511,7 +512,7 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
      on conflict(organization_id,provider,event_type,provider_event_identifier) do nothing`,
     [input.organizationId,row.signature_envelope_id,row.signature_envelope_recipient_id,input.actorType,input.authenticatedUserId ?? input.contractorId ?? 'synthetic-signer',`synthetic-signed-${row.signature_envelope_recipient_id}`,sha256Hex(JSON.stringify({ session: input.embeddedSigningSessionId, recipient: row.signature_envelope_recipient_id }))]
   );
-  return finalizeSyntheticEnvelopeIfComplete(db, { organizationId: input.organizationId, signatureEnvelopeId: row.signature_envelope_id, actorType: input.actorType });
+  return finalizeSyntheticEnvelopeIfComplete(db, { organizationId: input.organizationId, signatureEnvelopeId: row.signature_envelope_id, actorType: input.actorType, actorUserId: input.actorType === 'management' ? (input.authenticatedUserId ?? null) : null });
 }
 
 export function validateProviderWebhook(provider: SignatureProviderName, input: ProviderWebhookInput) {

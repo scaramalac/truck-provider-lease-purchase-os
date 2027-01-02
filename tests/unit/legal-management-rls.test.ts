@@ -4,11 +4,22 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
-function managementContext(organizationId: string, userId: string) {
-  return { actorType: 'management' as const, organizationId, userId };
+// 0321-genus arrangement completion: this suite is the direct RLS-boundary oracle for the
+// legal workflow lineage family 0321 rebound to the server-side session binding. Production
+// management request lanes always carry a real auth_sessions row whose hash lands in the
+// app.session_token_hash transaction GUC; the pre-repair arrangement asserted only the mutable
+// organization/user GUCs, so the positive management-write atoms correctly refused under the
+// rebound policies. Arrangement now provides exactly what production provides — a real
+// auth_sessions row per actor (migration-owner fixture lane holds the insert authority) whose
+// literal hash is carried explicitly in the actor context. No assertion, policy, or negative
+// atom is altered.
+async function managementContext(organizationId: string, userId: string) {
+  const sessionTokenHash = `mgmt-rls-${suffix()}${suffix()}`.padEnd(64, '0').slice(0, 64);
+  await arrangeSessionBindingForLiteralHash(organizationId, userId, sessionTokenHash);
+  return { actorType: 'management' as const, organizationId, userId, sessionTokenHash };
 }
 
 async function createFixtureWithConsent(organizationId: string) {
@@ -33,7 +44,7 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
     const userId = await firstUser();
     const fixture = await createFixtureWithConsent(organizationId);
 
-    const result = await withDbContext(managementContext(organizationId, userId), async (db) => {
+    const result = await withDbContext(await managementContext(organizationId, userId), async (db) => {
       const recipients = [
         { key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: `contractor-${suffix()}@example.invalid`, signingOrder: 1, authenticationLevel: 'standard' as const },
         { key: 'carrier', role: 'carrier', fullName: 'Synthetic Carrier Countersigner', email: `carrier-${suffix()}@example.invalid`, signingOrder: 1, authenticationLevel: 'standard' as const }
@@ -63,7 +74,8 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
         identityAssertion: true,
         intentTextVersion: 'synthetic-package-intent-v1',
         authenticationMethod: 'management_authenticated_session',
-        actorType: 'management'
+        actorType: 'management',
+        actorUserId: userId
       });
       const session = await createEmbeddedSigningSession(db, {
         organizationId,
@@ -105,7 +117,7 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const fixture = await createFixtureWithConsent(organizationId);
-    const envelope = await withDbContext(managementContext(organizationId, userId), async (db) => createNonproductionSignatureEnvelope(db, {
+    const envelope = await withDbContext(await managementContext(organizationId, userId), async (db) => createNonproductionSignatureEnvelope(db, {
       organizationId,
       workflowInstanceId: fixture.workflow_instance_id,
       requestType: 'synthetic_preview',
@@ -121,11 +133,21 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
       return row.rows[0]!.id;
     });
 
-    await expect(withDbContext(managementContext(otherOrganizationId, userId), async (db) => cancelSyntheticSignatureEnvelope(db, {
+    // Strongest production-legitimate cross-tenant probe shape: a real management actor who
+    // is a genuine member of the OTHER tenant, carrying a real session bound to that tenant,
+    // still cannot reach the first tenant's envelope — the session-bound organization is the
+    // boundary, not the caller-asserted organization GUC.
+    const otherUserId = await migrationFixtureDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Cross Tenant Manager','active',false) returning id`, [`cross-tenant-${suffix()}@example.invalid`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [otherOrganizationId, user.rows[0]!.id]);
+      return user.rows[0]!.id;
+    });
+
+    await expect(withDbContext(await managementContext(otherOrganizationId, otherUserId), async (db) => cancelSyntheticSignatureEnvelope(db, {
       organizationId: otherOrganizationId,
       signatureEnvelopeId: envelope.signatureEnvelopeId,
       reason: 'cross tenant cancellation attempt',
-      actorUserId: userId
+      actorUserId: otherUserId
     }))).rejects.toThrow(/signature envelope not found/);
   });
 
@@ -140,7 +162,7 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
       return user.rows[0]!.id;
     });
 
-    const manual = await withDbContext(managementContext(organizationId, submitterId), async (db) => {
+    const manual = await withDbContext(await managementContext(organizationId, submitterId), async (db) => {
       const object = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,malware_scan_status,malware_scan_completed_at)
          values($1,$2,'contractor',$2,$3,'manual-rls.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
@@ -158,14 +180,14 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
       return { manualExecutionRecordId, documentObjectId: object.rows[0]!.id };
     });
 
-    await expect(withDbContext(managementContext(organizationId, submitterId), async (db) => verifyManualExecution(db, {
+    await expect(withDbContext(await managementContext(organizationId, submitterId), async (db) => verifyManualExecution(db, {
       organizationId,
       manualExecutionRecordId: manual.manualExecutionRecordId,
       reviewerUserId: submitterId,
       verificationNotes: 'self review negative'
     }))).rejects.toThrow(/independent review/);
 
-    const verified = await withDbContext(managementContext(organizationId, reviewerId), async (db) => verifyManualExecution(db, {
+    const verified = await withDbContext(await managementContext(organizationId, reviewerId), async (db) => verifyManualExecution(db, {
       organizationId,
       manualExecutionRecordId: manual.manualExecutionRecordId,
       reviewerUserId: reviewerId,

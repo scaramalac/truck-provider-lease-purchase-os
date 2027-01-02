@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeRequestSessionToken, createIsolatedContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction } from '@/lib/actions/settlements';
 
@@ -75,7 +75,20 @@ async function stateCounts(input: { organizationId: string; approvalSource: stri
 async function createPassThroughFixture(tag: string, input: { inferredLegacy?: boolean; withPostedSettlement?: boolean } = {}) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
-  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', ownerId));
+  // 0320 arrangement repair: the consent fixture's genuine contractor-lane insert
+  // resolves identity from a committed server-side session. Use one dedicated portal
+  // user per contractor so the session-bound contractor mapping is unambiguous (a
+  // multi-contractor user is production-fail-closed texture, not a positive path).
+  const portalUserId = await migrationFixtureDb(async (db) => {
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`synthetic.correction.portal.${tag}@example.invalid`, `Synthetic correction portal ${tag}`]
+    );
+    return user.rows[0]!.id;
+  });
+  const portalToken = await arrangeRequestSessionToken(organizationId, portalUserId);
+  const contractorId = await systemDb(async (db) => createIsolatedContractor(db, organizationId, tag, 'correction boundary', portalUserId));
+  useSession(portalToken);
   return systemDb(async (db) => {
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
     const provenance = input.inferredLegacy ? 'inferred_legacy' : 'management_asserted';
