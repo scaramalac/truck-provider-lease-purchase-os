@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { Suspense, useEffect, useId, useMemo, useState } from 'react';
 import {
   Bell, BriefcaseBusiness, Calculator, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Command, FileText,
   Gauge, HandCoins, Home, Landmark, LayoutDashboard, Menu, PackageSearch, PieChart, Scale, Search, Settings,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { ThemeSwitcher } from '@/components/shell/theme-switcher';
+import { ShellPermissionRefusalBanner } from '@/components/shell/permission-refusal-banner-client';
 
 export type ShellNavItem = { label: string; href: string; description?: string };
 export type ShellNavSection = { title: string; items: ShellNavItem[] };
@@ -191,7 +192,7 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
           </div>
         </div>
       </header>
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1680px] p-4 sm:p-5 lg:p-8">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1680px] p-4 sm:p-5 lg:p-8"><Suspense fallback={null}><ShellPermissionRefusalBanner /></Suspense>{children}</main>
     </div>
     {paletteOpen ? <div className="fixed inset-0 z-[70] bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Command palette" onClick={() => setPaletteOpen(false)}>
       <div className="mx-auto mt-20 max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-elevated" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => {

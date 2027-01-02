@@ -7,8 +7,9 @@ import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-erro
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { isUuid } from '@/lib/uuid';
+import { PermissionRefusalBanner } from '@/components/permission-refusal-banner';
 
-export default async function SyntheticSigningSessionPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
+export default async function SyntheticSigningSessionPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ signing_error?: string; permission_error?: string }> }) {
   const [{ sessionId }, query] = await Promise.all([params, searchParams]);
   const signingErrorMessage = signingOperatorMessage(query.signing_error);
   const intentInvalid = query.signing_error === 'signature-intent-required';
@@ -45,6 +46,7 @@ export default async function SyntheticSigningSessionPage({ params, searchParams
 
   return <main className="min-h-screen p-4 md:p-8">
     <div className="mx-auto max-w-4xl space-y-6">
+      <PermissionRefusalBanner errorKey={query.permission_error} className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><Pill tone="amber">synthetic nonbinding signing simulation</Pill><h1 className="mt-3 text-3xl font-bold">Review and sign package</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">This mobile-first ceremony validates lifecycle evidence only. It is not production execution, not provider evidence and not legal approval.</p></div>
         <Link href="/portal/agreements" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Back to agreements</Link>

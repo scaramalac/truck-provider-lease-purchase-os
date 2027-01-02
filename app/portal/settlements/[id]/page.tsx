@@ -6,6 +6,7 @@ import { isUuid } from '@/lib/uuid';
 import { isUuidString } from '@/lib/validation-guards';
 import { initiateFloorDeferralDisputeAction } from '@/lib/actions/settlements';
 import { RefusalBanner } from '@/components/refusal-banner';
+import { PermissionRefusalBanner } from '@/components/permission-refusal-banner';
 import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 
 // Refusal-narration keyed copy (RN doctrine): validation keys on the contractor's own-data
@@ -87,7 +88,7 @@ export default async function PortalSettlementStatementPage({ params, searchPara
   const disputable = data.originatedFloorDeferrals.filter((row: { dispute_status?: string }) => row.dispute_status === 'not_disputed');
   return <main>
     <div className="mx-auto max-w-5xl px-4 pt-4">
-      <RefusalBanner errorKey={query.error} keyedCopy={refusalCopy} className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
+      <PermissionRefusalBanner errorKey={query.permission_error} className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" /><RefusalBanner errorKey={query.error} keyedCopy={refusalCopy} className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
       {flashMessage ? <div className="mb-3 rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">{flashMessage}</div> : null}
       {data.disputeVerified ? <div className="mb-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your dispute is recorded. Collection of the disputed amount is frozen while the dispute is pending determination — no recoupment of the disputed deferral can be taken from any settlement until the dispute is finally determined.</div> : null}
     </div>
