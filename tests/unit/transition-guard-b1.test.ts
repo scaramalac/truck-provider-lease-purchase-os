@@ -27,7 +27,7 @@ type BaseFixture = {
   accountingPeriodId: string;
   purchaseScheduleId: string;
   actors: FinancialActors;
-  managementSessionTokenHash: string;
+  managementSessionTokenHashes: Record<string, string>;
 };
 
 async function arrangeBase(tag: string): Promise<BaseFixture> {
@@ -79,18 +79,24 @@ async function arrangeBase(tag: string): Promise<BaseFixture> {
   // written inside the SECURITY INVOKER trigger in that same lane, so direct-SQL
   // atoms must arrange the committed auth_sessions binding rather than relying on
   // mutable compatibility context.
-  const managementSessionTokenHash = `tg-b1-management-session-${tag}`;
-  await arrangeSessionBindingForLiteralHash(organizationId, fixture.actors.preparer, managementSessionTokenHash);
-  return { ...fixture, managementSessionTokenHash };
+  const managementSessionTokenHashes: Record<string, string> = {};
+  for (const role of ['preparer', 'approver', 'poster'] as const) {
+    const userId = fixture.actors[role];
+    const tokenHash = `tg-b1-management-session-${role}-${tag}`;
+    await arrangeSessionBindingForLiteralHash(organizationId, userId, tokenHash);
+    managementSessionTokenHashes[userId] = tokenHash;
+  }
+  return { ...fixture, managementSessionTokenHashes };
 }
 
 function laneContext(actorType: ActorType, fixture: BaseFixture, userId?: string): ActorContext {
+  const laneUserId = userId ?? (actorType === 'management' ? fixture.actors.preparer : null);
   return {
     actorType,
     organizationId: fixture.organizationId,
     contractorId: actorType === 'contractor' ? fixture.contractorId : null,
-    userId: userId ?? (actorType === 'management' ? fixture.actors.preparer : null),
-    sessionTokenHash: actorType === 'management' ? fixture.managementSessionTokenHash : null
+    userId: laneUserId,
+    sessionTokenHash: actorType === 'management' && laneUserId ? fixture.managementSessionTokenHashes[laneUserId] ?? null : null
   };
 }
 
