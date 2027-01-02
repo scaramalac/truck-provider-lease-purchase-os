@@ -1,9 +1,21 @@
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb, withDbContext } from '../../lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession } from './helpers';
+
+// 0307-genus harness completion: direct management/contractor evidence writes append
+// audit_events through lane-direct clients. Production request serving always carries the
+// server-side session binding login minted, so direct-lane positive arrangements activate
+// the raw cookie token whose real hash derivation resolves that binding. Negative probes
+// retain their wrong actor/context shape unchanged.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
+
+beforeEach(() => {
+  activateSessionHarnessToken(null);
+});
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -319,6 +331,7 @@ describe('typed evidence and approval primitives', () => {
       submittedBy: ids.contractorUserId,
       actorType: 'contractor'
     };
+    await arrangeAndActivateActorSession(ids.organizationId, ids.contractorUserId);
     const correct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
     expect(correct.status).toBe('created');
     const documentlessAct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, {
@@ -359,6 +372,7 @@ describe('typed evidence and approval primitives', () => {
       submittedBy: ids.contractorUserId,
       actorType: 'contractor'
     };
+    await arrangeAndActivateActorSession(ids.organizationId, ids.contractorUserId);
     const created = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
     expect(created.status).toBe('created');
     const evidenceId = created.status !== 'conflict' ? created.id : '';
@@ -376,6 +390,7 @@ describe('typed evidence and approval primitives', () => {
       return { contractorId: contractor.rows[0]!.id, userId: user.rows[0]!.id };
     });
 
+    await arrangeAndActivateActorSession(ids.organizationId, other.userId);
     const visible = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => db.query<{ id: string }>(
       `select id from evidence_references where organization_id=$1 and id=$2`,
       [ids.organizationId,evidenceId]
@@ -402,12 +417,14 @@ describe('typed evidence and approval primitives', () => {
     const { preparer, reviewer } = await createOperationalApprovalActors(ids.organizationId, `actor-${randomUUID()}`);
     const document = await createEvidenceDocument(ids, `actor-${randomUUID()}`);
     const input = evidenceInput(ids, document, 'actor-context');
+    await arrangeAndActivateActorSession(ids.organizationId, ids.userIds[0]!);
     const correctEvidence = await withDbContext({ actorType: 'management', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, input));
     expect(correctEvidence.status).toBe('created');
     await expect(withDbContext({ actorType: 'management', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: reviewer! }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
 
     const subjectId = randomUUID();
     const approvalInput = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'evidence', eventType: 'prepared', actorUserId: preparer!, actorType: 'management' as const, idempotencyKey: randomUUID() };
+    await arrangeAndActivateActorSession(ids.organizationId, preparer!);
     const correctApproval = await withDbContext({ actorType: 'management', organizationId: ids.organizationId, userId: preparer! }, async (db) => recordApprovalEvent(db, approvalInput));
     expect(correctApproval.status).toBe('created');
     await expect(withDbContext({ actorType: 'management', organizationId: ids.organizationId, userId: reviewer! }, async (db) => recordApprovalEvent(db, { ...approvalInput, subjectId: randomUUID(), idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');

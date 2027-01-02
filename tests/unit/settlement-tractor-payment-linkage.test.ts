@@ -4,20 +4,19 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs  } from './helpers';
+import { recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs, activateSessionHarnessToken  } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 import { canonicalJson, sha256Canonical } from '@/lib/canonical-json';
 import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
-const sessionState = vi.hoisted(() => ({ token: null as string | null }));
-
-vi.mock('next/headers', () => ({
-  cookies: async () => ({
-    get: (name: string) => name === 'lpos_session' && sessionState.token ? { name, value: sessionState.token } : undefined
-  })
-}));
+// 0307-genus harness completion: the actions under test write audit_events through
+// production-correct paths whose post-0307 insert policy derives actor identity from the
+// server-side session binding. The central harness primitive serves the raw lpos_session
+// cookie so the REAL getSessionTokenHash derivation resolves the arranged auth_sessions
+// rows — exactly what production login provides.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
@@ -84,7 +83,7 @@ async function createActors(organizationId: string, tag: string) {
 }
 
 function setSession(token: string | null) {
-  sessionState.token = token;
+  activateSessionHarnessToken(token);
 }
 
 type TractorFixture = Awaited<ReturnType<typeof createTractorFixture>>;
@@ -100,6 +99,7 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
          from contract_instances ci
          join purchase_schedules ps on ps.organization_id=ci.organization_id and ps.contract_instance_id=ci.id
         where ci.organization_id=$1 and ps.deferred_payment_weeks=0
+          and exists(select 1 from purchase_schedule_installments psi where psi.organization_id=ps.organization_id and psi.purchase_schedule_id=ps.id)
         order by ci.created_at limit 1`,
       [organizationId]
     );
@@ -117,6 +117,15 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
     await db.query(
       `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
       [organizationId, contractorId, contractorUserId]
+    );
+    // 0307-genus harness completion: the contractor-lane election arrangement writes
+    // audit_events through production-correct evidence primitives, so the contractor user
+    // must carry the real server-side session binding production login always provides.
+    const contractorToken = randomToken(32);
+    await db.query(
+      `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id)
+       values($1,$2,true,now()+interval '2 hours',$3)`,
+      [contractorUserId, hashToken(contractorToken), organizationId]
     );
     const contract = await db.query<{ id: string }>(
       `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
@@ -171,6 +180,7 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
       purchaseScheduleId,
       financingProviderEntityId,
       inHouseFinancing,
+      contractorToken,
       weeklyPaymentCents: Number(schedule.rows[0]!.weekly_payment_cents),
       periodStart,
       periodEnd
@@ -238,7 +248,7 @@ async function createPassThroughElection(fixture: TractorFixture, input: { event
   const eventType = input.eventType ?? 'settlement_pass_through_elected';
   const effectiveDate = input.effectiveDate ?? fixture.periodStart;
   const keySuffix = input.keySuffix ?? eventType;
-  return withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+  return withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId, sessionTokenHash: hashToken(fixture.contractorToken) }, async (db) => {
     const scheduleResult = await db.query<ScheduleTermsRow>(
       `select ps.id::text,ps.contract_instance_id::text,ci.contractor_id::text,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ps.weekly_payment_cents::text,ps.term_weeks::text,ps.deferred_payment_weeks::text,ps.financing_charge_cents::text,ps.purchase_option_cents::text,ps.residual_obligation_cents::text,ps.prepayment_penalty_cents::text,ps.effective_annual_rate_equivalent_bps::text,ps.financing_provider_entity_id::text,ps.in_house_financing
          from purchase_schedules ps
@@ -609,7 +619,7 @@ describe('settlement tractor payment linkage', () => {
     await createPassThroughElection(settlementFirst);
     const postedSettlementId = await createDraft(settlementFirst, settlementFirstActors.preparer.token);
     await approveAndPost(settlementFirst, postedSettlementId, settlementFirstActors);
-    const directResult = await withDbContext({ actorType: 'management', organizationId: settlementFirst.organizationId, userId: settlementFirstActors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
+    const directResult = await withDbContext({ actorType: 'management', organizationId: settlementFirst.organizationId, userId: settlementFirstActors.paymentRecorder.userId, sessionTokenHash: hashToken(settlementFirstActors.paymentRecorder.token) }, async (db) => recordPurchasePayment(db, {
       organizationId: settlementFirst.organizationId,
       actorUserId: settlementFirstActors.paymentRecorder.userId,
       sessionTokenHash: hashToken(settlementFirstActors.paymentRecorder.token),
@@ -650,7 +660,7 @@ describe('settlement tractor payment linkage', () => {
     setSession(directFirstActors.approver.token);
     await expect(approveSettlementAction(form({ settlementId: directFirstSettlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     setSession(null);
-    const directBeforePosting = await withDbContext({ actorType: 'management', organizationId: directFirst.organizationId, userId: directFirstActors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
+    const directBeforePosting = await withDbContext({ actorType: 'management', organizationId: directFirst.organizationId, userId: directFirstActors.paymentRecorder.userId, sessionTokenHash: hashToken(directFirstActors.paymentRecorder.token) }, async (db) => recordPurchasePayment(db, {
       organizationId: directFirst.organizationId,
       actorUserId: directFirstActors.paymentRecorder.userId,
       sessionTokenHash: hashToken(directFirstActors.paymentRecorder.token),
@@ -679,7 +689,7 @@ describe('settlement tractor payment linkage', () => {
     const directBeforeDraft = await createTractorFixture(directBeforeDraftTag);
     const directBeforeDraftActors = await createActors(directBeforeDraft.organizationId, directBeforeDraftTag);
     await createPassThroughElection(directBeforeDraft);
-    await withDbContext({ actorType: 'management', organizationId: directBeforeDraft.organizationId, userId: directBeforeDraftActors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
+    await withDbContext({ actorType: 'management', organizationId: directBeforeDraft.organizationId, userId: directBeforeDraftActors.paymentRecorder.userId, sessionTokenHash: hashToken(directBeforeDraftActors.paymentRecorder.token) }, async (db) => recordPurchasePayment(db, {
       organizationId: directBeforeDraft.organizationId,
       actorUserId: directBeforeDraftActors.paymentRecorder.userId,
       sessionTokenHash: hashToken(directBeforeDraftActors.paymentRecorder.token),
@@ -817,7 +827,7 @@ describe('settlement tractor payment linkage', () => {
         await db.query(`alter table purchase_payment_events enable trigger purchase_payment_events_exact_application_coverage`);
       }
     });
-    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId, sessionTokenHash: hashToken(actors.paymentRecorder.token) }, async (db) => recordPurchasePayment(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.paymentRecorder.userId,
       sessionTokenHash: hashToken(actors.paymentRecorder.token),

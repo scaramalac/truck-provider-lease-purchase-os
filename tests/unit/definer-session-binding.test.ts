@@ -2,7 +2,35 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser } from './helpers';
+import { firstOrganization, firstUser, suffix } from './helpers';
+
+// Harness-completion arrangement (2027-03): the wave-2B atoms exercise injection-depth
+// access control over the negative-balance plane, so a negative-balance row must exist
+// for the pivot target to be meaningful. The seed estate carries none — production rows
+// originate exclusively from posted negative net settlements — so the suite arranges the
+// row directly, generation-faithful in shape (posted origin statement, positive original
+// amount), never weakening any control under test.
+async function arrangeNegativeBalance(organizationId: string): Promise<{ id: string; organizationId: string }> {
+  return migrationFixtureDb(async (db) => {
+    const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
+    if (!contractor.rows[0]) throw new Error('seed contractor missing');
+    const contractorId = contractor.rows[0]!.id;
+    const tag = suffix();
+    const dayOffset = (parseInt(tag, 16) % 20000) + 30;
+    const periodStart = new Date(Date.UTC(1950, 0, 2 + dayOffset)).toISOString().slice(0, 10);
+    const statement = await db.query<{ id: string }>(
+      `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic)
+       values($1,$2,$3::date,$3::date,'posted',$4,true) returning id`,
+      [organizationId, contractorId, periodStart, `tranche1-balance-origin-${tag}`]
+    );
+    const balance = await db.query<{ id: string }>(
+      `insert into settlement_negative_balances(organization_id,contractor_id,origin_settlement_statement_id,negative_handling,original_amount_cents,source_reference,synthetic)
+       values($1,$2,$3,'carrier_receivable',5000,$4,true) returning id`,
+      [organizationId, contractorId, statement.rows[0]!.id, `tranche1-balance-${tag}`]
+    );
+    return { id: balance.rows[0]!.id, organizationId };
+  });
+}
 
 // Wave-2B tranche-1 execution-proven atoms: the definer session-binding conversion.
 // Negative-control lineage: pre-repair, a bare contractor-lane connection with zero
@@ -24,11 +52,9 @@ async function arrangeSession(organizationId: string, userId: string, tokenHash:
 
 describe('definer session-binding conversion (wave-2B tranche 1)', () => {
   it('refuses the zero-context cross-tenant pivot through settlement_negative_balance_outstanding at injection depth', async () => {
-    const target = await migrationFixtureDb(async (db) => db.query<{ organization_id: string; id: string }>(
-      `select organization_id, id from settlement_negative_balances order by created_at limit 1`
-    ));
-    expect(target.rows.length).toBeGreaterThan(0);
-    const { organization_id: organizationId, id: balanceId } = target.rows[0]!;
+    const organization = await firstOrganization();
+    const arranged = await arrangeNegativeBalance(organization);
+    const { organizationId, id: balanceId } = arranged;
 
     // Bare contractor lane, zero context: the exact delta-734 pivot shape.
     await expect(
@@ -59,22 +85,18 @@ describe('definer session-binding conversion (wave-2B tranche 1)', () => {
     const tokenHash = `tranche1-${Math.random().toString(36).slice(2)}`;
     await arrangeSession(organizationId, userId, tokenHash);
 
-    const target = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
-      `select id from settlement_negative_balances where organization_id=$1 order by created_at limit 1`,
-      [organizationId]
-    ));
-    expect(target.rows.length).toBeGreaterThan(0);
+    const target = await arrangeNegativeBalance(organizationId);
 
     const bound = await withDbContext({ actorType: 'contractor', sessionTokenHash: tokenHash, organizationId }, async (db) =>
       db.query<{ settlement_negative_balance_outstanding: number }>(
-        'select settlement_negative_balance_outstanding($1,$2)', [organizationId, target.rows[0]!.id]
+        'select settlement_negative_balance_outstanding($1,$2)', [organizationId, target.id]
       )
     );
     expect(typeof bound.rows[0]!.settlement_negative_balance_outstanding).toBe('number');
 
     await expect(
       withDbContext({ actorType: 'contractor', sessionTokenHash: tokenHash }, async (db) =>
-        db.query('select settlement_negative_balance_outstanding($1,$2)', ['00000000-0000-0000-0000-000000000001', target.rows[0]!.id])
+        db.query('select settlement_negative_balance_outstanding($1,$2)', ['00000000-0000-0000-0000-000000000001', target.id])
       )
     ).rejects.toThrow(/does not match the session-bound organization/);
   });
@@ -107,12 +129,11 @@ describe('definer session-binding conversion (wave-2B tranche 1)', () => {
   });
 
   it('preserves system-lane continuity for server-internal machinery without any session', async () => {
-    const target = await migrationFixtureDb(async (db) => db.query<{ organization_id: string; id: string }>(
-      `select organization_id, id from settlement_negative_balances order by created_at limit 1`
-    ));
+    const organization = await firstOrganization();
+    const target = await arrangeNegativeBalance(organization);
     const result = await systemDb(async (db) =>
       db.query<{ settlement_negative_balance_outstanding: number }>(
-        'select settlement_negative_balance_outstanding($1,$2)', [target.rows[0]!.organization_id, target.rows[0]!.id]
+        'select settlement_negative_balance_outstanding($1,$2)', [target.organizationId, target.id]
       )
     );
     expect(typeof result.rows[0]!.settlement_negative_balance_outstanding).toBe('number');

@@ -182,7 +182,9 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       submitContractorApplicationAction(form(baseInput)),
       submitContractorApplicationAction(form(baseInput))
     ]);
-    expect(retries.map(redirectPath).sort()).toEqual(['redirect:/contractors', 'redirect:/contractors?duplicate=application'].sort());
+    const retryRedirects = retries.map(redirectPath);
+    expect(retryRedirects.filter((path) => path === 'redirect:/contractors?duplicate=application')).toHaveLength(1);
+    expect(retryRedirects.filter((path) => /^redirect:\/contractors\?application=[0-9a-f-]{36}$/.test(path))).toHaveLength(1);
 
     const afterRetry = await systemDb(async (db) => db.query<{ application_id: string; contractor_count: string; application_count: string; lifecycle_count: string; audit_count: string }>(
       `select
@@ -209,8 +211,8 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     const distinctKeyA = randomUUID();
     const distinctKeyB = randomUUID();
     await Promise.all([
-      expect(submitContractorApplicationAction(form({ ...baseInput, legalName: `Synthetic Distinct A ${tag} LLC`, email: `distinct.a.${tag}@example.invalid`, submissionKey: distinctKeyA }))).rejects.toThrow('redirect:/contractors'),
-      expect(submitContractorApplicationAction(form({ ...baseInput, legalName: `Synthetic Distinct B ${tag} LLC`, email: `distinct.b.${tag}@example.invalid`, submissionKey: distinctKeyB }))).rejects.toThrow('redirect:/contractors')
+      expect(submitContractorApplicationAction(form({ ...baseInput, legalName: `Synthetic Distinct A ${tag} LLC`, email: `distinct.a.${tag}@example.invalid`, submissionKey: distinctKeyA }))).rejects.toThrow(/^redirect:\/contractors\?application=[0-9a-f-]{36}$/),
+      expect(submitContractorApplicationAction(form({ ...baseInput, legalName: `Synthetic Distinct B ${tag} LLC`, email: `distinct.b.${tag}@example.invalid`, submissionKey: distinctKeyB }))).rejects.toThrow(/^redirect:\/contractors\?application=[0-9a-f-]{36}$/)
     ]);
     const distinctNumbers = await systemDb(async (db) => db.query<{ row_count: string; distinct_numbers: string }>(
       `select count(*)::text row_count,count(distinct application_number)::text distinct_numbers from contractor_applications where organization_id=$1 and submission_key in ($2,$3)`,
@@ -223,7 +225,10 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       reviewContractorApplicationAction(form(reviewInput)),
       reviewContractorApplicationAction(form(reviewInput))
     ]);
-    expect(reviewRetries.map(redirectPath)).toEqual(['redirect:/contractors', 'redirect:/contractors']);
+    expect(reviewRetries.map(redirectPath)).toEqual([
+      `redirect:/contractors?applicationReviewed=${applicationId}&decision=approved`,
+      `redirect:/contractors?applicationReviewed=${applicationId}&decision=approved`
+    ]);
     const afterReview = await systemDb(async (db) => db.query<{ status: string; task_count: string; approval_events: string; approval_audits: string }>(
       `select
          (select status from contractor_applications where organization_id=$1 and id=$2) status,
@@ -235,8 +240,8 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     expect(afterReview.rows[0]).toMatchObject({ status: 'approved', task_count: '6', approval_events: '1', approval_audits: '1' });
 
     await expect(reviewContractorApplicationAction(form({ applicationId, decision: 'qualified' }))).rejects.toThrow('redirect:/contractors?error=invalid-application-transition');
-    await expect(reviewContractorApplicationAction(form({ applicationId, decision: 'onboarding' }))).rejects.toThrow('redirect:/contractors');
-    await expect(reviewContractorApplicationAction(form({ applicationId, decision: 'onboarding' }))).rejects.toThrow('redirect:/contractors');
+    await expect(reviewContractorApplicationAction(form({ applicationId, decision: 'onboarding' }))).rejects.toThrow(`redirect:/contractors?applicationReviewed=${applicationId}&decision=onboarding`);
+    await expect(reviewContractorApplicationAction(form({ applicationId, decision: 'onboarding' }))).rejects.toThrow(`redirect:/contractors?applicationReviewed=${applicationId}&decision=onboarding`);
     const finalState = await systemDb(async (db) => db.query<{ status: string; task_count: string; onboarding_events: string }>(
       `select
          (select status from contractor_applications where organization_id=$1 and id=$2) status,
@@ -286,7 +291,9 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       recordTitleTransferEventAction(form(lienInput)),
       recordTitleTransferEventAction(form(lienInput))
     ]);
-    expect(retries.map(redirectPath).sort()).toEqual(['redirect:/ownership-progress', 'redirect:/ownership-progress?duplicate=title-event'].sort());
+    const titleRetryRedirects = retries.map(redirectPath);
+    expect(titleRetryRedirects.filter((path) => path === 'redirect:/ownership-progress?duplicate=title-event')).toHaveLength(1);
+    expect(titleRetryRedirects.filter((path) => /^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/.test(path))).toHaveLength(1);
     const afterLien = await systemDb(async (db) => db.query<{ event_count: string; keyed_count: string; status: string; lien_released: boolean }>(
       `select
          (select count(*)::text from title_transfer_events where organization_id=$1 and purchase_schedule_id=$2) event_count,
@@ -310,7 +317,7 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       status: 'open',
       notes: `stale documentation regression probe ${tag}`,
       titleEventKey: randomUUID()
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/);
     const afterStaleDocumentation = await systemDb(async (db) => db.query<{ event_count: string; status: string }>(
       `select
          (select count(*)::text from title_transfer_events where organization_id=$1 and purchase_schedule_id=$2) event_count,
@@ -325,14 +332,14 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       status: 'completed',
       notes: `synthetic title completion ${tag}`,
       titleEventKey: randomUUID()
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/);
     await expect(recordTitleTransferEventAction(form({
       purchaseScheduleId: fixture.purchaseScheduleId,
       eventType: 'documentation_started',
       status: 'open',
       notes: `post-transfer stale documentation probe ${tag}`,
       titleEventKey: randomUUID()
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/);
     const finalState = await systemDb(async (db) => db.query<{ event_count: string; status: string }>(
       `select
          (select count(*)::text from title_transfer_events where organization_id=$1 and purchase_schedule_id=$2) event_count,
