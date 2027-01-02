@@ -471,5 +471,34 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     ],
     securityParameters: {},
     rationale: 'Transition-guard pilot migration-owner arrangement helper walking a synthetic escrow account through the documented open -> closing -> closed lifecycle before terminal-inversion probes. It carries no permission, role, or email security parameters; the exact body and sole caller surface are pinned against silent arrangement drift.'
+  },
+  {
+    helperId: 'transition-guard-b3.arrangeB3Fixture',
+    file: 'tests/unit/transition-guard-b3.test.ts',
+    functionName: 'arrangeB3Fixture',
+    bodySha256: 'b7ff0b84299a453bc3e37c157572346fdbb2bba429affb2eccbd4e4357173291',
+    approvedCallSites: [
+      { line: 126, enclosingFunction: 'arrangeTerminalB3Fixture' },
+      { line: 154, enclosingFunction: null },
+      { line: 228, enclosingFunction: null },
+      { line: 253, enclosingFunction: null }
+    ],
+    securityParameters: {
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Transition-guard batch-B3 migration-owner arrangement helper minting synthetic legal/signature lifecycle fixtures only. It carries no permission or role grants; the matrix pins the exact helper body, caller surface, and reserved example.invalid synthetic signer domain so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
+  },
+  {
+    helperId: 'transition-guard-b3.arrangeTerminalB3Fixture',
+    file: 'tests/unit/transition-guard-b3.test.ts',
+    functionName: 'arrangeTerminalB3Fixture',
+    bodySha256: 'fe4ebe4ee3c984aa718dbe9417502c2b68d113253b65dc6dea86a588bc58b672',
+    approvedCallSites: [
+      { line: 190, enclosingFunction: null },
+      { line: 204, enclosingFunction: null },
+      { line: 218, enclosingFunction: null }
+    ],
+    securityParameters: {},
+    rationale: 'Transition-guard batch-B3 migration-owner arrangement helper walking only scan-546 synthetic fixtures through registered valid forward edges into terminal signature states before inversion probes. It carries no permission, role, or email security parameters; the exact body and caller surface are pinned against silent arrangement drift.'
   }
 ];
