@@ -11409,6 +11409,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..545 and scan-623/scan-643 same-genus ratified",
     presence: "required",
   },
+  {
+    id: "scan-762",
+    file: "tests/unit/ancillary-consent-test-helper.ts",
+    line: 47,
+    sqlSha256: "1ffb05ac42e8f1efcbdf973e3439a334ede4154fcf1785fd16b2fcd9e66dc754",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["auth_sessions"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO direct-write session-binding tranche 0320-0322 arrangement adaptation",
+    justification: "Exact migration-owner fixture arrangement inserting an auth_sessions row for the ancillary consent fixture contractor path — post-0320 the shared validate_controlled_actor_identity trigger derives the authenticated user exclusively from the server-side session binding, so the fixture arranges exactly what production login provides (session_token_hash arrangement only, never a genuine credential). Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..562 and scan-572/573.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..562/572/573 same-genus ratified",
+    presence: "required",
+  },
 ];
 
 
