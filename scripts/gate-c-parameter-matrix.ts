@@ -105,24 +105,26 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'f023e3182fb1290f1b831a918fbb94ededf03a6dfbae30300575531fb7140a97',
+    bodySha256: 'c2b0975ea17a5554e93cf017e1000666e6debc3660c694eed3ba07816d814769',
     approvedCallSites: [
-      { line: 189, enclosingFunction: null },
-      { line: 216, enclosingFunction: null },
-      { line: 258, enclosingFunction: null },
-      { line: 309, enclosingFunction: null },
-      { line: 370, enclosingFunction: null },
-      { line: 382, enclosingFunction: null },
-      { line: 404, enclosingFunction: null },
-      { line: 468, enclosingFunction: null },
-      { line: 561, enclosingFunction: null },
-      { line: 584, enclosingFunction: null }
+      { line: 244, enclosingFunction: null },
+      { line: 271, enclosingFunction: null },
+      { line: 313, enclosingFunction: null },
+      { line: 364, enclosingFunction: null },
+      { line: 425, enclosingFunction: null },
+      { line: 437, enclosingFunction: null },
+      { line: 459, enclosingFunction: null },
+      { line: 523, enclosingFunction: null },
+      { line: 616, enclosingFunction: null },
+      { line: 639, enclosingFunction: null },
+      { line: 1046, enclosingFunction: null },
+      { line: 1095, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
-      'Repinned 2027-01-02 for the live-silence settlement repair surface: the helper body hash is byte-identical and the security-parameter surface is unchanged; the additional scanner-observed call at line 189 arranges the legacy missing-control-artifact refusal atom, and the remaining call-site movement is line drift from the occurrence-honest assertion/test insertion surface — the matrix is re-anchored exactly, with no arrangement permission, role, domain, or helper-body weakening. ' +
+      'Repinned 2027-01-02 post-merge recomputation (live-silence-settlements x canon-preservation-0301 union): the helper body hash is byte-identical and the security-parameter surface is unchanged; the merged call surface carries both the live-silence legacy missing-control-artifact refusal atom and the PR206 protected-floor contractor dispute initiation atoms (portalDispute-optional arrangement strengthening, never weakened) — all twelve call-site lines scanner-recomputed against the merged test file, pure line drift otherwise. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +
