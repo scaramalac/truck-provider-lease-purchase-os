@@ -40,10 +40,10 @@ describe('management ancillary refusal narration coverage (wave-2A RN-REV)', () 
     const uncertain = setKeys('ancillaryOutcomeUncertainKeys');
     const emitted = emissionKeys();
     const outcomeMissing = emitted.filter((key) => key.endsWith('-outcome-missing'));
-    expect(emitted.length, 'angel census: 91 emitted literals').toBe(91);
+    expect(emitted.length, 'management ancillary emitted literals after reconciliation-outcome repair').toBe(92);
     const retryCollision = emitted.filter((key) => key.includes('key-conflict') || key.includes('retry-outcome'));
     expect(uncertain).toEqual([...outcomeMissing, ...retryCollision].sort());
-    expect(outcomeMissing.length, 'angel census: exactly 11 outcome-missing keys').toBe(11);
+    expect(outcomeMissing.length, 'outcome-missing family including consent reconciliation').toBe(12);
   });
 
   it('outcome-uncertain copy never fabricates write state in either direction', () => {
@@ -64,5 +64,16 @@ describe('management ancillary refusal narration coverage (wave-2A RN-REV)', () 
     const copy = fallback![1]!;
     expect(copy).not.toContain('No record was written');
     expect(copy).toContain('could not be confirmed');
+  });
+
+  it('severe live-silence repair: consent reconciliation emits the consumable evidence id, never the dead recorded literal', () => {
+    const action = readFileSync('lib/actions/ancillary.ts', 'utf8');
+    const page = readFileSync('app/(authenticated)/ancillary-revenue/page.tsx', 'utf8');
+    expect(action).toContain('consentReconciliationId = reconciliation.id');
+    expect(action).toContain('redirect(`/ancillary-revenue?consentReconciliation=${encodeURIComponent(consentReconciliationId)}`)');
+    expect(action).not.toContain('consent_reconciliation=recorded');
+    expect(action).toContain("ancillaryError('consent-reconciliation-outcome-missing')");
+    expect(page).toContain('params.consentReconciliation');
+    expect(page).toContain("'consent-reconciliation-outcome-missing'");
   });
 });

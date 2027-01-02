@@ -262,6 +262,7 @@ export async function recordAncillaryConsentReconciliationAction(formData: FormD
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(reconciliationRequestKey)) ancillaryError('reconciliation-request-key-invalid');
   if (!isUuidString(reconciliationDocumentObjectId)) ancillaryError('reconciliation-document-not-found');
   if (!isUuidString(consentEvidenceReferenceId)) ancillaryError('consent-evidence-not-found');
+  let consentReconciliationId = '';
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const consent = await db.query<{ id: string; contractor_id: string | null; document_object_id: string | null; subject_content_hash: string | null }>(
@@ -293,6 +294,7 @@ export async function recordAncillaryConsentReconciliationAction(formData: FormD
         actorType: 'management'
       });
       if (reconciliation.status === 'conflict') ancillaryError('duplicate-reconciliation-key-conflict');
+      consentReconciliationId = reconciliation.id;
     });
   } catch (error) {
     const message = String(error instanceof Error ? error.message : error);
@@ -301,7 +303,8 @@ export async function recordAncillaryConsentReconciliationAction(formData: FormD
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?consent_reconciliation=recorded');
+  if (!consentReconciliationId) ancillaryError('consent-reconciliation-outcome-missing');
+  redirect(`/ancillary-revenue?consentReconciliation=${encodeURIComponent(consentReconciliationId)}`);
 }
 
 export async function advanceAncillaryConsentVerificationAction(formData: FormData) {

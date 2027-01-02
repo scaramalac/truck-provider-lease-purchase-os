@@ -98,6 +98,13 @@ export async function createSettlementDraftAction(formData: FormData) {
         [context.organizationId, contractorId, periodStart, periodEnd]
       );
       if (overlappingPeriods.rows.length) redirect('/settlements?error=overlapping-settlement-period');
+      // Source-to-statement reconciliation is a control-plane artifact, not an optional
+      // annotation: without the legal-entity coordinate the insert below cannot be written,
+      // so draft creation must refuse before the first mutation rather than report a
+      // reconciled draft while silently omitting the control.
+      const reconciliationEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
+      const reconciliationLegalEntityId = reconciliationEntity.rows[0]?.id;
+      if (!reconciliationLegalEntityId) redirect('/settlements?error=settlement-reconciliation-control-unavailable');
       const priorCount = Number(priorStatements.rows[0]?.total ?? 0);
       const sourceReference = priorCount === 0 ? baseSourceReference : `${baseSourceReference}-reissue-${priorCount + 1}`;
       const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null }>(
@@ -428,14 +435,11 @@ export async function createSettlementDraftAction(formData: FormData) {
         }
       }
       await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
-      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
-      if (entity.rows[0]) {
-        await db.query(
-          `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-           values($1,$2,'settlement_source_to_statement',$3,$4,$5,$6,$7,$8)`,
-          [context.organizationId, entity.rows[0].id, statementId, periodStart, periodEnd, grossLinehaul + accessorial, calculated.grossLinehaulCents + calculated.accessorialPassThroughCents, grossLinehaul + accessorial === calculated.grossLinehaulCents + calculated.accessorialPassThroughCents ? 'matched' : 'exception']
-        );
-      }
+      await db.query(
+        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+         values($1,$2,'settlement_source_to_statement',$3,$4,$5,$6,$7,$8)`,
+        [context.organizationId, reconciliationLegalEntityId, statementId, periodStart, periodEnd, grossLinehaul + accessorial, calculated.grossLinehaulCents + calculated.accessorialPassThroughCents, grossLinehaul + accessorial === calculated.grossLinehaulCents + calculated.accessorialPassThroughCents ? 'matched' : 'exception']
+      );
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated }) }, db);
       settlementId = statementId;
     });
@@ -503,6 +507,17 @@ export async function approveSettlementAction(formData: FormData) {
     if (prematureEvents.rows.length) throw new Error('protected-floor recoupment events must not exist before settlement posting');
     if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
     if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
+    // Absence is not cleanliness: the draft-time source-to-statement control artifact
+    // must exist before the unresolved-status sweep can mean anything. A draft whose
+    // control row was never born (the live-silence F1 genus) therefore refuses here
+    // instead of passing a vacuous zero-open reconciliation check.
+    const sourceReconciliations = await db.query<{ count: string }>(
+      `select count(*)::text count
+         from reconciliation_records
+        where organization_id=$1 and settlement_statement_id=$2 and reconciliation_type='settlement_source_to_statement'`,
+      [context.organizationId, settlementId]
+    );
+    if (Number(sourceReconciliations.rows[0]?.count ?? '0') === 0) redirect('/settlements?error=settlement-reconciliation-control-missing');
     const unresolvedReconciliations = await db.query<{ count: string }>(
       `select count(*)::text count
          from reconciliation_records
@@ -1315,23 +1330,44 @@ export async function transitionFloorDeferralDisputeAction(formData: FormData) {
   // mutually exclusive outcome; a freeze must never carry one.
   if (targetStatus === 'finally_determined' && !['contractor_caused', 'not_contractor_caused'].includes(disputeOutcome ?? '')) redirect('/settlements?error=dispute-outcome-required');
   if (targetStatus === 'disputed_frozen' && disputeOutcome) redirect('/settlements?error=invalid-dispute-transition');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
-    const deferral = await db.query<{ id: string; contractor_id: string }>(
-      `select id,contractor_id from settlement_floor_deferrals where id=$1 and organization_id=$2`,
-      [deferralId, context.organizationId]
-    );
-    if (!deferral.rows[0]) redirect('/settlements?error=deferral-not-found');
-    const sourceReference = `dispute-transition-${deferralId}-${targetStatus}`;
-    const existing = await db.query<{ id: string }>(
-      `select id from settlement_floor_deferral_dispute_events where organization_id=$1 and source_reference=$2`,
-      [context.organizationId, sourceReference]
-    );
-    if (!existing.rows[0]) {
-      await db.query(
-        `insert into settlement_floor_deferral_dispute_events(organization_id,contractor_id,settlement_floor_deferral_id,dispute_status,determination_outcome,reason,source_reference,synthetic)
-         values($1,$2,$3,$4,$5,$6,$7,true)`,
-        [context.organizationId, deferral.rows[0]!.contractor_id, deferralId, targetStatus, targetStatus === 'finally_determined' ? disputeOutcome : null, reason, sourceReference]
+  const normalizedDisputeOutcome = targetStatus === 'finally_determined' ? disputeOutcome : null;
+  let disputeTransitionEventId = '';
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      const deferral = await db.query<{ id: string; contractor_id: string }>(
+        `select id,contractor_id from settlement_floor_deferrals where id=$1 and organization_id=$2`,
+        [deferralId, context.organizationId]
       );
+      if (!deferral.rows[0]) redirect('/settlements?error=deferral-not-found');
+      // Idempotency must be payload-exact. The legacy source reference omitted outcome
+      // and reason, so a conflicting final determination replayed as a no-op while the
+      // success key still fired. The payload hash keeps exact retries idempotent while
+      // every distinct outcome/reason reaches the append-only lifecycle trigger, whose
+      // terminality adjudication is the authoritative control.
+      const legacySourceReference = `dispute-transition-${deferralId}-${targetStatus}`;
+      const transitionPayloadHash = objectHash({ targetStatus, disputeOutcome: normalizedDisputeOutcome, reason });
+      const sourceReference = `${legacySourceReference}-${transitionPayloadHash}`;
+      const existing = await db.query<{ id: string; determination_outcome: string | null; reason: string; source_reference: string }>(
+        `select id,determination_outcome,reason,source_reference
+           from settlement_floor_deferral_dispute_events
+          where organization_id=$1 and source_reference=any($2::text[])`,
+        [context.organizationId, [legacySourceReference, sourceReference]]
+      );
+      const exactReplay = existing.rows.find((row) =>
+        row.reason === reason
+        && (row.determination_outcome ?? null) === normalizedDisputeOutcome
+        && (row.source_reference === sourceReference || row.source_reference === legacySourceReference)
+      );
+      if (exactReplay) {
+        disputeTransitionEventId = exactReplay.id;
+        return;
+      }
+      const inserted = await db.query<{ id: string }>(
+        `insert into settlement_floor_deferral_dispute_events(organization_id,contractor_id,settlement_floor_deferral_id,dispute_status,determination_outcome,reason,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,true) returning id`,
+        [context.organizationId, deferral.rows[0]!.contractor_id, deferralId, targetStatus, normalizedDisputeOutcome, reason, sourceReference]
+      );
+      disputeTransitionEventId = inserted.rows[0]!.id;
       // not_contractor_caused write-off: the remaining balance is cancelled exactly,
       // never recouped. contractor_caused needs no ledger effect — recoupment
       // eligibility is restored by the derived status leaving the frozen state.
@@ -1358,10 +1394,15 @@ export async function transitionFloorDeferralDisputeAction(formData: FormData) {
           );
         }
       }
-    }
-    await auditLog({ organizationId: context.organizationId, contractorId: deferral.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.floor_deferral_dispute_transition', entityType: 'settlement_floor_deferral', entityId: deferralId, afterHash: objectHash({ targetStatus, reason }) }, db);
-  });
-  redirect(`/settlements?disputeTransition=${encodeURIComponent(deferralId)}`);
+      await auditLog({ organizationId: context.organizationId, contractorId: deferral.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.floor_deferral_dispute_transition', entityType: 'settlement_floor_deferral', entityId: deferralId, afterHash: objectHash({ targetStatus, disputeOutcome: normalizedDisputeOutcome, reason }) }, db);
+    });
+  } catch (error) {
+    const message = String(error instanceof Error ? error.message : error);
+    if (message.includes('duplicate key')) redirect('/settlements?error=dispute-transition-outcome-missing');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  if (!disputeTransitionEventId) redirect('/settlements?error=dispute-transition-outcome-missing');
+  redirect(`/settlements?disputeTransition=${encodeURIComponent(disputeTransitionEventId)}`);
 }
 
 export async function postSettlementAction(formData: FormData) {
