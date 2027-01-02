@@ -134,6 +134,12 @@ test('contractor portal exposes safe optional-service disclosures without intern
   await page.goto('/portal');
   await expect(page.getByText('Optional services and equipment rentals')).toBeVisible();
   await expect(page.getByText('internal margins, compensation arrangements and entity economics are excluded')).toBeVisible();
+  // CI deliberately runs the unit suite before e2e against the same seeded estate. Batch-specific
+  // database-control fixtures leave active synthetic services in the first organization, so the
+  // portal's interactive table can legitimately paginate this seeded service past the first page.
+  // Filter the contractor-facing table to the exact service under test instead of weakening the
+  // arrangement or depending on residue volume/page position.
+  await page.getByRole('textbox', { name: 'Search Contractor optional service catalog' }).fill('Additional equipment rental');
   await expect(page.getByText('Additional equipment rental').first()).toBeVisible();
   const row = page.locator('tr', { hasText: 'Additional equipment rental' }).first();
   await row.locator('input[name="affirmativeElection"]').check();
