@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs, expectEnforcementFlashRedirect } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs, expectEnforcementFlashRedirect } from './helpers';
 import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, initiateFloorDeferralDisputeAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
@@ -21,29 +21,30 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
-// Wave-2B session-binding harness: production request lanes always carry a server-side
-// session binding, so the next/headers cookie jar is mocked to serve the raw token whose
-// hash the arranged auth_sessions row carries — exactly what production provides.
-const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
-vi.mock('next/headers', () => ({
-  cookies: async () => ({
-    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
-  })
-}));
+// 0307-genus harness completion: the actions under test write audit_events through
+// production-correct paths whose post-0307 insert policy derives actor identity from the
+// server-side session binding. The guard mock fabricates the in-process session object,
+// but the DB derivation infrastructure is real — so the suite arranges exactly what
+// production login provides: a real auth_sessions row plus the served cookie token.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 let actorUserId = '';
 const sessionTokenByUser = new Map<string, string>();
+const sessionOrganizationByUser = new Map<string, string>();
 
-async function arrangeBoundSession(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, tokenKey: string) {
-  const rawToken = `test-session-${tokenKey}`;
-  const { hashToken } = await import('@/lib/crypto');
-  await db.query(
-    `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
-     values ($1, $2, true, now() + interval '1 hour', $3)`,
-    [userId, hashToken(rawToken), organizationId]
-  );
-  sessionTokenByUser.set(userId, rawToken);
-  return rawToken;
+function registerActorSessionOrganization(organizationId: string, userId: string) {
+  sessionOrganizationByUser.set(userId, organizationId);
+}
+
+async function activateActorSession(userId: string) {
+  let token = sessionTokenByUser.get(userId);
+  if (!token) {
+    const organizationId = sessionOrganizationByUser.get(userId);
+    if (!organizationId) throw new Error(`session-binding arrangement missing organization for actor ${userId}`);
+    token = await arrangeRequestSessionToken(organizationId, userId);
+    sessionTokenByUser.set(userId, token);
+  }
+  activateSessionHarnessToken(token);
 }
 
 // Event-identity echo conversion (fixture-plane repair 2026-12-28): success echoes carry the
@@ -52,9 +53,9 @@ async function arrangeBoundSession(db: { query: (sql: string, params?: unknown[]
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
   // Multi-principal ceremonies switch the mocked cookie to the exact arranged
-  // server-side session for the principal under test; an unbound principal has no
-  // cookie rather than inheriting the prior principal's session.
-  sessionCookieState.rawToken = sessionTokenByUser.get(userId) ?? '';
+  // server-side session for the principal under test — the same browser-cookie texture
+  // a real multi-actor workflow carries.
+  await activateActorSession(userId);
   const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
   if (echoMatch) {
     const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
@@ -118,21 +119,13 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
         await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
-      await arrangeBoundSession(db, organizationId, user.rows[0]!.id, `${tag}-${role}`);
+      registerActorSessionOrganization(organizationId, user.rows[0]!.id);
     }
     // Posting texture: several flows drive postSettlementAction with the corrector as session —
     // settlement.post=accounting ratified while correct=financial_controller, and the journal
     // poster must hold ledger.post. Dual-role (grantable production texture) arranged; the batch
     // preparer remains the distinct prepare actor, satisfying SoD. Registered for redesign absorption.
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
-    const rawToken = `test-session-${tag}`;
-    const { hashToken } = await import('@/lib/crypto');
-    await db.query(
-      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
-       values ($1, $2, true, now() + interval '1 hour', $3)`,
-      [actorIds[0]!, hashToken(rawToken), organizationId]
-    );
-    sessionCookieState.rawToken = rawToken;
     let portalStatementId: string | null = null;
     let portalDeferralId: string | null = null;
     let foreignContractorId: string | null = null;
@@ -556,6 +549,7 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     // control fired), only the error rendering is converted. The atomicity assertions
     // below are the load-bearing regression content and are untouched.
     actorUserId = corrector!;
+    await activateActorSession(corrector!);
     await expectEnforcementFlashRedirect(
       () => postSettlementAction(settlementForm({ settlementId: week2Id })),
       '/settlements',
@@ -677,6 +671,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
     // activation-time trigger is the enforcement boundary. Nothing activates.
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
     actorUserId = corrector!;
+    await activateActorSession(corrector!);
     await expectEnforcementFlashRedirect(
       () => postSettlementAction(settlementForm({ settlementId: week2Id })),
       '/settlements',
@@ -733,7 +728,7 @@ describe('PF-RES-3 dispute transition action', () => {
       await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.invalid`, `Dispute ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
-      await arrangeBoundSession(db, organizationId, user.rows[0]!.id, `${tag}-dispute`);
+      registerActorSessionOrganization(organizationId, user.rows[0]!.id);
       return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
     });
   }
@@ -880,8 +875,8 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    registerActorSessionOrganization(organizationId, userId);
     await migrationFixtureDb(async (db) => {
-      await arrangeBoundSession(db, organizationId, userId, `${tag}-triage`);
       await db.query(
         `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
         [organizationId, userId]
@@ -919,8 +914,8 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    registerActorSessionOrganization(organizationId, userId);
     await migrationFixtureDb(async (db) => {
-      await arrangeBoundSession(db, organizationId, userId, `${tag}-triage`);
       await db.query(
         `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
         [organizationId, userId]
@@ -989,6 +984,7 @@ describe('PR206 reconstruction: contractor protected-floor dispute initiation', 
       statementId,
       disputeReason: 'the contractor disputes this trailer charge under the documented good-faith dispute process'
     });
+    await activateActorSession(fixture.actorIds[0]!);
     await expect(initiateFloorDeferralDisputeAction(form)).rejects.toThrow(`redirect:/portal/settlements/${statementId}?dispute=${deferralId}`);
 
     const state = await systemDb(async (db) => db.query<{ count: string; dispute_status: string; determination_outcome: string | null; contractor_id: string; status: string; audit_count: string; audit_actor_type: string | null; audit_actor_user_id: string | null }>(
@@ -1033,6 +1029,7 @@ describe('PR206 reconstruction: contractor protected-floor dispute initiation', 
     contractorContextMock(fixture);
     const statementId = fixture.portalStatementId!;
     const foreignDeferralId = fixture.foreignDeferralId!;
+    await activateActorSession(fixture.actorIds[0]!);
 
     // Surface lane: another contractor's deferral is uniformly not-found — no existence oracle.
     await expect(initiateFloorDeferralDisputeAction(settlementForm({
@@ -1061,15 +1058,14 @@ describe('PR206 reconstruction: contractor protected-floor dispute initiation', 
 
     // Session binding is authority, not belt-and-suspenders: removing the server-side token
     // binding makes the governed function refuse even a correctly targeted own deferral.
-    const arrangedToken = sessionCookieState.rawToken;
-    sessionCookieState.rawToken = '';
+    activateSessionHarnessToken(null);
     try {
       await expect(withDbContext(
         { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.actorIds[0]! },
         async (db) => db.query(`select public.settlement_floor_deferral_dispute_initiate_scoped($1,$2)`, [fixture.portalDeferralId!, 'sessionless probe with enough documented reason texture'])
       )).rejects.toThrow(/requires a session-bound contractor context/);
     } finally {
-      sessionCookieState.rawToken = arrangedToken;
+      await activateActorSession(fixture.actorIds[0]!);
     }
 
     const foreignEvents = await systemDb(async (db) => db.query<{ count: string }>(
