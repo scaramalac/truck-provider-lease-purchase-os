@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { createHash } from 'node:crypto';
 import { systemDb, withDbContext } from '@/lib/db';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
-import { firstUser } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstUser, suffix } from './helpers';
 
 export type ApplicationInput = {
   businessEntityType: string | null;
@@ -69,8 +69,14 @@ async function createDirectConsentFixture(input: { organizationId: string; contr
   const termsPayload = ancillaryTermsPayload(termsSource);
   const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
   const requestKey = `legal-fact-consent-${input.tag}`;
+  // F01 arrangement completion: this direct contractor evidence write is positive
+  // request-lane texture, so arrange the real server-side auth_sessions binding before
+  // entering the lane. The central helper owns the credential-shaped fixture bytes; the
+  // mutable org/user GUCs below are compatibility context only.
+  const sessionTokenHash = `legal-fact-consent-session-${suffix()}`;
+  await arrangeSessionBindingForLiteralHash(input.organizationId, input.submittedBy, sessionTokenHash);
   const evidence = await withDbContext(
-    { actorType: 'contractor', organizationId: input.organizationId, contractorId: input.contractorId, userId: input.submittedBy },
+    { actorType: 'contractor', organizationId: input.organizationId, contractorId: input.contractorId, userId: input.submittedBy, sessionTokenHash },
     async (db) => db.query<{ id: string }>(
       `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,effective_start,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
        values($1,'contractor_consent',$2,$2,$2,'Synthetic contractor affirmative consent for exact ancillary terms',null,$3,'contractor_portal',null,$4,$5) returning id`,

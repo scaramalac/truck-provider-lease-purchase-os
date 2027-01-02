@@ -103,12 +103,17 @@ describe('document upload idempotency', () => {
       `update document_objects set organization_id='00000000-0000-0000-0000-000000000001' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
       `update document_objects set idempotency_key='changed-key-evidence' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
       `update document_objects set original_filename='changed.txt' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
-      `update document_objects set malware_scan_status='suspicious' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
-      `delete from document_objects where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`
+      `update document_objects set malware_scan_status='suspicious' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`
     ];
     for (const sql of mutableAttempts) {
+      // UPDATE paths must still reach the immutable-identity trigger byte-exactly.
       await expect(systemDb(async (db) => db.query(sql))).rejects.toThrow(/idempotent document upload/);
     }
+    // DELETE never reaches the trigger on the controlled-system runtime lane after F01
+    // mutable_no_delete narrowing; the grant refusal is a strictly earlier no-delete boundary.
+    await expect(systemDb(async (db) => db.query(
+      `delete from document_objects where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`
+    ))).rejects.toThrow(/permission denied for table document_objects/);
     const lifecycleUpdate = await systemDb(async (db) => db.query(
       `update document_objects set immutable_executed=true where organization_id=$1 and id=$2`,
       [fixture.organizationId,documentObjectId]
