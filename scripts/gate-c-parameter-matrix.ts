@@ -483,7 +483,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 126, enclosingFunction: 'arrangeTerminalB3Fixture' },
       { line: 154, enclosingFunction: null },
       { line: 228, enclosingFunction: null },
-      { line: 253, enclosingFunction: null }
+      { line: 259, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
