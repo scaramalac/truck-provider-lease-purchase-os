@@ -17,7 +17,8 @@
 --   hypotheses are shadow edges, never ratifications.
 -- * performance_availability_records: the enum is a categorical availability type, not a
 --   lifecycle. No status mutation write was located. It receives a shadow guard solely as
---   measurement/anti-regression texture; no transition graph is invented.
+--   measurement/anti-regression texture; the two byte-observed synthetic seed births are
+--   registered as arrangement-only categorical measurements and no update graph is invented.
 -- * performance_coaching_plans: production birth is exactly open
 --   (lib/actions/performance.ts:59-63). The update action accepts
 --   in_progress/completed/verified_improvement/overdue/cancelled with no OLD-state predicate
@@ -38,7 +39,7 @@
 --   temporarily_restricted or legally_ineligible_to_operate) and no UPDATE path exists
 --   (lib/actions/performance-operations.ts:161-194). The batch adjudication is therefore
 --   birth-only enforcement: all four documented management birth states are enforce edges,
---   system births are shadow arrangement edges, and every status mutation is closed-world
+--   system arrangement births are explicit enforce edges, and every status mutation is closed-world
 --   denial. This does not claim one status cannot follow another in reality; the correct
 --   production texture is a new event row, never mutation of prior evidence.
 -- * performance_score_disputes: contractor birth is exactly submitted
@@ -56,8 +57,8 @@
 --   (lines 271-313, especially the UPDATE predicate at line 304). Those edges are enforced.
 --   approved_for_synthetic_modeling and rejected have no outgoing byte-verified production
 --   edge in the current implementation and are terminal for this batch. Seed/test texture
---   that births an already-approved synthetic version remains a system shadow edge, not a
---   production ratification.
+--   that births an already-approved synthetic version is an explicit system arrangement
+--   enforce edge, never a production ratification.
 --
 -- No B6 table is marked derived-exempt in the census, so there is no derived-projection skip.
 -- The semantic-category uncertainty is handled conservatively by shadow attachment rather
@@ -73,6 +74,10 @@ insert into public.status_transition_registry(
   ('performance_alert_events','status','open','dismissed','management','shadow','uncertain hypothesis: alert review accepts dismissed with resolution evidence but without an OLD-state predicate','0319'),
   ('performance_alert_events','status','acknowledged','resolved','management','shadow','uncertain hypothesis: acknowledged alerts can be resolved under the unconstrained production update texture','0319'),
   ('performance_alert_events','status','acknowledged','dismissed','management','shadow','uncertain hypothesis: acknowledged alerts can be dismissed under the unconstrained production update texture','0319'),
+
+  -- performance_availability_records: categorical seed births only; no lifecycle/update graph invented.
+  ('performance_availability_records','status',null,'planned_home_time','system','shadow','synthetic performance-seed arrangement genus: seed births planned_home_time categorical availability records; no production status mutation was byte-located and no lifecycle is ratified','0319'),
+  ('performance_availability_records','status',null,'carrier_delay','system','shadow','synthetic performance-seed arrangement genus: seed births carrier_delay categorical availability records; no production status mutation was byte-located and no lifecycle is ratified','0319'),
 
   -- performance_coaching_plans: exact open birth; uncertain forward-plan hypotheses.
   ('performance_coaching_plans','status',null,'open','management','enforce','production coaching-plan creation inserts exactly open in createPerformanceCoachingPlanAction','0319'),
@@ -116,10 +121,10 @@ insert into public.status_transition_registry(
   ('performance_qualification_statuses','status',null,'qualification_review_required','management','enforce','production screening review records a new qualification_review_required event row; mutation is not the production texture','0319'),
   ('performance_qualification_statuses','status',null,'temporarily_restricted','management','enforce','production screening review records a new temporarily_restricted event row; mutation is not the production texture','0319'),
   ('performance_qualification_statuses','status',null,'legally_ineligible_to_operate','management','enforce','production screening review records a new legally_ineligible_to_operate event row with compliance authority; mutation is not the production texture','0319'),
-  ('performance_qualification_statuses','status',null,'qualified','system','shadow','synthetic-arrangement measurement only: controlled system arrangements may birth qualified event rows; not a separate production system ceremony ratification','0319'),
-  ('performance_qualification_statuses','status',null,'qualification_review_required','system','shadow','synthetic-arrangement measurement only: controlled system arrangements may birth qualification_review_required event rows; not a separate production system ceremony ratification','0319'),
-  ('performance_qualification_statuses','status',null,'temporarily_restricted','system','shadow','synthetic-arrangement measurement only: controlled system arrangements may birth temporarily_restricted event rows; not a separate production system ceremony ratification','0319'),
-  ('performance_qualification_statuses','status',null,'legally_ineligible_to_operate','system','shadow','synthetic-arrangement measurement only: controlled system arrangements may birth legally_ineligible_to_operate event rows; not a separate production system ceremony ratification','0319'),
+  ('performance_qualification_statuses','status',null,'qualified','system','enforce','synthetic performance-seed and migration-fixture arrangement genus: controlled system arrangements may birth qualified event rows; never a separate production system ceremony ratification','0319'),
+  ('performance_qualification_statuses','status',null,'qualification_review_required','system','enforce','synthetic performance-seed and migration-fixture arrangement genus: controlled system arrangements may birth qualification_review_required event rows; never a separate production system ceremony ratification','0319'),
+  ('performance_qualification_statuses','status',null,'temporarily_restricted','system','enforce','synthetic migration-fixture arrangement genus: controlled system arrangements may birth temporarily_restricted event rows; never a separate production system ceremony ratification','0319'),
+  ('performance_qualification_statuses','status',null,'legally_ineligible_to_operate','system','enforce','synthetic migration-fixture arrangement genus: controlled system arrangements may birth legally_ineligible_to_operate event rows; never a separate production system ceremony ratification','0319'),
 
   -- performance_score_disputes: exact contractor birth; uncertain management review hypotheses.
   ('performance_score_disputes','status',null,'submitted','contractor','enforce','contractor portal dispute submission births exactly submitted in submitPerformanceDisputeAction','0319'),
@@ -153,7 +158,7 @@ insert into public.status_transition_registry(
   ('performance_scorecard_policy_versions','status','draft','rejected','system','enforce','controlled system arrangement lifecycle walk uses the same byte-constrained draft rejection edge','0319'),
   ('performance_scorecard_policy_versions','status','pending_management_approval','rejected','management','enforce','production rejection transition is byte-constrained for pending-management-approval policy versions','0319'),
   ('performance_scorecard_policy_versions','status','pending_management_approval','rejected','system','enforce','controlled system arrangement lifecycle walk uses the same byte-constrained pending rejection edge','0319'),
-  ('performance_scorecard_policy_versions','status',null,'approved_for_synthetic_modeling','system','shadow','synthetic-arrangement measurement only: seed/test texture births already-approved policy versions; not a ratified production birth edge','0319')
+  ('performance_scorecard_policy_versions','status',null,'approved_for_synthetic_modeling','system','enforce','synthetic performance-seed arrangement genus: seed/test texture births already-approved policy versions for synthetic modeling fixtures; never a ratified production birth edge','0319')
 on conflict do nothing;
 
 select public.create_status_transition_guard(
@@ -332,8 +337,8 @@ begin
        and table_name = 'performance_scorecard_policy_versions'
        and column_name = 'status'
        and enforcement_mode = 'enforce'
-  ) <> 10 then
-    raise exception 'performance policy-version enforce catalog must contain exactly the five byte-exact edges for management and system';
+  ) <> 11 then
+    raise exception 'performance policy-version enforce catalog must contain exactly the five byte-exact edges for management and system plus the synthetic arrangement birth edge';
   end if;
 
   if (
@@ -343,8 +348,8 @@ begin
        and table_name = 'performance_qualification_statuses'
        and column_name = 'status'
        and enforcement_mode = 'enforce'
-  ) <> 4 then
-    raise exception 'qualification-status enforce catalog must contain exactly four management birth edges';
+  ) <> 8 then
+    raise exception 'qualification-status enforce catalog must contain exactly four management production birth edges and four system arrangement birth edges';
   end if;
 end;
 $$;
