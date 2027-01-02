@@ -1125,3 +1125,6 @@
 
 ## 2027-01-02T12:31:02.150Z
 - WARNING: `security-reviewer` entered idle (was active), age 27m, last activity 2027-01-02T12:03:22.000Z; assignment: Security review/verdict relay
+
+## 2027-01-02T13:06:56.278Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
