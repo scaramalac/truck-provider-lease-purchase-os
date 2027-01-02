@@ -1119,3 +1119,6 @@
 
 ## 2027-01-02T10:48:23.786Z
 - CRITICAL: `security-reviewer` entered no-signal (was dead), age 16d, last activity never observed; assignment: Security review/verdict relay
+
+## 2027-01-02T12:06:30.790Z
+- RESOLVED: `security-reviewer` returned to active (was no-signal); assignment: Security review/verdict relay
