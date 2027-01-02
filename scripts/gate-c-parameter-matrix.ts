@@ -247,7 +247,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 70, enclosingFunction: null },
       { line: 71, enclosingFunction: null },
       { line: 165, enclosingFunction: null },
-      { line: 254, enclosingFunction: null }
+      { line: 259, enclosingFunction: null }
     ],
     securityParameters: {
       permissionLiterals: [
