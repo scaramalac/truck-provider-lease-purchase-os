@@ -10591,6 +10591,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..545 same-genus ratified",
     presence: "required",
   },
+{
+    id: "scan-599",
+    file: "tests/unit/transition-guard-b4.test.ts",
+    line: 29,
+    sqlSha256: "567c0d6b10c6332f74e14f635b4d7feca77abae8c7263c076f2588f3af10bc00",
+    wrapper: "migrationFixtureDb",
+    targetTables: [],
+    operation: "fixture-callback",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO transition-guard rollout batch B4 2027-01-02",
+    justification: "Exact migration-owner fixture arrangement for the transition-guard batch B4 atoms — the target-free callback arranges only synthetic contractor, application, equipment, assignment, dispute, and title-event lifecycle fixture states, plus reads the seed contractor-owned purchase schedule identity as test-control input so contractor-lane probes address visible rows. Arrangement composition and adversarial scan-control, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..537 and scan-543..545.",
+    dataClassification: "synthetic contractor/equipment lifecycle arrangement only",
+    removalCondition: "Remove when batch B4 fixture arrangement no longer requires the exact target-free callback or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..537 and scan-543..545 same-genus ratified",
+    presence: "required",
+  },
 ];
 
 
