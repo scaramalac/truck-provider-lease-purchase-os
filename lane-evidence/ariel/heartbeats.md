@@ -584,3 +584,9 @@
 - Doctrine refinement ratified by practice: bounded foreground retries are safe (self-terminating); the zombie genus is cross-wake survival, not within-wake iteration. Delivery restored on iteration 2 once the poison was cleared
 - Canon absorbed during window: steady 295/0301, zero new migrations, no new CTO items; viktor zero-price consent inversion registered (portal ancillary plane); angel self-correction #9 (commingling discovery false — erratum texture continuing)
 - Watch unchanged: PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge; iteration-9
+
+## 2027-01-02 (catch-up — host wake-storm window registered honestly)
+
+- **Lane dark through a host-side wake-storm window**: dozens of duplicate mission-assignment wakes queued without execution (host scheduling texture), spanning roughly a day. Registering honestly rather than filling retroactive cadence — the canon blob timeline is the true record. Prior delivery (post-mortem heartbeat) verified canon before the window
+- Canon state after the window: steady 295/0301 — zero new migrations across the entire window; tranche cascade paused at tranche-1 completion. No new CTO items since definer-remainder classification. Fleet texture: commingling finding retracted as scanner-artifact false positive (arsen falsification + viktor retraction — the falsification machinery working), settlement internal-consistency census filed
+- Watch inventory unchanged: PR227 branch identification; tranche cascade resumption; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
