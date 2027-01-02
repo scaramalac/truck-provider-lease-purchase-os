@@ -107,20 +107,22 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createContractFreightFixture',
     bodySha256: 'f023e3182fb1290f1b831a918fbb94ededf03a6dfbae30300575531fb7140a97',
     approvedCallSites: [
-      { line: 180, enclosingFunction: null },
-      { line: 222, enclosingFunction: null },
-      { line: 273, enclosingFunction: null },
-      { line: 334, enclosingFunction: null },
-      { line: 346, enclosingFunction: null },
-      { line: 368, enclosingFunction: null },
-      { line: 432, enclosingFunction: null },
-      { line: 525, enclosingFunction: null },
-      { line: 548, enclosingFunction: null }
+      { line: 189, enclosingFunction: null },
+      { line: 216, enclosingFunction: null },
+      { line: 258, enclosingFunction: null },
+      { line: 309, enclosingFunction: null },
+      { line: 370, enclosingFunction: null },
+      { line: 382, enclosingFunction: null },
+      { line: 404, enclosingFunction: null },
+      { line: 468, enclosingFunction: null },
+      { line: 561, enclosingFunction: null },
+      { line: 584, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
+      'Repinned 2027-01-02 for the live-silence settlement repair surface: the helper body hash is byte-identical and the security-parameter surface is unchanged; the additional scanner-observed call at line 189 arranges the legacy missing-control-artifact refusal atom, and the remaining call-site movement is line drift from the occurrence-honest assertion/test insertion surface — the matrix is re-anchored exactly, with no arrangement permission, role, domain, or helper-body weakening. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +
