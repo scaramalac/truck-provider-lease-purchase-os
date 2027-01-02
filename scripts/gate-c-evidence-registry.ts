@@ -10896,6 +10896,24 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..545 same-genus ratified",
     presence: "required",
   },
+  {
+    id: "scan-750",
+    file: "tests/unit/shadow-enforce-promotion.test.ts",
+    line: 41,
+    sqlSha256: "a51a83ffad4554f7d739bc0e701b9870f5e45cd2c7900b670f8b925e435c33cc",
+    wrapper: "migrationFixtureDb",
+    targetTables: [],
+    operation: "fixture-callback",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO shadow-enforce promotion 2027-01-02",
+    justification: "Exact migration-owner fixture arrangement for the shadow-enforce promotion atoms — the target-free callback mints one isolated synthetic contractor and coherent contract, equipment, purchase-schedule, package, compliance, acquisition, delinquency, recovery, launch-gate, signature-reconciliation, and IFTA parent rows solely so promoted guard probes begin from catalog-valid arrangement texture and pre-registered system shadow births are measured under enforce-mode tables (the byte-ratified IFTA system births are enforce-mode by 0315 and are not represented as shadow), never genuine data access. Arrangement composition and adversarial scan-control, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..545 and scan-600..617.",
+    dataClassification: "synthetic transition-promotion arrangement only",
+    removalCondition: "Remove if the callback acquires exact-target arrangement access, moves to another lane, or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..545 and scan-600..617 same-genus ratified",
+    presence: "required",
+  },
+
 ];
 
 
