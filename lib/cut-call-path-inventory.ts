@@ -884,7 +884,8 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption',
   settlement_negative_balance_outstanding: 'transaction-internal derivation oracle invoked inside governed settlement posting, sweep-recovery and write-off closure chains through a caller-supplied transaction client, never called directly from request lanes',
   step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-throttle function invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',
-  step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-count oracle invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption'
+  step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-count oracle invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',
+  enforce_status_transition: 'enforcement-chain-internal SECURITY INVOKER transition guard invoked by database trigger attachments in the invoking lane, never called directly from request lanes'
 } as const;
 
 const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
