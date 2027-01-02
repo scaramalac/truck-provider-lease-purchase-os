@@ -38,13 +38,22 @@ let actorUserId = '';
 // with a uuid-valued parameter. Keyed error literals still match exactly.
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
-  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
+  let caught: unknown;
+  try {
+    await action(formData);
+  } catch (error) {
+    caught = error;
+  }
+  const message = caught instanceof Error ? caught.message : String(caught);
+  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException|disputeTransition)=)/);
   if (echoMatch) {
     const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
-    await expect(action(formData)).rejects.toThrow(new RegExp(`redirect:${prefix}[0-9a-f-]{36}`));
-    return;
+    const match = message.match(new RegExp(`redirect:${prefix}([0-9a-f-]{36})`));
+    expect(match, message).toBeTruthy();
+    return match?.[1];
   }
-  await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
+  expect(message).toBe(`redirect:${path}`);
+  return undefined;
 }
 
 function settlementForm(input: Record<string, string>) {
@@ -228,6 +237,33 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
     ));
     return { total: Number(rows.rows[0]?.total), count: Number(rows.rows[0]?.count) };
   }
+
+  it('approval refuses a legacy draft whose source-to-statement control artifact is absent', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver] = fixture.actorIds;
+
+    // Legacy-estate arrangement: the severe census genus is a draft born before the
+    // creation-side repair. Reconciliation rows are append-only control evidence, so the
+    // fixture cannot delete the genuine draft's artifact; instead the fixture-plane owner
+    // persists the exact legacy shape directly — a draft with no control artifact — in a
+    // non-overlapping period for this isolated contractor.
+    const legacyDraft = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+      `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,synthetic,prepared_by)
+       values($1,$2,$3,$4::date,$5::date,'draft',60000,0,54000,0,54000,'legacy_fixture',$6,true,$7) returning id`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, addDays(week1Start, 7), addDays(week1End, 7), `LEGACY-MISSING-CONTROL-${tag}`, preparer]
+    ));
+    const legacyStatementId = legacyDraft.rows[0]!.id;
+
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: legacyStatementId }), approver!, '/settlements?error=settlement-reconciliation-control-missing');
+    const persisted = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null }>(
+      `select status,approved_by::text from settlement_statements where id=$1`,
+      [legacyStatementId]
+    ));
+    expect(persisted.rows[0]).toEqual({ status: 'draft', approved_by: null });
+  });
 
   it('deferral facts persist at draft with full lineage but stay economically inert until the origin posts', async () => {
     const tag = suffix();
@@ -653,7 +689,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       deferralId: deferral.rows[0]!.id,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'synthetic dispute freeze between draft and posting'
-    }), corrector!, `/settlements?disputeTransition=${deferral.rows[0]!.id}`);
+    }), corrector!, '/settlements?disputeTransition=');
 
     // posting must fail closed: a frozen amount must never be collected, and the
     // activation-time trigger is the enforcement boundary. Nothing activates.
@@ -724,7 +760,7 @@ describe('PF-RES-3 dispute transition action', () => {
       deferralId: fixture.deferralId,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'contractor good-faith dispute evidence received'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
   }
 
   it('records freeze transitions idempotently through the governed action', async () => {
@@ -780,7 +816,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
       disputeOutcome: 'contractor_caused'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -800,6 +836,58 @@ describe('PF-RES-3 dispute transition action', () => {
     expect(outcomes.rows[0]?.determination_outcome).toBe('contractor_caused');
   });
 
+  it('conflicting final-determination payloads reach terminality enforcement instead of laundering success', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    const finalForm = {
+      deferralId: fixture.deferralId,
+      disputeStatus: 'finally_determined',
+      disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
+      disputeOutcome: 'contractor_caused'
+    };
+    const firstEventId = await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm(finalForm), fixture.correctorId, '/settlements?disputeTransition=');
+    expect(firstEventId).toBeTruthy();
+    expect(firstEventId).not.toBe(fixture.deferralId);
+
+    actorUserId = fixture.correctorId;
+    await expectEnforcementFlashRedirect(
+      () => transitionFloorDeferralDisputeAction(settlementForm({
+        deferralId: fixture.deferralId,
+        disputeStatus: 'finally_determined',
+        disputeReason: 'conflicting attempt now asserting the dispute was not contractor-caused',
+        disputeOutcome: 'not_contractor_caused'
+      })),
+      '/settlements',
+      'finally determined protected-floor dispute is terminal'
+    );
+
+    const state = await systemDb(async (db) => db.query<{ events: string; cancellations: string; outcome: string | null }>(
+      `select count(*)::text events,
+              (select count(*)::text from settlement_floor_deferral_events e
+                where e.organization_id=$1 and e.settlement_floor_deferral_id=$2 and e.event_type='deferral_cancellation') cancellations,
+              (select determination_outcome from settlement_floor_deferral_dispute_events
+                where organization_id=$1 and settlement_floor_deferral_id=$2 and dispute_status='finally_determined'
+                order by created_at desc limit 1) outcome
+         from settlement_floor_deferral_dispute_events
+        where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(state.rows[0]?.events).toBe('2');
+    expect(state.rows[0]?.cancellations).toBe('0');
+    expect(state.rows[0]?.outcome).toBe('contractor_caused');
+
+    // Payload-exact replay remains idempotent and verified-successful: no duplicate event,
+    // and the echo is the same exact event identity rather than the input deferral id.
+    const replayEventId = await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm(finalForm), fixture.correctorId, '/settlements?disputeTransition=');
+    expect(replayEventId).toBe(firstEventId);
+    const afterReplay = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_dispute_events where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(afterReplay.rows[0]?.count).toBe('2');
+  });
+
   it('not_contractor_caused determination writes off exactly the remaining balance, never recouped', async () => {
     const tag = suffix();
     const fixture = await createDisputeFixture(tag);
@@ -809,7 +897,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined not contractor-caused under the contractual dispute process',
       disputeOutcome: 'not_contractor_caused'
-    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
+    }), fixture.correctorId, '/settlements?disputeTransition=');
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]

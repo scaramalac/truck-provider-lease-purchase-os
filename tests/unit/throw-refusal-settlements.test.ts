@@ -204,7 +204,7 @@ describe('throw-refusal repair — lib/actions/settlements.ts', () => {
 
   it('pins redirectOnEnforcementError and privileged-step-up carve-out channels are preserved', () => {
     const enforcementChannels = source.match(/redirectOnEnforcementError\(error, '\/settlements'/g) ?? [];
-    expect(enforcementChannels.length).toBe(11);
+    expect(enforcementChannels.length).toBe(12);
     const stepUpKeys = source.match(/error=privileged-step-up-required/g) ?? [];
     expect(stepUpKeys.length).toBe(5);
   });
