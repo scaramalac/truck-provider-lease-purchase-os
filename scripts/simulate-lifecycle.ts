@@ -1592,8 +1592,12 @@ async function main() {
         ]
       }));
       await db.query(
-        `update escrow_accounts set status='closed',closed_at=now(),termination_date=date '2026-07-06',internal_refund_due_date=date '2026-07-13',legal_refund_due_date=date '2026-07-21',refund_status='paid',final_accounting_document_id=$3 where organization_id=$1 and id=$2`,
+        `update escrow_accounts set status='closing',termination_date=date '2026-07-06',internal_refund_due_date=date '2026-07-13',legal_refund_due_date=date '2026-07-21',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`,
         [organizationId, reserve3, finalAccountingDocId]
+      );
+      await db.query(
+        `update escrow_accounts set status='closed',closed_at=now(),refund_status='paid' where organization_id=$1 and id=$2`,
+        [organizationId, reserve3]
       );
       await ensureLifecycleEvent(db, organizationId, contractor3, owner.id, 'final_escrow_refund_completed', '2026-07-15', { principalCents: principalBalance, interestCents: interestBalance, refundWithinDays: 9 });
     }
