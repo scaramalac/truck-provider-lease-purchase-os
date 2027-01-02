@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
@@ -21,10 +21,28 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
+// 0307-genus harness completion: the actions under test write audit_events through
+// production-correct paths whose post-0307 insert policy derives actor identity from the
+// server-side session binding. The guard mock fabricates the in-process session object,
+// but the DB derivation infrastructure is real — so the suite must arrange exactly what
+// production login provides: a real auth_sessions row plus the served cookie token.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
+
 let actorUserId = '';
+let currentOrganizationIdForSession = '';
+const actorSessionTokens = new Map<string, string>();
 
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
+  // Lazily arrange the server-side session binding for each actor exactly as production
+  // login would, then activate the actor's cookie token for this request — the same
+  // browser-cookie texture a real multi-actor workflow carries.
+  let token = actorSessionTokens.get(userId);
+  if (!token) {
+    token = await arrangeRequestSessionToken(currentOrganizationIdForSession, userId);
+    actorSessionTokens.set(userId, token);
+  }
+  activateSessionHarnessToken(token);
   const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
   if (echoMatch) {
     const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
@@ -59,6 +77,10 @@ describe('ancillary charge settlement ledger cycles', () => {
   });
 
   let currentOrganizationId = '';
+  const setOrganization = (organizationId: string) => {
+    currentOrganizationId = organizationId;
+    currentOrganizationIdForSession = organizationId;
+  };
 
   it('preserves first-link immutability through settle, exact reversal, reopening, and re-settlement', async () => {
     const tag = suffix();
@@ -67,7 +89,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     const periodEnd = addDays(periodStart, 6);
     const serviceDate = addDays(periodStart, 1);
     const organizationId = await firstOrganization();
-    currentOrganizationId = organizationId;
+    setOrganization(organizationId);
     const ownerId = await firstUser();
 
     const setup = await migrationFixtureDb(async (db) => {
@@ -359,7 +381,7 @@ describe('ancillary charge settlement ledger cycles', () => {
   it('requires management-confirmed classification before legacy pass-through correction artifacts', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    currentOrganizationId = organizationId;
+    setOrganization(organizationId);
     const ownerId = await firstUser();
     const fixture = await migrationFixtureDb(async (db) => {
       const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances ci join purchase_schedules ps on ps.organization_id=ci.organization_id and ps.contract_instance_id=ci.id where ci.organization_id=$1 order by ci.created_at limit 1`, [organizationId]);

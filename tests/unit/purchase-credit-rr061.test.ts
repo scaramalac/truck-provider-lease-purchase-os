@@ -4,20 +4,17 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import {recordStepUpFixture, firstOrganization, suffix  , mirrorContractTransactionInputs } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
 import { canonicalJson, sha256Canonical } from '@/lib/canonical-json';
 import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
-const sessionState = vi.hoisted(() => ({ token: null as string | null }));
-
-vi.mock('next/headers', () => ({
-  cookies: async () => ({
-    get: (name: string) => name === 'lpos_session' && sessionState.token ? { name, value: sessionState.token } : undefined
-  })
-}));
+// 0307 session-binding harness: server actions and scoped lanes write audit_events
+// through real session derivation. Serve the raw production cookie token; the real
+// getSessionTokenHash derives the auth_sessions binding arranged below.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
@@ -90,7 +87,7 @@ async function createZeroChargeFixture(tag: string) {
   const dayOffset = parseInt(tag, 16) % 30;
   const periodStart = addDays('2026-02-01', dayOffset);
   const periodEnd = addDays(periodStart, 6);
-  return migrationFixtureDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const sourceContract = await db.query<{ id: string }>(
       `select id from contract_instances where organization_id=$1 and synthetic=true order by created_at limit 1`,
       [organizationId]
@@ -147,10 +144,21 @@ async function createZeroChargeFixture(tag: string) {
     );
     return { organizationId, contractorId, contractorUserId, contractInstanceId, equipmentUnitId, purchaseScheduleId, periodStart, periodEnd };
   });
+  const contractorToken = await arrangeRequestSessionToken(fixture.organizationId, fixture.contractorUserId);
+  return { ...fixture, contractorToken };
+}
+
+async function withSessionToken<T>(token: string, operation: () => Promise<T>): Promise<T> {
+  activateSessionHarnessToken(token);
+  try {
+    return await operation();
+  } finally {
+    activateSessionHarnessToken(null);
+  }
 }
 
 async function recordTwelveCanonicalPayments(fixture: ZeroChargeFixture, actor: { userId: string; token: string }) {
-  return withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actor.userId }, async (db) => {
+  return withSessionToken(actor.token, () => withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actor.userId }, async (db) => {
     const paymentIds: string[] = [];
     for (let week = 1; week <= 12; week += 1) {
       const result = await recordPurchasePayment(db, {
@@ -170,11 +178,11 @@ async function recordTwelveCanonicalPayments(fixture: ZeroChargeFixture, actor: 
       paymentIds.push(result.paymentId);
     }
     return paymentIds;
-  });
+  }));
 }
 
 async function createDirectPaymentElection(fixture: ZeroChargeFixture, input: { eventType?: 'direct_payment_elected' | 'settlement_pass_through_elected'; effectiveDate?: string; keyPrefix?: string } = {}) {
-  return withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+  return withSessionToken(fixture.contractorToken, () => withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
     const schedule = (await db.query<Record<string, string | boolean | null>>(
       `select ps.id::text,ps.contract_instance_id::text,ci.contractor_id::text,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ps.weekly_payment_cents::text,ps.term_weeks::text,ps.deferred_payment_weeks::text,ps.financing_charge_cents::text,ps.purchase_option_cents::text,ps.residual_obligation_cents::text,ps.prepayment_penalty_cents::text,ps.effective_annual_rate_equivalent_bps::text,ps.financing_provider_entity_id::text,ps.in_house_financing
          from purchase_schedules ps join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
@@ -239,7 +247,7 @@ async function createDirectPaymentElection(fixture: ZeroChargeFixture, input: { 
        values($1,$2,$3,$10,$4::date,$5,$6,$7::jsonb,$8,$9,true,$11,true)`,
       [fixture.organizationId, fixture.purchaseScheduleId, fixture.contractorId, input.effectiveDate ?? fixture.periodStart, evidence.id, termsHash, JSON.stringify(payload), canonical, electionRequestKey, input.eventType ?? 'direct_payment_elected', fixture.contractorUserId]
     );
-  });
+  }));
 }
 
 async function journalAccountTotals(organizationId: string, journalEntryId: string) {
@@ -355,7 +363,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       [fixture.organizationId, fixture.contractorId, fixture.equipmentUnitId, fixture.purchaseScheduleId, anyJournal.rows[0]!.id, `rr061-invalid-${tag}`]
     ))).rejects.toThrow(/exact open accrued balance|zero or over-accrued/);
 
-    sessionState.token = actors.preparer.token;
+    activateSessionHarnessToken(actors.preparer.token);
     await expect(createSettlementDraftAction(form({
       contractorId: fixture.contractorId,
       contractInstanceId: fixture.contractInstanceId,
@@ -365,18 +373,18 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       maintenanceReserveBasis: 'Synthetic maintenance reserve contribution authorization',
       finalSettlement: 'on'
     }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
-    sessionState.token = null;
+    activateSessionHarnessToken(null);
     const settlement = await systemDb(async (db) => db.query<{ id: string; net: string }>(`select id,net_settlement_cents::text net from settlement_statements where organization_id=$1 and contract_instance_id=$2 order by created_at desc limit 1`, [fixture.organizationId, fixture.contractInstanceId]));
     const settlementId = settlement.rows[0]!.id;
     const draftLines = await systemDb(async (db) => db.query<{ line_type: string; amount_cents: string }>(`select line_type,amount_cents::text from settlement_lines where organization_id=$1 and settlement_statement_id=$2 order by line_type`, [fixture.organizationId, settlementId]));
     expect(draftLines.rows).toContainEqual({ line_type: 'purchase_credit_forfeiture', amount_cents: '-900000' });
     expect(draftLines.rows).toContainEqual({ line_type: 'maintenance_reserve_contribution', amount_cents: '-5000' });
 
-    sessionState.token = actors.approver.token;
+    activateSessionHarnessToken(actors.approver.token);
     await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
-    sessionState.token = actors.poster.token;
+    activateSessionHarnessToken(actors.poster.token);
     await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
-    sessionState.token = null;
+    activateSessionHarnessToken(null);
 
     const resolution = await systemDb(async (db) => db.query<{ id: string; amount: string; journal_entry_id: string; count: string }>(
       `select id,amount_cents::text amount,journal_entry_id::text,count(*) over()::text count
@@ -393,6 +401,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(accounts.has('2120')).toBe(false);
     expect(accounts.has('2130')).toBe(false);
 
+    activateSessionHarnessToken(actors.paymentRecorder.token);
     await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.paymentRecorder.userId,
@@ -456,6 +465,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(cashTotals.rows[0]).toEqual({ deductions_match: true, net_match: true });
 
     const resolutionJournalCountBefore = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from purchase_credit_resolution_events where organization_id=$1 and purchase_schedule_id=$2`, [fixture.organizationId, fixture.purchaseScheduleId]));
+    activateSessionHarnessToken(actors.poster.token);
     const duplicate = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => postPurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,
@@ -470,9 +480,9 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     const resolutionJournalCountAfter = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from purchase_credit_resolution_events where organization_id=$1 and purchase_schedule_id=$2`, [fixture.organizationId, fixture.purchaseScheduleId]));
     expect(resolutionJournalCountAfter.rows[0]!.count).toBe(resolutionJournalCountBefore.rows[0]!.count);
 
-    sessionState.token = actors.corrector.token;
+    activateSessionHarnessToken(actors.corrector.token);
     await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'RR-061 final settlement correction validation' }))).rejects.toThrow(/redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
-    sessionState.token = null;
+    activateSessionHarnessToken(null);
     const correction = await systemDb(async (db) => db.query<{ reversal_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where events.resolution_event_type='resolution_reversal')::text reversal_count,
               count(*)::text resolution_count,
@@ -492,7 +502,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     await recordTwelveCanonicalPayments(fixture, actors.paymentRecorder);
     await createDirectPaymentElection(fixture);
 
-    sessionState.token = actors.preparer.token;
+    activateSessionHarnessToken(actors.preparer.token);
     await expect(createSettlementDraftAction(form({
       contractorId: fixture.contractorId,
       contractInstanceId: fixture.contractInstanceId,
@@ -500,7 +510,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
     }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
-    sessionState.token = null;
+    activateSessionHarnessToken(null);
     const result = await systemDb(async (db) => db.query<{ forfeiture_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where sl.line_type='purchase_credit_forfeiture')::text forfeiture_count,
               (select open_accrual_cents::text from purchase_credit_open_balances where organization_id=$1 and purchase_schedule_id=$2) open,
@@ -521,7 +531,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     await createDirectPaymentElection(fixture);
     await createDirectPaymentElection(fixture, { eventType: 'settlement_pass_through_elected', effectiveDate: fixture.periodEnd, keyPrefix: 'rr061-settlement-pass' });
 
-    sessionState.token = actors.preparer.token;
+    activateSessionHarnessToken(actors.preparer.token);
     await expect(createSettlementDraftAction(form({
       contractorId: fixture.contractorId,
       contractInstanceId: fixture.contractInstanceId,
@@ -529,7 +539,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
     }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
-    sessionState.token = null;
+    activateSessionHarnessToken(null);
     const result = await systemDb(async (db) => db.query<{ amount: string; count: string }>(
       `select sl.amount_cents::text amount,count(*) over()::text count
          from settlement_lines sl
@@ -546,6 +556,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     const otherFixture = await createZeroChargeFixture(`${tag}other`);
     const actors = await createActors(fixture.organizationId, tag);
     await recordTwelveCanonicalPayments(fixture, actors.paymentRecorder);
+    activateSessionHarnessToken(actors.paymentRecorder.token);
     await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => {
       const payment = await recordPurchasePayment(db, {
         organizationId: fixture.organizationId,
@@ -562,6 +573,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       });
       if (payment.status !== 'created') throw new Error('other-contractor payment did not post exactly once');
     });
+    activateSessionHarnessToken(fixture.contractorToken);
     const visible = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => db.query<{ purchase_schedule_id: string; contractor_id: string }>(
       `select purchase_schedule_id::text,contractor_id::text from purchase_credit_final_settlement_projection where organization_id=$1`,
       [fixture.organizationId]
@@ -577,6 +589,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     const actors = await createActors(fixture.organizationId, tag);
     await recordTwelveCanonicalPayments(fixture, actors.paymentRecorder);
 
+    activateSessionHarnessToken(actors.poster.token);
     await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => postPurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,
@@ -586,6 +599,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       entryDate: fixture.periodEnd,
       sourceReference: `rr061-premature-completion-${tag}`
     }))).rejects.toThrow('fully paid');
+    activateSessionHarnessToken(actors.paymentRecorder.token);
     await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => {
       const payoff = await recordPurchasePayment(db, {
         organizationId: fixture.organizationId,
@@ -603,6 +617,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       if (payoff.status !== 'created') throw new Error('canonical early payoff did not post exactly once');
     });
 
+    activateSessionHarnessToken(actors.poster.token);
     const completion = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => postPurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,
@@ -618,6 +633,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(completionAccounts.get('1310')).toEqual({ debit: 0, credit: 5850000 });
     expect(completionAccounts.has('4320')).toBe(false);
 
+    activateSessionHarnessToken(actors.poster.token);
     const duplicate = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => postPurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,
@@ -629,6 +645,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     }));
     expect(duplicate).toMatchObject({ status: 'duplicate', amountCents: 5850000 });
 
+    activateSessionHarnessToken(actors.poster.token);
     const reversal = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => reversePurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,
@@ -641,6 +658,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     const restored = await systemDb(async (db) => db.query<{ open: string }>(`select open_accrual_cents::text open from purchase_credit_open_balances where organization_id=$1 and purchase_schedule_id=$2`, [fixture.organizationId, fixture.purchaseScheduleId]));
     expect(restored.rows[0]!.open).toBe('5850000');
 
+    activateSessionHarnessToken(actors.poster.token);
     const repost = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.poster.userId }, async (db) => postPurchaseCreditResolution(db, {
       organizationId: fixture.organizationId,
       actorUserId: actors.poster.userId,

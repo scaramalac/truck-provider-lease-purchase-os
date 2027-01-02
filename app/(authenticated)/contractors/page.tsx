@@ -6,6 +6,7 @@ import {
   recordContractorLifecycleTransitionAction, submitContractorApplicationAction, upsertComplianceRecordAction, verifyComplianceRecordAction
 } from '@/lib/actions/lifecycle';
 import { effectiveComplianceStatus, verificationAgeText } from '@/lib/compliance-display';
+import { isUuidString } from '@/lib/validation-guards';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
 import { ContractorDirectory } from '@/components/contractors/contractor-directory';
 import { AlertTriangle, ClipboardCheck, FileCheck2, UserRoundCheck, UsersRound } from 'lucide-react';
@@ -32,6 +33,24 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     const tasksTotal = Number(tasksCount.rows[0]?.total ?? 0);
     const complianceTotal = Number(complianceCount.rows[0]?.total ?? 0);
     const eventsTotal = Number(eventsCount.rows[0]?.total ?? 0);
+    const uuidParam = (key: string) => typeof params[key] === 'string' && isUuidString(params[key]) ? params[key]! : null;
+    const contractorRef = uuidParam('contractor');
+    const applicationRef = uuidParam('application');
+    const applicationReviewedRef = uuidParam('applicationReviewed');
+    const reviewedDecision = typeof params.decision === 'string' ? params.decision : '';
+    const taskCompletedRef = uuidParam('taskCompleted');
+    const complianceRecordRef = uuidParam('complianceRecord');
+    const complianceVerifiedRef = uuidParam('complianceVerified');
+    const contractorActivatedRef = uuidParam('contractorActivated');
+    const lifecycleEventRef = uuidParam('lifecycleEvent');
+    const contractorVerified = contractorRef ? (await db.query(`select id from contractors where id=$1 and organization_id=$2 limit 1`, [contractorRef, context.organizationId])).rows.length > 0 : false;
+    const applicationVerified = applicationRef ? (await db.query(`select id from contractor_applications where id=$1 and organization_id=$2 limit 1`, [applicationRef, context.organizationId])).rows.length > 0 : false;
+    const applicationReviewedVerified = applicationReviewedRef && reviewedDecision ? (await db.query(`select id from contractor_applications where id=$1 and organization_id=$2 and status=$3 limit 1`, [applicationReviewedRef, context.organizationId, reviewedDecision])).rows.length > 0 : false;
+    const taskCompletedVerified = taskCompletedRef ? (await db.query(`select id from contractor_onboarding_tasks where id=$1 and organization_id=$2 and status='completed' limit 1`, [taskCompletedRef, context.organizationId])).rows.length > 0 : false;
+    const complianceRecordVerified = complianceRecordRef ? (await db.query(`select id from contractor_compliance_records where id=$1 and organization_id=$2 limit 1`, [complianceRecordRef, context.organizationId])).rows.length > 0 : false;
+    const complianceVerified = complianceVerifiedRef ? (await db.query(`select id from contractor_compliance_records where id=$1 and organization_id=$2 and status='verified' limit 1`, [complianceVerifiedRef, context.organizationId])).rows.length > 0 : false;
+    const contractorActivatedVerified = contractorActivatedRef ? (await db.query(`select id from contractors where id=$1 and organization_id=$2 and status='active' limit 1`, [contractorActivatedRef, context.organizationId])).rows.length > 0 : false;
+    const lifecycleEventVerified = lifecycleEventRef ? (await db.query(`select id from contractor_lifecycle_events where id=$1 and organization_id=$2 limit 1`, [lifecycleEventRef, context.organizationId])).rows.length > 0 : false;
     return {
       contractors: contractors.rows,
       applications: applications.rows,
@@ -41,7 +60,15 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       compliance: compliance.rows,
       complianceTotalCount: complianceTotal > 0 || compliance.rows.length === 0 ? complianceTotal : undefined,
       events: events.rows,
-      eventsTotalCount: eventsTotal > 0 || events.rows.length === 0 ? eventsTotal : undefined
+      eventsTotalCount: eventsTotal > 0 || events.rows.length === 0 ? eventsTotal : undefined,
+      contractorVerified,
+      applicationVerified,
+      applicationReviewedVerified,
+      taskCompletedVerified,
+      complianceRecordVerified,
+      complianceVerified,
+      contractorActivatedVerified,
+      lifecycleEventVerified
     };
   });
   const canReadDisputes = context.permissions.has('dispute.read');
@@ -62,6 +89,14 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     />
     {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, program selection, and one-time request key.' : params.error === 'application-idempotency-conflict' ? 'Application rejected: this one-time request key was already used with different application details.' : params.error === 'invalid-application-transition' ? 'Application review rejected because the application is already in a later or terminal state.' : params.error === 'invalid-lifecycle-transition' ? 'Lifecycle transition rejected. The transition is not valid from the contractor\'s current state.' : 'This action\'s outcome could not be confirmed. The write may or may not have completed — verify the contractor record on this page before retrying.'}</p> : null}
     {params.duplicate === 'application' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate application retry recognized. The original application and lifecycle event were preserved without a second contractor record.</p> : null}
+    {data.contractorVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor record created.</p> : null}
+    {data.applicationVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor application recorded.</p> : null}
+    {data.applicationReviewedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Application review state is recorded on the exact application.</p> : null}
+    {data.taskCompletedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Onboarding task completion is recorded.</p> : null}
+    {data.complianceRecordVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Compliance record created.</p> : null}
+    {data.complianceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Compliance record verification is recorded.</p> : null}
+    {data.contractorActivatedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Synthetic contractor activation is recorded.</p> : null}
+    {data.lifecycleEventVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor lifecycle transition event recorded.</p> : null}
 
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <MetricCard label="Contractors" value={metrics.total} detail="all synthetic lifecycle records" tone="blue" icon={<UsersRound className="h-5 w-5" />} />
