@@ -1,13 +1,38 @@
 import '../load-env-helper';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstContractor, firstOrganization, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 
 // Transition-guard batch B6 atoms (migration 0319). Runtime lanes execute direct SQL at
 // injection depth with real RLS context. migrationFixtureDb is arrangement-only: it mints
 // synthetic performance subjects and walks policy-version fixtures through legal system-lane
 // edges; it is never used as runtime behavior evidence.
+
+let managementUserId: string | null = null;
+let contractorUserId: string | null = null;
+let managementSessionTokenHash: string | null = null;
+let contractorSessionTokenHash: string | null = null;
+
+beforeAll(async () => {
+  // 0324 arrangement completion: B6 measures both management and contractor
+  // shadow-sink writes. Those inserts execute inside the SECURITY INVOKER guard
+  // trigger in the invoking runtime lane, so each direct-SQL lane carries the
+  // real server-side session binding production login always establishes.
+  const organizationId = await firstOrganization();
+  const contractorId = await firstContractor(organizationId);
+  managementUserId = await firstUser();
+  const contractorMapping = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+    `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+    [organizationId, contractorId]
+  ));
+  if (!contractorMapping.rows[0]) throw new Error('seed contractor portal mapping missing');
+  contractorUserId = contractorMapping.rows[0].user_id;
+  managementSessionTokenHash = `tg-b6-management-session-${suffix()}`;
+  contractorSessionTokenHash = `tg-b6-contractor-session-${suffix()}`;
+  await arrangeSessionBindingForLiteralHash(organizationId, managementUserId, managementSessionTokenHash);
+  await arrangeSessionBindingForLiteralHash(organizationId, contractorUserId, contractorSessionTokenHash);
+});
 
 type Fixture = {
   organizationId: string;
@@ -81,7 +106,9 @@ function laneContext(actorType: ActorContext['actorType'], fixture: Fixture): Ac
   return {
     actorType,
     organizationId: fixture.organizationId,
-    contractorId: actorType === 'contractor' ? fixture.contractorId : null
+    contractorId: actorType === 'contractor' ? fixture.contractorId : null,
+    userId: actorType === 'management' ? managementUserId : actorType === 'contractor' ? contractorUserId : null,
+    sessionTokenHash: actorType === 'management' ? managementSessionTokenHash : actorType === 'contractor' ? contractorSessionTokenHash : null
   };
 }
 

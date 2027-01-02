@@ -461,7 +461,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 127, enclosingFunction: null }
     ],
     securityParameters: {},
-    rationale: 'Transition-guard pilot migration-owner arrangement helper minting synthetic contractor fixtures only. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
+    rationale: 'Transition-guard pilot migration-owner arrangement helper minting synthetic contractor fixtures only. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms. Repinned 2027-01-02 for the 0324 evidence-plane adaptation: the fixture now arranges the committed server-side session binding (arrangeSessionBindingForLiteralHash central primitive) production login always provides, and management lane contexts carry sessionTokenHash — arrangement completion, not behavior broadening; no permission/role/email parameters added.'
   },
   {
     helperId: 'transition-guard-pilot.arrangeClosedAccount',
@@ -507,17 +507,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'transition-guard-b4.arrangeBatchFixture',
     file: 'tests/unit/transition-guard-b4.test.ts',
     functionName: 'arrangeBatchFixture',
-    bodySha256: 'b3464a3d9a029657dfc7890158c487d2f643a67ac33e1f341793f34e9b464778',
+    bodySha256: '75a2e38f571b5a73313de20e2666381c1a9cbecdcde7fe37de93663e3ef016b5',
     approvedCallSites: [
-      { line: 147, enclosingFunction: null },
-      { line: 165, enclosingFunction: null },
-      { line: 192, enclosingFunction: null },
-      { line: 220, enclosingFunction: null },
-      { line: 225, enclosingFunction: null },
-      { line: 230, enclosingFunction: null },
-      { line: 235, enclosingFunction: null },
-      { line: 240, enclosingFunction: null },
-      { line: 245, enclosingFunction: null }
+      { line: 159, enclosingFunction: null },
+      { line: 177, enclosingFunction: null },
+      { line: 204, enclosingFunction: null },
+      { line: 232, enclosingFunction: null },
+      { line: 237, enclosingFunction: null },
+      { line: 242, enclosingFunction: null },
+      { line: 247, enclosingFunction: null },
+      { line: 252, enclosingFunction: null },
+      { line: 257, enclosingFunction: null }
     ],
     securityParameters: {},
     rationale: 'Transition-guard rollout batch B4 migration-owner arrangement helper minting only synthetic contractor/application/equipment/assignment/dispute/title lifecycle fixtures and reading the seed purchase-schedule linkage as test-control input. It carries no permission, role, or email security parameters; the matrix pins the exact helper body and caller surface so lifecycle-fixture expansion cannot silently broaden the injection-depth atoms.'
@@ -529,14 +529,14 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'arrangePerformanceGuardFixture',
     bodySha256: '52e0daf444470e4ca76ffc26b59dfd1bbe19a2f978fbfd349317dcb4dc0b8dd7',
     approvedCallSites: [
-      { line: 102, enclosingFunction: null },
-      { line: 116, enclosingFunction: null },
-      { line: 126, enclosingFunction: null },
-      { line: 138, enclosingFunction: null },
-      { line: 157, enclosingFunction: null },
-      { line: 167, enclosingFunction: null },
-      { line: 179, enclosingFunction: null },
-      { line: 209, enclosingFunction: null }
+      { line: 129, enclosingFunction: null },
+      { line: 143, enclosingFunction: null },
+      { line: 153, enclosingFunction: null },
+      { line: 165, enclosingFunction: null },
+      { line: 184, enclosingFunction: null },
+      { line: 194, enclosingFunction: null },
+      { line: 206, enclosingFunction: null },
+      { line: 236, enclosingFunction: null }
     ],
     securityParameters: {},
     rationale: 'Transition-guard batch-B6 migration-owner arrangement helper minting synthetic performance fixtures and walking policy versions only through catalog-valid lifecycle edges. It carries no permission, role, or email security parameters; the exact helper body and caller surface are pinned against silent arrangement drift.'

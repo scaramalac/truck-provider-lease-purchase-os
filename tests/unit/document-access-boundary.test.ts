@@ -1,12 +1,19 @@
 import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { firstOrganization, hash64, suffix } from './helpers';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { activateSessionHarnessToken, arrangeAndActivateActorSession, firstOrganization, firstUser, hash64, sessionHarnessNextHeadersMock, suffix } from './helpers';
 
 vi.mock('@/lib/auth/session', () => ({
   getSessionUser: vi.fn(),
   getUserContext: vi.fn()
 }));
+
+// F01 session-plane arrangement: the authorization oracle above remains mocked, but
+// the database lane now resolves tenant/contractor identity from a real auth_sessions
+// binding reached through the raw cookie token. This hoist-safe central primitive is
+// the same cookie-jar texture production request handling supplies.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 const sessionModule = await import('@/lib/auth/session');
 const { authorizeDocumentAccess } = await import('@/lib/documents/access');
@@ -14,6 +21,7 @@ const getSessionUser = vi.mocked(sessionModule.getSessionUser);
 const getUserContext = vi.mocked(sessionModule.getUserContext);
 
 type AccessFixture = {
+  portalUserId: string;
   organizationId: string;
   otherOrganizationId: string;
   contractorId: string;
@@ -27,6 +35,17 @@ type AccessFixture = {
 async function createAccessFixture(): Promise<AccessFixture> {
   const tag = suffix();
   const organizationId = await firstOrganization();
+  // Fresh per-fixture principal. Reusing one user across this file would make the
+  // security-definer contractor derivation order-dependent because contractor_users
+  // mappings accumulate in the shared seed organization across tests.
+  const portalUserId = await migrationFixtureDb(async (db) => {
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`synthetic.document.access.${tag}@example.invalid`, `Synthetic Document Access ${tag}`]
+    );
+    await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+    return user.rows[0]!.id;
+  });
   return systemDb(async (db) => {
     const otherOrganization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'equipment_lessor') returning id`,
@@ -42,6 +61,17 @@ async function createAccessFixture(): Promise<AccessFixture> {
     const otherContractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
       [otherOrganization.rows[0]!.id, `Synthetic Document Access Cross Tenant ${tag}`]
+    );
+    // Positive contractor visibility is bound through the production contractor_users
+    // principal mapping, not through a mutable contractor-id GUC alone. The cross-tenant
+    // management positive below is also a genuine member of the owning organization.
+    await db.query(
+      `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+      [organizationId, contractors.rows[0]!.id, portalUserId]
+    );
+    await db.query(
+      `insert into organization_memberships(organization_id,user_id) values($1,$2)`,
+      [otherOrganization.rows[0]!.id, portalUserId]
     );
     const documentValues = [
       [contractors.rows[0]!.id, true, 'shared'],
@@ -60,6 +90,7 @@ async function createAccessFixture(): Promise<AccessFixture> {
       documentIds.push(inserted.rows[0]!.id);
     }
     return {
+      portalUserId,
       organizationId,
       otherOrganizationId: otherOrganization.rows[0]!.id,
       contractorId: contractors.rows[0]!.id,
@@ -99,18 +130,24 @@ function mockAccess(organizationIds: string[], context: { roles: string[]; permi
 }
 
 describe('document download authorization database boundary', () => {
-  beforeEach(() => {
+  let sessionUserId = '';
+
+  beforeEach(async () => {
     vi.clearAllMocks();
-    mockSession('00000000-0000-0000-0000-000000000002');
+    activateSessionHarnessToken(null);
+    sessionUserId = await firstUser();
+    mockSession(sessionUserId);
   });
 
   it('denies hidden, other-contractor, and cross-tenant documents to a contractor at the scoped database boundary', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId, fixture.otherOrganizationId], {
       roles: ['contractor'],
       permissions: new Set(['legal.workflow.read_self']),
       contractorIds: [fixture.contractorId]
     });
+    await arrangeAndActivateActorSession(fixture.organizationId, fixture.portalUserId);
 
     const shared = await authorizeDocumentAccess(fixture.sharedDocumentId);
     expect(shared?.id).toBe(fixture.sharedDocumentId);
@@ -123,6 +160,7 @@ describe('document download authorization database boundary', () => {
 
   it('denies management document access without documents.download even when the row is tenant-visible to RLS', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId], {
       roles: ['company_owner'],
       permissions: new Set()
@@ -133,6 +171,7 @@ describe('document download authorization database boundary', () => {
 
   it('does not expose another tenant document to management access in the selected tenant', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId], {
       roles: ['company_owner'],
       permissions: new Set(['documents.download'])
@@ -143,10 +182,12 @@ describe('document download authorization database boundary', () => {
 
   it('permits management access only through the tenant that owns the document', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.otherOrganizationId], {
       roles: ['company_owner'],
       permissions: new Set(['documents.download'])
     });
+    await arrangeAndActivateActorSession(fixture.otherOrganizationId, fixture.portalUserId);
 
     const document = await authorizeDocumentAccess(fixture.crossTenantDocumentId);
     expect(document?.id).toBe(fixture.crossTenantDocumentId);
@@ -156,12 +197,14 @@ describe('document download authorization database boundary', () => {
 
   it('evaluates authorized management access before contractor restrictions for a dual-role user', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId], {
       roles: ['contractor', 'company_owner'],
       permissions: new Set(['documents.download']),
       managementPermissions: new Set(['documents.download']),
       contractorIds: [fixture.contractorId]
     });
+    await arrangeAndActivateActorSession(fixture.organizationId, fixture.portalUserId);
 
     const document = await authorizeDocumentAccess(fixture.hiddenDocumentId);
     expect(document?.id).toBe(fixture.hiddenDocumentId);
@@ -171,12 +214,14 @@ describe('document download authorization database boundary', () => {
 
   it('does not treat a contractor-origin documents.download grant as management authority', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId], {
       roles: ['contractor', 'dispatcher'],
       permissions: new Set(['documents.download']),
       managementPermissions: new Set(),
       contractorIds: [fixture.contractorId]
     });
+    await arrangeAndActivateActorSession(fixture.organizationId, fixture.portalUserId);
 
     const shared = await authorizeDocumentAccess(fixture.sharedDocumentId);
     expect(shared?.actor_type).toBe('contractor');
@@ -186,11 +231,13 @@ describe('document download authorization database boundary', () => {
 
   it('keeps contractor restrictions for a dual-role user without documents.download', async () => {
     const fixture = await createAccessFixture();
+    mockSession(fixture.portalUserId);
     mockAccess([fixture.organizationId], {
       roles: ['contractor', 'company_owner'],
       permissions: new Set(),
       contractorIds: [fixture.contractorId]
     });
+    await arrangeAndActivateActorSession(fixture.organizationId, fixture.portalUserId);
 
     const shared = await authorizeDocumentAccess(fixture.sharedDocumentId);
     expect(shared?.actor_type).toBe('contractor');

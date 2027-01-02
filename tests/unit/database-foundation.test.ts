@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import type { PoolClient } from 'pg';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
 
 async function financialActors(db: PoolClient, organizationId: string, tag: string) {
@@ -94,6 +94,16 @@ describe('PostgreSQL foundation controls', () => {
   it('enforces contractor-scoped document access through RLS', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    // Fresh per-test principal: reusing a seed user would make the session-bound
+    // contractor derivation depend on mappings left by unrelated concurrent suites.
+    const portalUserId = await migrationFixtureDb(async (db) => {
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+        [`synthetic.document.rls.${tag}@example.invalid`, `Synthetic Document RLS ${tag}`]
+      );
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+      return user.rows[0]!.id;
+    });
     const ids = await systemDb(async (db) => {
       const a = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Doc Contractor A ${tag}`]);
       const b = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Doc Contractor B ${tag}`]);
@@ -109,9 +119,15 @@ describe('PostgreSQL foundation controls', () => {
          values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean')`,
         [organizationId, a.rows[0]!.id, `test/${tag}/a-internal.txt`, 'a-internal.txt', hash64(`${tag}-internal`)]
       );
-      return { a: a.rows[0]!.id, b: b.rows[0]!.id };
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, a.rows[0]!.id, portalUserId]);
+      return { a: a.rows[0]!.id, b: b.rows[0]!.id, userId: portalUserId };
     });
-    const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.a }, async (db) =>
+    // F01 arrangement completion: positive contractor document visibility now resolves
+    // through the server-side auth_sessions binding. The bytes under oracle remain the
+    // same document rows; only the synthetic portal principal arrangement is added.
+    const sessionTokenHash = `database-foundation-document-${suffix()}`;
+    await arrangeSessionBindingForLiteralHash(organizationId, ids.userId, sessionTokenHash);
+    const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.a, userId: ids.userId, sessionTokenHash }, async (db) =>
       db.query<{ storage_key: string }>(`select storage_key from document_objects where storage_key like $1`, [`test/${tag}/%`])
     );
     expect(visible.rows).toHaveLength(1);
@@ -356,7 +372,7 @@ describe('PostgreSQL foundation controls', () => {
     })).rejects.toThrow(/cannot be overwritten/);
     await expect(systemDb(async (db) => {
       await db.query(`delete from document_objects where id=$1`, [documentId]);
-    })).rejects.toThrow(/cannot be deleted/);
+    })).rejects.toThrow(/permission denied for table document_objects/);
   });
 
   it('blocks production settlement posting without launch-gate approval', async () => {
@@ -694,10 +710,15 @@ describe('PostgreSQL foundation controls', () => {
       const integrations = await db.query<{ count: string }>('select count(*)::text count from integration_connections');
       const audit = await db.query<{ count: string }>('select count(*)::text count from audit_events');
       const mappings = await db.query<{ count: string }>('select count(*)::text count from integration_entity_mappings');
-      const scans = await db.query<{ count: string }>('select count(*)::text count from document_scan_events');
-      return { configs: configs.rows[0]!.count, integrations: integrations.rows[0]!.count, audit: audit.rows[0]!.count, mappings: mappings.rows[0]!.count, scans: scans.rows[0]!.count };
+      return { configs: configs.rows[0]!.count, integrations: integrations.rows[0]!.count, audit: audit.rows[0]!.count, mappings: mappings.rows[0]!.count };
     });
-    expect(visible).toEqual({ configs: '0', integrations: '0', audit: '0', mappings: '0', scans: '0' });
+    expect(visible).toEqual({ configs: '0', integrations: '0', audit: '0', mappings: '0' });
+    // F01 narrowed contractor document_scan_events to no_access: there is no byte-located
+    // portal scan-event read, so least-privilege denial is now the regression assertion
+    // rather than assuming a wide grant and relying only on RLS to project zero rows.
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) =>
+      db.query('select count(*)::text count from document_scan_events')
+    )).rejects.toThrow(/permission denied for table document_scan_events/);
   });
 
   it('limits contractor equipment and settlement visibility to owned records through RLS', async () => {

@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization, suffix } from './helpers';
 
 // Transition-guard batch-B1 atoms (migration 0314). As in the 0313 pilot, the
 // execution planes are genuine runtime lanes and the writes are direct SQL at
@@ -27,11 +27,12 @@ type BaseFixture = {
   accountingPeriodId: string;
   purchaseScheduleId: string;
   actors: FinancialActors;
+  managementSessionTokenHashes: Record<string, string>;
 };
 
 async function arrangeBase(tag: string): Promise<BaseFixture> {
   const organizationId = await firstOrganization();
-  return migrationFixtureDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic)
        values($1,$2,'active',true) returning id`,
@@ -73,14 +74,29 @@ async function arrangeBase(tag: string): Promise<BaseFixture> {
       actors: actors as FinancialActors
     };
   });
+  // 0324 arrangement completion: the management runtime lane always carries a
+  // server-side session in production. The transition guard's diagnostic sink is
+  // written inside the SECURITY INVOKER trigger in that same lane, so direct-SQL
+  // atoms must arrange the committed auth_sessions binding rather than relying on
+  // mutable compatibility context.
+  const managementSessionTokenHashes: Record<string, string> = {};
+  for (const role of ['preparer', 'approver', 'poster'] as const) {
+    const userId = fixture.actors[role];
+    const tokenHash = `tg-b1-management-session-${role}-${tag}`;
+    await arrangeSessionBindingForLiteralHash(organizationId, userId, tokenHash);
+    managementSessionTokenHashes[userId] = tokenHash;
+  }
+  return { ...fixture, managementSessionTokenHashes };
 }
 
 function laneContext(actorType: ActorType, fixture: BaseFixture, userId?: string): ActorContext {
+  const laneUserId = userId ?? (actorType === 'management' ? fixture.actors.preparer : null);
   return {
     actorType,
     organizationId: fixture.organizationId,
     contractorId: actorType === 'contractor' ? fixture.contractorId : null,
-    userId: userId ?? null
+    userId: laneUserId,
+    sessionTokenHash: actorType === 'management' && laneUserId ? fixture.managementSessionTokenHashes[laneUserId] ?? null : null
   };
 }
 
